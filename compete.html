@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to compete in TFT Set 19 · Bamboo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="favicon.svg">
+<style>
+:root{--bg:#0b0d0a;--pan:#121410;--ln:#2b2f26;--mut:#9d998b;--txt:#d3cfc0;--bam:#8fd14f;--tri:#7e5fd6;--reg:#e69138;--crown:#c27ba0;--tpc:#e0b020}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:600 15px/1.55 Inter,sans-serif}
+a{color:inherit}main{max-width:1180px;margin:0 auto;padding:28px 20px 60px}
+.top{display:flex;align-items:center;gap:14px;margin-bottom:26px}.top img{width:58px;height:58px;border-radius:50%}
+.top h1{margin:0;font-family:'Space Grotesk',Inter,sans-serif;font-size:36px;line-height:1.05;color:#fff;letter-spacing:-.01em}.top p{margin:4px 0 0;color:var(--mut);font-size:14px}
+.back{margin-left:auto;align-self:flex-start;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:var(--bam);border:2px solid #2f4a1d;padding:8px 12px}.back:hover{background:#1a2a10}
+/* road map */
+.road{display:grid;grid-template-columns:1fr 40px 1fr 40px 1fr 40px 1fr;align-items:center;margin:0 0 30px;padding:20px;background:var(--pan);border:2px solid var(--ln)}
+.node{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:12px 8px;border:2px solid var(--c);background:color-mix(in srgb,var(--c) 10%,#121410);min-height:132px;justify-content:center}
+.node img{width:46px;height:46px;object-fit:contain;filter:drop-shadow(0 0 8px color-mix(in srgb,var(--c) 60%,transparent))}.node b{font-family:'Space Grotesk',Inter,sans-serif;font-size:16px;color:#fff;line-height:1.1}.node span{font-size:12px;color:var(--mut);line-height:1.3}
+.arr{height:4px;background:linear-gradient(90deg,var(--bam),#e69138);position:relative}.arr::after{content:'';position:absolute;right:-2px;top:-6px;border:8px solid transparent;border-left:11px solid #e69138;border-right:0}
+.side{grid-column:1/-1;margin-top:14px;display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mut)}.side b{color:#fff}.side i{flex:1;height:0;border-top:3px dashed #3b5a26}
+/* steps */
+.steps{display:grid;gap:18px;counter-reset:s}
+.step{display:grid;grid-template-columns:64px 1fr;gap:18px;padding:20px 22px;background:var(--pan);border:2px solid var(--ln);border-left:4px solid var(--c)}
+.num{width:64px;height:64px;display:grid;place-items:center;border-radius:50%;background:color-mix(in srgb,var(--c) 18%,#0e100c);border:2px solid var(--c);font-family:'Space Grotesk',Inter,sans-serif;font-size:28px;font-weight:700;color:#fff}
+.step h2{margin:2px 0 6px;font-family:'Space Grotesk',Inter,sans-serif;font-size:23px;color:#fff;line-height:1.15}.step h2 small{display:block;font-family:Inter,sans-serif;font-size:11px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;color:color-mix(in srgb,var(--c) 75%,#fff);margin-bottom:3px}
+.step p{margin:0 0 10px;max-width:780px}.step p b{color:#fff}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin:12px 0 4px}
+.fact{padding:10px 12px;background:#0f110d;border:1px solid var(--ln)}.fact big{display:block;font-family:'Space Grotesk',Inter,sans-serif;font-size:24px;font-weight:700;color:#fff;line-height:1.1}.fact span{font-size:12.5px;color:var(--mut);line-height:1.35;display:block;margin-top:3px}
+.cta{display:inline-flex;align-items:center;gap:10px;margin-top:6px;padding:8px 16px 8px 10px;text-decoration:none;font-weight:900;color:#fff;background:#1d1a0d;border:2px solid #f2b51c}.cta img{width:26px;height:26px}.cta:hover{background:#2c2610}
+.tr{display:grid;grid-template-columns:1.2fr 1fr auto;gap:12px;align-items:center;padding:10px 12px;border-top:1px solid var(--ln);background:#0f110d}.tr:first-child{border-top:0}
+.tbl{border:1px solid var(--ln);margin-top:10px}
+.tn b{display:block;color:#fff;font-size:15px}.tn span{font-size:12.5px;color:var(--mut)}
+.ro small{display:block;font-size:10px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}.ro b{color:#fff;font-size:14px}.ro.open b{color:var(--bam)}
+.rbs{display:flex;gap:5px}.rb{display:inline-grid;place-items:center;min-width:56px;height:32px;padding:0 8px;font-size:11px;font-weight:900;letter-spacing:.08em;text-decoration:none;color:#fff;border:1px solid var(--c);background:color-mix(in srgb,var(--c) 28%,#0d0e0c)}.rb:hover{background:var(--c);color:#111}
+.locks{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin:12px 0}
+.lk{padding:12px;background:#0f110d;border:1px solid var(--ln);display:flex;flex-direction:column;gap:2px}.lk b{color:#fff}.lk .ld{font-size:12px;color:var(--mut)}.lk .ld em{display:block;font-style:normal;font-family:'Space Grotesk',Inter,sans-serif;font-size:20px;color:#ff8a7a}.lk .tdate{font-size:12px;color:var(--mut)}
+.snaps{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.sn{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;background:#0f110d;border:1px solid var(--ln);font-size:13px;font-weight:800;color:#fff}.sn i{font-style:normal;color:var(--c);font-size:11px}.sn.past{opacity:.45}
+.final{margin-top:18px;padding:22px;border:2px solid var(--crown);background:linear-gradient(120deg,color-mix(in srgb,var(--reg) 14%,#121410),color-mix(in srgb,var(--crown) 16%,#121410));display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center}
+.final img{width:64px;height:64px}.final h2{margin:0 0 4px;font-family:'Space Grotesk',Inter,sans-serif;font-size:24px;color:#fff}.final p{margin:0}.final p b{color:#fff}
+.note{margin-top:22px;font-size:12px;color:#6d6a5f}
+@media (max-width:820px){.road{grid-template-columns:1fr;gap:6px}.arr{width:4px;height:22px;margin:0 auto;background:linear-gradient(180deg,var(--bam),#e69138)}.arr::after{right:-6px;top:auto;bottom:-10px;border:8px solid transparent;border-top:11px solid #e69138;border-bottom:0}.node{min-height:0;flex-direction:row;text-align:left;justify-content:flex-start}
+ .step{grid-template-columns:1fr;padding:16px}.num{width:46px;height:46px;font-size:21px}.tr{grid-template-columns:1fr}.final{grid-template-columns:1fr}.top h1{font-size:27px}.back{display:none}}
+</style></head><body><main>
+<div class="top"><img src="tour/pengu_q.webp" alt=""><div><h1>How to compete in Set 19</h1><p>From ranked ladder to the Tactician's Crown: the path, the dates and the links.</p></div><a class="back" href="index.html#calendar">← Back to the calendar</a></div>
+
+<div class="road">
+ <div class="node" style="--c:#f2b51c"><img src="tour/competetft.webp" alt=""><b>CompeteTFT</b><span>Player card + registration</span></div><div class="arr"></div>
+ <div class="node" style="--c:var(--tri)"><img src="tour/trials.webp" alt=""><b>Tactician's Trials</b><span>3 tournaments · 9 Jan – 7 Mar</span></div><div class="arr"></div>
+ <div class="node" style="--c:var(--reg)"><img src="tour/regionals.webp" alt=""><b>Regional Finals</b><span>12 Mar – 21 Mar</span></div><div class="arr"></div>
+ <div class="node" style="--c:var(--crown)"><img src="tour/crown.webp" alt=""><b>Tactician's Crown</b><span>2 Apr – 4 Apr</span></div>
+ <div class="side"><b>Ladder route</b><i></i><span>Top ranked players qualify to Regional Finals straight from ranked snapshots</span></div>
+</div>
+
+<div class="steps">
+ <section class="step" style="--c:#f2b51c"><div class="num">1</div><div><h2><small>Before anything</small>Make your CompeteTFT player card</h2>
+  <p>Register on <b>CompeteTFT</b> and create your player card. Every official tournament registration goes through it.</p>
+  <a class="cta" href="https://competetft.com/en-GB/" target="_blank" rel="noopener"><img src="tour/competetft.webp" alt="">Open CompeteTFT</a></div></section>
+
+ <section class="step" style="--c:var(--tri)"><div class="num">2</div><div><h2><small>Registration</small>Sign up for the Trials when registration opens</h2>
+  <p>Each Trials tournament has its own registration per region. Sign up as soon as it opens.</p>
+  <div class="tbl"><div class="tr">
+  <div class="tn"><b>Trials #1</b><span>Tournament 9 Jan – 17 Jan</span></div>
+  <div class="ro"><small>Registration</small><b>Opens Mon 7 Dec</b></div>
+  <div class="rbs"><a class="rb " href="https://competetft.com/en-GB/tournament/117507807342664474/overview" target="_blank" rel="noopener">EMEA</a><a class="rb " href="https://competetft.com/en-GB/tournament/117507791433341354/overview" target="_blank" rel="noopener">AMER</a><a class="rb " href="https://competetft.com/en-GB/tournament/117507796871869344/overview" target="_blank" rel="noopener">APAC</a></div></div><div class="tr">
+  <div class="tn"><b>Trials #2</b><span>Tournament 30 Jan – 14 Feb</span></div>
+  <div class="ro"><small>Registration</small><b>Opens Mon 11 Jan</b></div>
+  <div class="rbs"><a class="rb " href="https://competetft.com/en-GB/tournament/117507928507088100/overview" target="_blank" rel="noopener">EMEA</a><a class="rb " href="https://competetft.com/en-GB/tournament/117507814261258221/overview" target="_blank" rel="noopener">AMER</a><a class="rb " href="https://competetft.com/en-GB/tournament/117507915536703731/overview" target="_blank" rel="noopener">APAC</a></div></div><div class="tr">
+  <div class="tn"><b>Trials #3</b><span>Tournament 27 Feb – 7 Mar</span></div>
+  <div class="ro"><small>Registration</small><b>Opens Mon 1 Feb</b></div>
+  <div class="rbs"><a class="rb " href="https://competetft.com/en-GB/tournament/117507958020177167/overview" target="_blank" rel="noopener">EMEA</a><a class="rb " href="https://competetft.com/en-GB/tournament/117507947107623237/overview" target="_blank" rel="noopener">AMER</a><a class="rb " href="https://competetft.com/en-GB/tournament/117507952900088202/overview" target="_blank" rel="noopener">APAC</a></div></div></div></div></section>
+
+ <section class="step" style="--c:#ff7a66"><div class="num">3</div><div><h2><small>Ranked ladder</small>Climb above the cutoff on rank lock day</h2>
+  <p>Your ladder position on <b>rank lock day</b> decides where you start in that Trials tournament.</p>
+  <div class="locks"><div class="lk"><b>Trials #1</b><span class="ld">Rank lock<em>Tue 5 Jan</em></span><span class="tdate">Tournament 9 Jan – 17 Jan</span></div><div class="lk"><b>Trials #2</b><span class="ld">Rank lock<em>Mon 25 Jan</em></span><span class="tdate">Tournament 30 Jan – 14 Feb</span></div><div class="lk"><b>Trials #3</b><span class="ld">Rank lock<em>Tue 23 Feb</em></span><span class="tdate">Tournament 27 Feb – 7 Mar</span></div></div>
+  <div class="facts"><div class="fact"><big>~60</big><span>best players across each region's servers qualify straight to <b>Week 2</b>, skipping Days 1 and 2.</span></div>
+  <div class="fact"><big>256</big><span>next best players in the region start the tournament on <b>Day 1</b>.</span></div>
+  <div class="fact"><big>~20</big><span>players usually get in from the <b>waitlist</b>. Missed the snapshot by a few spots? Check in on Day 1 anyway.</span></div></div></div></section>
+
+ <section class="step" style="--c:var(--tri)"><div class="num">4</div><div><h2><small>Trials tournaments</small>Outplace the lobby and earn qualifier points</h2>
+  <p>Your placements at every Trials will earn you <b>qualifier points</b>, with your <b>best two out of three</b> results counting towards your Qualifier Point total. Consistently make it to the <b>final day</b> of competition to have a chance at making it to Regional Finals.</p>
+  <div class="facts"><div class="fact"><big>Top 4</big><span>in a single Trials go straight to <b>Regionals Week 1 (Day 1)</b>.</span></div>
+  <div class="fact"><big>~4</big><span>best on qualifier points also make <b>Regionals Week 1 (Day 1)</b>.</span></div>
+  <div class="fact"><big>5–8</big><span>on qualifier points make the <b>Play-In (Day 0)</b>.</span></div></div></div></section>
+
+ <section class="step" style="--c:var(--reg)"><div class="num">5</div><div><h2><small>Ladder route</small>Qualify straight from ranked</h2>
+  <p>If you can hold a top spot on your server, you can qualify to the Regional Finals without the Trials. Each <b>regional snapshot</b> gives points by ladder position: <b>1st = 100, 2nd = 99</b> and so on down to 100th. Your <b>five best</b> snapshots are added up, and roughly the <b>top 12</b> per server (depending on the server) get through.</p>
+  <div class="snaps"><span class="sn"><i>#1</i>22 Dec</span><span class="sn"><i>#2</i>5 Jan</span><span class="sn"><i>#3</i>12 Jan</span><span class="sn"><i>#4</i>26 Jan</span><span class="sn"><i>#5</i>2 Feb</span><span class="sn"><i>#6</i>9 Feb</span><span class="sn"><i>#7</i>23 Feb</span><span class="sn"><i>#8</i>2 Mar</span></div></div></section>
+</div>
+
+<div class="final"><img src="tour/crown.webp" alt=""><div><h2>The reward</h2>
+ <p>Reaching <b>Regionals Week 2</b> earns a spot in <b>Tier 1</b>: next set's Pro Circuit, among the top 32 players. Finish even higher at Regionals and you can qualify for the <b>Tactician's Crown</b>, TFT's international championship.</p></div>
+ <img src="tour/regionals.webp" alt=""></div>
+<p class="note">Numbers marked ~ are approximate and can vary by region and server. Check CompeteTFT for the official rules of each event.</p>
+</main></body></html>
