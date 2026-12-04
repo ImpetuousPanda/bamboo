@@ -29,7 +29,10 @@ a{color:inherit}main{max-width:1180px;margin:0 auto;padding:28px 20px 60px}
 .tr{display:grid;grid-template-columns:1.2fr 1fr auto;gap:12px;align-items:center;padding:10px 12px;border-top:1px solid var(--ln);background:#0f110d}.tr:first-child{border-top:0}
 .tbl{border:1px solid var(--ln);margin-top:10px}
 .tn b{display:block;color:#fff;font-size:15px}.tn span{font-size:12.5px;color:var(--mut)}
-.ro small{display:block;font-size:10px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}.ro b{color:#fff;font-size:14px}.ro.open b{color:var(--bam)}
+.ro small{display:block;font-size:10px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}.ro b{color:#fff;font-size:14px}.ro span{display:block;font-size:12px;color:var(--mut)}
+.ro.open small{color:var(--bam)}.ro.open b{display:inline-flex;align-items:center;gap:7px;color:#111;background:var(--bam);padding:1px 9px;font-size:13px;font-weight:900;letter-spacing:.08em;text-transform:uppercase}.ro.open b::before{content:'';width:7px;height:7px;border-radius:50%;background:#111;animation:pulse 1.4s infinite}
+@keyframes pulse{50%{opacity:.25}}
+.ro.closed b{color:#6d6a5f}.tr.closed .rbs{opacity:.45}
 .rbs{display:flex;gap:5px}.rb{display:inline-grid;place-items:center;min-width:56px;height:32px;padding:0 8px;font-size:11px;font-weight:900;letter-spacing:.08em;text-decoration:none;color:#fff;border:1px solid var(--c);background:color-mix(in srgb,var(--c) 28%,#0d0e0c)}.rb:hover{background:var(--c);color:#111}
 .locks{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin:12px 0}
 .lk{padding:12px;background:#0f110d;border:1px solid var(--ln);display:flex;flex-direction:column;gap:2px}.lk b{color:#fff}.lk .ld{font-size:12px;color:var(--mut)}.lk .ld em{display:block;font-style:normal;font-family:'Space Grotesk',Inter,sans-serif;font-size:20px;color:#ff8a7a}.lk .tdate{font-size:12px;color:var(--mut)}
@@ -59,13 +62,13 @@ a{color:inherit}main{max-width:1180px;margin:0 auto;padding:28px 20px 60px}
   <p>Each Trials tournament has its own registration per region. Sign up as soon as it opens.</p>
   <div class="tbl"><div class="tr">
   <div class="tn"><b>Trials #1</b><span>Tournament 9 Jan – 17 Jan</span></div>
-  <div class="ro"><small>Registration</small><b>Opens Mon 7 Dec</b></div>
+  <div class="ro" data-open="2026-12-07" data-close="2027-01-04" data-o="Mon 7 Dec" data-c="Mon 4 Jan"><small>Registration</small><b>Opens Mon 7 Dec</b><span>Closes Mon 4 Jan</span></div>
   <div class="rbs"><a class="rb " href="https://competetft.com/en-GB/tournament/117507807342664474/overview" target="_blank" rel="noopener">EMEA</a><a class="rb " href="https://competetft.com/en-GB/tournament/117507791433341354/overview" target="_blank" rel="noopener">AMER</a><a class="rb " href="https://competetft.com/en-GB/tournament/117507796871869344/overview" target="_blank" rel="noopener">APAC</a></div></div><div class="tr">
   <div class="tn"><b>Trials #2</b><span>Tournament 30 Jan – 14 Feb</span></div>
-  <div class="ro"><small>Registration</small><b>Opens Mon 11 Jan</b></div>
+  <div class="ro" data-open="2027-01-11" data-close="2027-01-25" data-o="Mon 11 Jan" data-c="Mon 25 Jan"><small>Registration</small><b>Opens Mon 11 Jan</b><span>Closes Mon 25 Jan</span></div>
   <div class="rbs"><a class="rb " href="https://competetft.com/en-GB/tournament/117507928507088100/overview" target="_blank" rel="noopener">EMEA</a><a class="rb " href="https://competetft.com/en-GB/tournament/117507814261258221/overview" target="_blank" rel="noopener">AMER</a><a class="rb " href="https://competetft.com/en-GB/tournament/117507915536703731/overview" target="_blank" rel="noopener">APAC</a></div></div><div class="tr">
   <div class="tn"><b>Trials #3</b><span>Tournament 27 Feb – 7 Mar</span></div>
-  <div class="ro"><small>Registration</small><b>Opens Mon 1 Feb</b></div>
+  <div class="ro" data-open="2027-02-01" data-close="2027-02-22" data-o="Mon 1 Feb" data-c="Mon 22 Feb"><small>Registration</small><b>Opens Mon 1 Feb</b><span>Closes Mon 22 Feb</span></div>
   <div class="rbs"><a class="rb " href="https://competetft.com/en-GB/tournament/117507958020177167/overview" target="_blank" rel="noopener">EMEA</a><a class="rb " href="https://competetft.com/en-GB/tournament/117507947107623237/overview" target="_blank" rel="noopener">AMER</a><a class="rb " href="https://competetft.com/en-GB/tournament/117507952900088202/overview" target="_blank" rel="noopener">APAC</a></div></div></div></div></section>
 
  <section class="step" style="--c:#ff7a66"><div class="num">3</div><div><h2><small>Ranked ladder</small>Climb above the cutoff on rank lock day</h2>
@@ -90,4 +93,11 @@ a{color:inherit}main{max-width:1180px;margin:0 auto;padding:28px 20px 60px}
  <p>Reaching <b>Regionals Week 2</b> earns a spot in <b>Tier 1</b>: next set's Pro Circuit, among the top 32 players. Finish even higher at Regionals and you can qualify for the <b>Tactician's Crown</b>, TFT's international championship.</p></div>
  <img src="tour/regionals.webp" alt=""></div>
 <p class="note">Numbers marked ~ are approximate and can vary by region and server. Check CompeteTFT for the official rules of each event.</p>
-</main></body></html>
+</main>
+<script>/* registration status is worked out in the visitor's browser, so it flips to OPEN / CLOSED on the right day */
+(function(){var t=new Date();t=new Date(t.getFullYear(),t.getMonth(),t.getDate());
+document.querySelectorAll('.ro[data-open]').forEach(function(el){var p=function(s){var a=s.split('-');return new Date(+a[0],+a[1]-1,+a[2]);},o=p(el.dataset.open),c=p(el.dataset.close),b=el.querySelector('b'),sp=el.querySelector('span');
+ if(t<o){b.textContent='Opens '+el.dataset.o;sp.textContent='Closes '+el.dataset.c;}
+ else if(t<=c){el.classList.add('open');b.textContent='Open';var n=Math.round((c-t)/864e5);sp.textContent=n===0?'Closes today':'Closes '+el.dataset.c+' · '+n+' day'+(n===1?'':'s')+' left';}
+ else{el.classList.add('closed');el.closest('.tr').classList.add('closed');b.textContent='Closed';sp.textContent='Closed '+el.dataset.c;}});})();
+</script></body></html>
