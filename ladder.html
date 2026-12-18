@@ -146,6 +146,23 @@ html.emb .lx-side{position:relative;top:0;will-change:transform}
 .mur .ic{width:22px;height:22px}.mur .mn{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mur b{font-weight:900}.mur .tier{width:18px;height:18px;font-size:10px;border-radius:4px}
 .muct{margin-top:8px;font-size:12px;color:var(--mut)}.muct b{color:#f3efe0}.muct b.bad{color:var(--bad)}
 @media(max-width:640px){.mug{grid-template-columns:1fr}}
+</style><style>
+.mqw{display:grid;grid-template-columns:1fr 1fr;gap:18px}.mqw>div{min-width:0}
+.mqh{display:flex;align-items:center;gap:6px;margin:0 0 8px;font:800 11px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.mqh.g{color:#8fd14f}.mqh.b{color:#ef6f61}.mqh i{font-style:normal;font-size:10px}
+.mq{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
+.mq .mq1.mur{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;margin:0;padding:10px 6px 8px;border-radius:12px;cursor:pointer;background:linear-gradient(180deg,rgba(143,209,79,.16),rgba(143,209,79,.03));border:1px solid rgba(143,209,79,.30);font-size:inherit}
+.mq .mq1.mur.b{background:linear-gradient(180deg,rgba(239,111,97,.16),rgba(239,111,97,.03));border-color:rgba(239,111,97,.32)}
+.mq .mq1:hover{filter:brightness(1.18)}
+.mq .mqi{position:relative;display:block;width:52px;height:52px}
+.mq .mqi .ic{width:52px!important;height:52px!important;border-radius:10px!important;display:block;box-shadow:0 4px 12px rgba(0,0,0,.45)}
+.mq .mqi .tb,.mq .mqi .tier{position:absolute;left:-6px;top:-6px;width:20px!important;height:20px!important;border-radius:5px!important;display:grid;place-items:center;font:900 11px Inter,sans-serif;color:#111;box-shadow:0 0 0 2px #121410}
+.mq .mqv{font:900 21px/1.05 Inter,sans-serif;letter-spacing:-.02em}
+.mq .mq1.g .mqv{color:#8fd14f}.mq .mq1.b .mqv{color:#ef6f61}
+.mq .mqn{max-width:100%;font-size:11px;font-weight:600;color:#aeb5a6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mq0{color:#7d8476;font-size:12px;margin:2px 0}
+@media(min-width:760px){.dM .mq{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:759px){.mug.mqw{grid-template-columns:minmax(0,1fr)!important;gap:14px}.mq{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px}.mq .mqi,.mq .mqi .ic{width:44px!important;height:44px!important}.mq .mqv{font-size:18px}}
 </style></head><body><main>
 <div class="top"><div><h1>Ladder Stats · Patch 19.2 · Master+</h1><p id="sub"></p></div><a class="back" href="index.html">← Back to the tier list</a></div>
 <section class="kpis" id="kpis"></section>
@@ -224,9 +241,9 @@ function det(c){const s=c;let h='';
   if(tk){const L=Object.entries(U[tk]).sort((x,y)=>y[1][1]-x[1][1]).filter(x=>x[1][1]>=Math.max(15,IU.n*0.02)).slice(0,8),mx=L.length?L[0][1][1]:1;
    if(L.length)h+=`<div class="dT"><h3>${esc(tk)} (main tank) · items</h3><p class="iip">How often ${esc(tk)} holds each item on ${IU.n.toLocaleString('en')} ${esc(c.n)} boards${IU.s==='all'?', whole patch':', last 3 days'}, and the comp's avg place when it does (comp avg ${f2(IU.a)}).</p>${L.map(([i,[a,n]])=>`<div class="tkr">${ic('i:'+i,i)}<span>${esc(i)}</span><u class="bar" style="width:${Math.max(3,Math.round(60*n/mx))}px"></u><small>${Math.round(100*n/IU.n)}%</small><b class="${a-IU.a<=-0.1?'good':a-IU.a>=0.1?'bad':''}">${f2(a)}</b></div>`).join('')}</div>`;}}
  {const M=(D.mu||{})[c.n];if(M&&(M.g.length||M.b.length)){const cm=n=>D.comps.find(x=>x.n===n);
-  const row=(m,g)=>{const x=cm(m[0]);return `<div class="mur" data-n="${esc(m[0])}">${x?tier(x.t)+ic('c:'+x.carry,x.carry):''}<span class="mn">${esc(m[0])}</span><b class="${g?'good':'bad'}">${m[4]>0?'+':'−'}${Math.abs(m[4]).toFixed(0)}%</b></div>`;};
+  const row=(m,g)=>{const x=cm(m[0]);return `<div class="mur mq1 ${g?'g':'b'}" data-n="${esc(m[0])}" title="${esc(m[0])}"><span class="mqi">${x?ic('c:'+x.carry,x.carry)+tier(x.t):''}</span><b class="mqv">${m[4]>0?'+':'−'}${Math.abs(m[4]).toFixed(0)}%</b><span class="mqn">${esc(m[0])}</span></div>`;};
   const ct=M.ct&&M.ct[0]>=30&&M.ct[1]!=null&&M.ct[3]!=null?`<div class="muct">Contested (2+ in the lobby): <b class="${M.ct[1]-M.ct[3]>=0.15?'bad':''}">${M.ct[1].toFixed(2)}</b> avg place vs ${M.ct[3].toFixed(2)} alone <small>(${M.ct[0]} games)</small></div>`:'';
-  h+=`<div class="dM"><h3>Matchups</h3><p class="iip">How often this comp places above another in the same lobby, compared with what both comps' overall strength predicts. Only clear results with 50+ shared lobbies.</p><div class="mug"><div><h4>Good matchups</h4>${M.g.map(m=>row(m,1)).join('')||'<p class="iip" style="display:block">None clear yet</p>'}</div><div><h4>Counters</h4>${M.b.map(m=>row(m,0)).join('')||'<p class="iip" style="display:block">None clear yet</p>'}</div></div>${ct}</div>`;}}
+  h+=`<div class="dM"><h3>Matchups</h3><p class="iip">How often this comp places above another in the same lobby, compared with what both comps' overall strength predicts. Only clear results with 50+ shared lobbies.</p><div class="mug mqw"><div><h4 class="mqh g"><i>▲</i>Good matchups</h4>${M.g.length?`<div class="mq">${M.g.map(m=>row(m,1)).join('')}</div>`:''||'<p class="iip" style="display:block">None clear yet</p>'}</div><div><h4 class="mqh b"><i>▼</i>Counters</h4>${M.b.length?`<div class="mq">${M.b.map(m=>row(m,0)).join('')}</div>`:''||'<p class="iip" style="display:block">None clear yet</p>'}</div></div>${ct}</div>`;}}
  h+=`<div class="dU"><h3>Units on board</h3><div class="uts">${c.units.map(([u,p])=>`<span>${ic('c:'+u,u)||esc(u)}${p}%</span>`).join('')}</div></div>`;
  const mx=Math.max(...c.lv.map(x=>x[1]));
  h+=`<div class="dL"><h3>Final level</h3><div class="lvs">${c.lv.map(([l,n,a])=>`<div><span>Lvl ${l}</span><i style="width:${Math.round(100*n/mx)}%" title="${n} games"></i><b class="${cls(a,n)}">${f2(a)}</b></div>`).join('')}</div>
