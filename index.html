@@ -1843,7 +1843,7 @@ header .calb .nbg{top:-8px;right:-8px}
 <span class="sp">Set 19 - Patch 19.2b · <span id="upd" title=""></span><button type="button" class="clb" id="clb" hidden aria-haspopup="dialog">What's new</button></span>
 <a class="by" href="https://x.com/ImpetuousPanda" target="_blank" rel="noopener"><span class="byw">by </span>@ImpetuousPanda</a>
 <a class="ladm" id="ladm" href="#ladder" aria-label="Ladder Stats" title="Ladder Stats"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></a><a class="tipsm" id="tipsm" href="#tips" aria-label="Tech Vault" title="Tech Vault"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3.5" width="18" height="16" rx="2"/><circle cx="12" cy="11.5" r="4"/><path d="M12 7.5v1.6M12 13.9v1.6M8 11.5h1.6M14.4 11.5H16M6 19.5v1.5M18 19.5v1.5"/></svg></a><a class="colm" id="colm" href="#collab" aria-label="Collab Variations" title="Collab Variations"><span class="ic" id="colmic" aria-hidden="true"></span></a><a class="patm" id="patm" href="#patch" aria-label="Patch Changes" title="Patch Changes"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 15V4M3.5 7.5 7 4l3.5 3.5" stroke="#6aa84f"/><path d="M17 9v11M13.5 16.5 17 20l3.5-3.5" stroke="#e06666"/></svg></a><a class="lootm" id="lootm" href="#loot" aria-label="Loot Tables" title="Loot Tables"><span class="lic" aria-hidden="true"></span></a><a class="artm" id="artm" href="#artifacts" aria-label="Artifacts" title="Artifacts" hidden><span class="aic" aria-hidden="true"></span></a><button type="button" class="clb clbm" id="clbm" hidden aria-haspopup="dialog">What's new</button>
-<a class="calm" id="calm" href="#calendar" aria-label="Esports calendar" title="Esports calendar"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></a>
+<a class="calm" id="calm" href="#esports" aria-label="Esports calendar" title="Esports calendar"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></a>
 </div>
 <header class="top">
 <div class="hl"><a class="ban" id="ban" href="#comps"><svg class="tabi" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 6h3M4 12h3M4 18h3M10 6h10M10 12h10M10 18h10"/></svg><div class="kick">Set 19 - Patch 19.2b</div><h1>Meta Tierlist</h1></a>
@@ -1863,7 +1863,7 @@ header .calb .nbg{top:-8px;right:-8px}
 </div>
 </nav>
 <div class="hr">
-<a class="calb" id="calb" href="#calendar" title="Esports calendar" aria-label="Esports calendar"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg><span class="calt">Esports</span></a>
+<a class="calb" id="calb" href="#esports" title="Esports calendar" aria-label="Esports calendar"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg><span class="calt">Esports</span></a>
 </div>
 </header>
 <section id="v-comps">
@@ -2455,13 +2455,14 @@ if(D.cl&&D.cl.length){const b=document.getElementById('clb'),m=document.getEleme
   ['clb','clbm','clbf'].forEach(id=>{const x=document.getElementById(id);if(x)x.addEventListener('click',open);});document.getElementById('clx').addEventListener('click',close);
   m.addEventListener('click',e=>{if(e.target===m)close();});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden)close();});}
 // ---- "NEW" badges on nav tabs (ImpetuousPanda 18 Dec): newest changelog entry with a "tab" field (last 7 days); gone once this browser opens that tab
+/* old #calendar links -> #esports */function escRedir(){const h=location.hash;if(h==='#calendar'||h.startsWith('#calendar?'))history.replaceState(null,'','#esports'+h.slice(9));}escRedir();addEventListener('hashchange',escRedir);
 const NB=D.nb||{},NBT={ladder:['ladb','ladm'],tips:['tipsb','tipsm'],collab:['colb','colm'],patch:['patb','patm'],loot:['lootb','lootm'],artifacts:['artb','artm'],unitdex:['uib'],calendar:['calb','calm']};
 let nbSeenM={};try{nbSeenM=JSON.parse(localStorage.getItem('bamboo.seen')||'{}')||{};}catch(e){}
 function nbDraw(){Object.entries(NBT).forEach(([k,ids])=>{const on=!!NB[k]&&nbSeenM[k]!==NB[k][0]&&Date.now()-Date.parse(NB[k][0].slice(0,10)+'T00:00:00')<7*864e5;ids.forEach(id=>{const el=document.getElementById(id);if(!el)return;let b=el.querySelector('.nbg');
   if(on&&!b){b=document.createElement('span');b.className='nbg';b.textContent='NEW';b.setAttribute('aria-hidden','true');el.appendChild(b);el.classList.add('hasnb');}
   if(b){b.hidden=!on;el.classList.toggle('hasnb',on);if(on)el.title=(el.getAttribute('aria-label')||el.textContent.replace('NEW','').trim())+' · New: '+NB[k][1];}});});}
 function nbSeen(k){if(!NB[k]||nbSeenM[k]===NB[k][0])return;nbSeenM[k]=NB[k][0];try{localStorage.setItem('bamboo.seen',JSON.stringify(nbSeenM));}catch(e){}nbDraw();}
-function nbRoute(){const h=location.hash.slice(1).split('?')[0];if(['tips','collab','patch','loot','artifacts','calendar'].includes(h))nbSeen(h);else if(h==='ladder')nbSeen('ladder');else if(/cost/.test(h))nbSeen('unitdex');}
+function nbRoute(){const h=location.hash.slice(1).split('?')[0];if(['tips','collab','patch','loot','artifacts','esports'].includes(h))nbSeen(h==='esports'?'calendar':h);else if(h==='ladder')nbSeen('ladder');else if(/cost/.test(h))nbSeen('unitdex');}
 ['ladb','ladm'].forEach(id=>{const el=document.getElementById(id);if(el)el.addEventListener('click',()=>nbSeen('ladder'));});
 nbDraw();nbRoute();addEventListener('hashchange',nbRoute);
 // ---- artifact page (#artifacts) ----
@@ -3148,7 +3149,7 @@ const route=()=>{if(HB()==='ladder'){hide();cibar.hidden=true;LDV.forEach(id=>{c
   document.getElementById('v-lad').hidden=true;['ladb','ladm'].forEach(id=>{const b=document.getElementById(id);if(b)b.removeAttribute('aria-current');});
 const ci=HB()==='comp-items'?compItems(decodeURIComponent((location.hash.split('?c=')[1]||'').split('&')[0])):null;
   document.documentElement.classList.toggle('uiv',costsFromHash().length>0);
-  const cs=ci?['c']:costsFromHash(),cal=HB()==='calendar',loot=HB()==='loot',tips=HB()==='tips',artp=HB()==='artifacts'&&!!D.artp,col=HB()==='collab',pat=HB()==='patch',gp=HB()==='gameplan';hide();
+  const cs=ci?['c']:costsFromHash(),cal=HB()==='esports',loot=HB()==='loot',tips=HB()==='tips',artp=HB()==='artifacts'&&!!D.artp,col=HB()==='collab',pat=HB()==='patch',gp=HB()==='gameplan';hide();
   cibar.hidden=!ci;document.querySelector('#v-items .bar').classList.toggle('cimode',!!ci);
   if(!cal&&!col&&!pat&&!ci&&!gp&&!loot&&!artp&&!tips)lastView=HB()||'comps';
   document.getElementById('v-comps').hidden=!!cs.length||cal||col||pat||gp||loot||artp||tips;document.getElementById('v-tips').hidden=!tips;['tipsb','tipsm'].forEach(id=>{const b=document.getElementById(id);if(tips)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});document.getElementById('v-artp').hidden=!artp;['artb','artm'].forEach(id=>{const b=document.getElementById(id);if(artp)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});document.getElementById('v-loot').hidden=!loot;['lootb','lootm'].forEach(id=>{const b=document.getElementById(id);if(loot)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});document.getElementById('v-patch').hidden=!pat;document.getElementById('v-gp').hidden=!gp;
@@ -3198,7 +3199,7 @@ const placeUI=()=>{const v=document.querySelector('.views'),hint=document.queryS
 const placeSoon=()=>requestAnimationFrame(()=>{placeUI();requestAnimationFrame(placeUI);});
 addEventListener('resize',placeSoon);addEventListener('hashchange',placeSoon);addEventListener('load',placeSoon);document.fonts&&document.fonts.ready.then(placeSoon);
 document.getElementById('uib').addEventListener('click',e=>{if(costsFromHash().length){e.preventDefault();location.hash='comps';}});   // clicked again while open: back to the tier list
-['calb','calm'].forEach(id=>document.getElementById(id).addEventListener('click',e=>{if(HB()==='calendar'){e.preventDefault();location.hash=lastView;}}));
+['calb','calm'].forEach(id=>document.getElementById(id).addEventListener('click',e=>{if(HB()==='esports'){e.preventDefault();location.hash=lastView;}}));
 ['colb','colm'].forEach(id=>document.getElementById(id).addEventListener('click',e=>{if(HB()==='collab'){e.preventDefault();location.hash=lastView;}}));
 // leaving the Collab tab clears its unit search
 let _wasCollab=HB()==='collab';addEventListener('hashchange',()=>{const now=HB()==='collab';if(_wasCollab&&!now&&q3.value){q3.value='';applyCollab();}_wasCollab=now;});
