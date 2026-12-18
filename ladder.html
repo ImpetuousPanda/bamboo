@@ -194,7 +194,7 @@ function kpis(){const t=(R==='all'?TT():TT().reg[R])||{g:0};
  document.getElementById('base').textContent=f2(base());}
 const FXS=c=>c&&c.fx?`<sup class="fxs" title="Games from ${esc(c.fx)} onwards only (after the Smeech unlock bugfix)">*</sup>`:'';
 function mini(list,fmt){return list.map(c=>{const s=S(c);return `<div class="mini" data-n="${esc(c.n)}">${ic('c:'+c.carry,c.carry)}${tier(c.t)}<span class="nm">${esc(c.n)}${FXS(c)}</span><span class="v ${cls(s.a,s.g)}">${fmt(s)}</span><span class="g">${s.g} games</span></div>`}).join('')||'<p>None right now.</p>'}
-function fxnote(){const L=D.comps.filter(c=>c.fx);const el=document.getElementById('fxnote');if(el)el.innerHTML=L.length?`* ${L.map(c=>esc(c.n)).join(', ')}: games from ${esc(L[0].fx)} onwards only, after the Smeech unlock bugfix (R&amp;B / Mel boards). Earlier games of these comps were skewed by the bug.`:'';}
+function fxnote(){const L=D.comps.filter(c=>c.fx);const el=document.getElementById('fxnote');const F=(D.tot||{}).fix||{};const g0=F.full&&F.label?`Note: "Whole patch" only counts games from the Smeech unlock bugfix (${esc(F.label)}) onwards.`:'';if(el)el.innerHTML=g0+(g0&&L.length?'<br>':'')+(L.length?`* ${L.map(c=>esc(c.n)).join(', ')}: games from ${esc(L[0].fx)} onwards only, after the Smeech unlock bugfix (R&amp;B / Mel boards). Earlier games of these comps were skewed by the bug.`:'');}
 function cards(){fxnote();const cs=D.comps.filter(c=>S(c).g>0),b=base();
  const best=cs.filter(c=>c.t!=='X'&&S(c).g>=SC(R==='all'?300:100)).sort((x,y)=>S(x).a-S(y).a).slice(0,5);
  const fresh=cs.filter(c=>c.t==='New'&&S(c).g>=50).sort((x,y)=>S(x).a-S(y).a);
