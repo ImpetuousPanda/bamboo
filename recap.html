@@ -78,18 +78,17 @@ body.kdx-embed #kdx>div{padding:4px 0 8px !important;max-width:none !important}
 <section aria-label="Standings" style="flex:1 1 640px;min-width:0;border-radius:14px;background:#0f130d;border:1px solid #1f2a19;overflow:hidden">
 <div style="display:flex;align-items:baseline;gap:10px;padding:13px 16px;border-bottom:1px solid #1f2a19;flex-wrap:wrap"><h2 style="margin:0;font-size:16px;font-weight:900">Standings</h2><span style="font-size:12px;color:#8b947f">click a player to see their boards · career = Tier 1 avg since Set 11</span></div>
 <div style="overflow-x:auto"><div style="min-width:640px">
-<div style="display:grid;grid-template-columns:24px 1fr 34px 40px 30px 150px 44px 52px 30px;gap:7px;padding:7px 14px;font-size:10px;font-weight:800;letter-spacing:.08em;color:#6d7566;text-transform:uppercase"><span>#</span><span>Player</span><span>Pts</span><span>Avg</span><span>T4</span><span>{{gh}}</span><span>Career</span><span>vs car.</span><span></span></div>
+<div style="display:grid;grid-template-columns:24px 1fr 34px 40px 46px 150px 44px 30px;gap:7px;padding:7px 14px;font-size:10px;font-weight:800;letter-spacing:.08em;color:#6d7566;text-transform:uppercase"><span>#</span><span>Player</span><span>Pts</span><span>Avg</span><span>Top4%</span><span>{{gh}}</span><span>Career</span><span></span></div>
 <sc-for list="{{rows}}" as="s" hint-placeholder-count="32">
 <sc-if value="{{s.cut}}" hint-placeholder-val="{{false}}"><div style="display:flex;align-items:center;gap:10px;padding:5px 14px;font-size:10px;font-weight:900;letter-spacing:.12em;color:#ff8f6b;text-transform:uppercase"><span style="flex:1;height:1px;background:#4a2a1f"></span>{{s.cut}}<span style="flex:1;height:1px;background:#4a2a1f"></span></div></sc-if>
-<div class="kda-row" role="button" tabindex="0" aria-pressed="{{s.on}}" onClick="{{s.pick}}" style="display:grid;grid-template-columns:24px 1fr 34px 40px 30px 150px 44px 52px 30px;gap:7px;align-items:center;height:32px;padding:0 14px;border-top:1px solid #161c13;background:{{s.bg}};box-shadow:{{s.sh}};opacity:{{s.op}}">
+<div class="kda-row" role="button" tabindex="0" aria-pressed="{{s.on}}" onClick="{{s.pick}}" style="display:grid;grid-template-columns:24px 1fr 34px 40px 46px 150px 44px 30px;gap:7px;align-items:center;height:32px;padding:0 14px;border-top:1px solid #161c13;background:{{s.bg}};box-shadow:{{s.sh}};opacity:{{s.op}}">
 <span style="font-size:12px;font-weight:800;color:#8b947f">{{s.r}}</span>
 <span style="display:flex;align-items:center;gap:7px;min-width:0"><img src="{{s.flag}}" alt="{{s.c}}" style="width:18px;height:13px;border-radius:2px;flex:none"><span style="font-size:13px;font-weight:800;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{s.n}}</span><sc-if value="{{s.short}}" hint-placeholder-val="{{false}}"><span title="{{s.short}}" style="font-size:10px;color:#ffb35c">●</span></sc-if><sc-if value="{{s.tag}}" hint-placeholder-val="{{false}}"><span style="flex:none;font-size:9px;font-weight:900;letter-spacing:.08em;color:{{s.tagc}};border:1px solid {{s.tagc}};border-radius:4px;padding:1px 5px">{{s.tag}}</span></sc-if></span>
 <span style="font-size:13px;font-weight:900;color:#fff">{{s.pts}}</span>
 <span style="font-size:12.5px;font-weight:800;color:{{s.ac}}">{{s.a}}</span>
-<span style="font-size:12px;color:#c9d2bf">{{s.t4}}</span>
+<span style="font-size:12px;color:#c9d2bf">{{s.t4p}}</span>
 <span style="display:flex;gap:3px"><sc-for list="{{s.chips}}" as="c" hint-placeholder-count="6"><span style="width:20px;height:20px;border-radius:5px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;background:{{c.bg}};color:{{c.fg}}">{{c.v}}</span></sc-for></span>
 <span style="font-size:12px;font-weight:700;color:#a9b59c">{{s.car}}</span>
-<span style="font-size:12px;font-weight:900;color:{{s.cdc}}">{{s.cd}}</span>
 <img src="{{s.fimg}}" alt="{{s.fn}}" title="{{s.fn}}" style="width:24px;height:24px;border-radius:6px;object-fit:cover;border:1px solid #2a3522">
 </div>
 </sc-for>
