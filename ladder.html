@@ -320,4 +320,5 @@ document.querySelectorAll('#vt button').forEach(b=>b.onclick=()=>{document.query
 document.getElementById('q').oninput=table;document.getElementById('few').onchange=table;
 ldxSync();LDM.addEventListener('change',()=>{ldxSync();table();});
 kpis();cards();table();ws();
+try{const s=JSON.parse(localStorage.getItem('bamboo.seen')||'{}')||{};s.ladder="2026-12-18|Ladder Stats: new Dex layout";localStorage.setItem('bamboo.seen',JSON.stringify(s));}catch(e){}
 </script></body></html>
