@@ -260,7 +260,7 @@ function ldxShell(){const v=document.getElementById('ldx');if(v.dataset.on)retur
 function ldxList(){ldxShell();const q=document.getElementById('ldq').value.trim().toLowerCase(),few=document.getElementById('ldfew').checked;
  const cs=D.comps.filter(c=>S(c).g>0&&(few||S(c).g>=100)&&(!q||c.n.toLowerCase().includes(q)||c.units.some(([u])=>u.toLowerCase().includes(q))))
   .sort((x,y)=>{const a=sortK==='n'?x.n.localeCompare(y.n):S(x)[sortK]-S(y)[sortK];return a*(sortK==='n'?sortD:sortD)});
- const SK=[['g','Games'],['a','Avg place'],['t4','Top 4'],['w','Win %']];
+ const SK=[['g','Pick rate'],['a','Avg place'],['t4','Top 4'],['w','Win %']];
  document.getElementById('lxs').innerHTML=SK.map(([k,l])=>`<button type="button" data-lxs="${k}" aria-pressed="${sortK===k}">${l}${sortK===k?`<i>${sortD<0?'↓':'↑'}</i>`:''}</button>`).join('');
  document.getElementById('lxc').textContent=cs.length+' comp'+(cs.length===1?'':'s');
  const val=c=>{const s=S(c);return sortK==='t4'?s.t4+'%':sortK==='w'?s.w+'%':f2(s.a)},vc=c=>sortK==='t4'||sortK==='w'?'':cls(S(c).a,S(c).g);
