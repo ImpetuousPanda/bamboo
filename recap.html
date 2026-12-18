@@ -152,9 +152,9 @@ body.kdx-embed #kdx>div{padding:4px 0 8px !important;max-width:none !important}
 <section aria-label="Comps" style="border-radius:14px;background:#0f130d;border:1px solid #1f2a19;overflow:hidden">
 <div style="display:flex;align-items:baseline;gap:10px;padding:13px 16px;border-bottom:1px solid #1f2a19;flex-wrap:wrap"><h2 style="margin:0;font-size:16px;font-weight:900">Comps at the K/DA Cup</h2><span style="font-size:12px;color:#8b947f">same comp buckets and tiers as Ladder Stats · pick rate = players on it per lobby of 8</span></div>
 <div style="overflow-x:auto"><div style="min-width:980px">
-<div style="display:grid;grid-template-columns:250px 54px 150px 54px 54px 46px 130px 1fr;gap:10px;padding:8px 16px;font-size:10px;font-weight:800;letter-spacing:.08em;color:#6d7566;text-transform:uppercase"><span>Comp</span><span>Boards</span><span>Pick rate</span><span>Avg</span><span>Top 4</span><span>Wins</span><span>Placements 1→8</span><span>Best player on it</span></div>
-<sc-for list="{{d.comps}}" as="c" hint-placeholder-count="20"><div style="display:grid;grid-template-columns:250px 54px 150px 54px 54px 46px 130px 1fr;gap:10px;align-items:center;padding:6px 16px;border-top:1px solid #161c13">
-<span style="display:flex;align-items:center;gap:9px;min-width:0"><img src="{{c.img}}" alt="" style="width:30px;height:30px;border-radius:7px;object-fit:cover;border:1px solid #2a3522"><span style="font-size:13px;font-weight:800;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{c.n}}</span><sc-if value="{{c.t}}" hint-placeholder-val="{{true}}"><span style="font-size:10px;font-weight:900;color:#0b0d0a;background:{{c.tc}};border-radius:4px;padding:1px 5px">{{c.t}}</span></sc-if><sc-if value="{{c.auto}}" hint-placeholder-val="{{false}}"><span title="boards sorted by unit proximity" style="font-size:10px;font-weight:800;color:#ffb35c">+{{c.auto}} auto</span></sc-if></span>
+<div style="display:grid;grid-template-columns:330px 54px 150px 54px 54px 46px 130px 1fr;gap:10px;padding:8px 16px;font-size:10px;font-weight:800;letter-spacing:.08em;color:#6d7566;text-transform:uppercase"><span>Comp</span><span>Boards</span><span>Pick rate</span><span>Avg</span><span>Top 4</span><span>Wins</span><span>Placements 1→8</span><span>Best player on it</span></div>
+<sc-for list="{{d.comps}}" as="c" hint-placeholder-count="20"><div style="display:grid;grid-template-columns:330px 54px 150px 54px 54px 46px 130px 1fr;gap:10px;align-items:center;padding:8px 16px;border-top:1px solid #161c13;background:linear-gradient(90deg,color-mix(in srgb,{{c.col}} 22%,transparent),transparent 340px)">
+<span style="display:flex;align-items:center;gap:12px;min-width:0"><span role="img" aria-label="{{c.n}}" style="flex:none;border-radius:10px;{{c.ico}}"></span><span style="font-size:16px;font-weight:800;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{c.n}}</span><sc-if value="{{c.t}}" hint-placeholder-val="{{true}}"><span style="font-size:10px;font-weight:900;color:#0b0d0a;background:{{c.tc}};border-radius:4px;padding:1px 5px">{{c.t}}</span></sc-if><sc-if value="{{c.auto}}" hint-placeholder-val="{{false}}"><span title="boards sorted by unit proximity" style="font-size:10px;font-weight:800;color:#ffb35c">+{{c.auto}} auto</span></sc-if></span>
 <span style="font-size:13px;font-weight:800">{{c.g}}</span>
 <span style="display:flex;align-items:center;gap:7px"><span style="flex:1;height:7px;border-radius:4px;background:#1a2016;overflow:hidden"><span style="display:block;height:100%;width:{{c.prw}};background:#8fd14f"></span></span><span style="font-size:12px;color:#c9d2bf;width:34px">{{c.pr}}</span></span>
 <span style="font-size:13px;font-weight:900;color:{{c.ac}}">{{c.a}}</span>
@@ -347,7 +347,7 @@ class Component extends DCLogic {
     const st = this.state || {};
     const reg = st.reg || this.props.region || 'EMEA';
     const tabs = ['APAC','EMEA','AMER'].map(r => ({ r, on: r === reg ? 'true' : 'false', bg: r === reg ? '#8fd14f' : 'transparent', fg: r === reg ? '#0b0d0a' : '#a9b59c', pick: () => this.setState({ reg: r, sel: null, open: false }) }));
-    const mt = ['Standings + player comps','K/DA Cup stats','TPC season'].map((t, i) => ({ t, fg: i === 0 ? '#fff' : '#8b947f', bc: i === 0 ? '#8fd14f' : 'transparent' }));
+    const mt = ['K/DA Cup stats','Standings + player comps','TPC season'].map((t, i) => ({ t, fg: i === 1 ? '#fff' : '#8b947f', bc: i === 1 ? '#8fd14f' : 'transparent' }));
     const d = DATA[reg];
     if (!d) return { tabs, mt, reg, showReg: true, none: true, amer: amerMsg('Standings and boards'), has: false, d: { spot: { chips: [], best: {} }, kpi: [] }, rows: [], dd: [], boards: [], p: {}, spotUnits: [], open: false, toggle: () => {} };
     const selN = st.sel || d.stand[0].n;
@@ -379,7 +379,7 @@ class Component extends DCLogic {
     const st = this.state || {};
     const reg = st.reg || this.props.filter || 'ALL';
     const tabs = ['ALL','APAC','EMEA','AMER'].map(r => ({ r: r === 'ALL' ? 'All' : r, on: r === reg ? 'true' : 'false', bg: r === reg ? '#8fd14f' : 'transparent', fg: r === reg ? '#0b0d0a' : '#a9b59c', pick: () => this.setState({ reg: r }) }));
-    const mt = ['Standings + player comps','K/DA Cup stats','TPC season'].map((t, i) => ({ t, fg: i === 1 ? '#fff' : '#8b947f', bc: i === 1 ? '#8fd14f' : 'transparent' }));
+    const mt = ['K/DA Cup stats','Standings + player comps','TPC season'].map((t, i) => ({ t, fg: i === 0 ? '#fff' : '#8b947f', bc: i === 0 ? '#8fd14f' : 'transparent' }));
     const d = DATA[reg];
     if (!d) return { tabs, mt, showReg: true, none: true, amer: amerMsg('Stats'), has: false, d: { comps: [], itemized: [], units: [], three: [], lvl: [] }, kpi: [], lists: [], rev: [] };
     const kpi = [
@@ -409,7 +409,7 @@ class Component extends DCLogic {
     const st = this.state || {};
     const reg = st.reg || this.props.region || 'EMEA';
     const tabs = ['APAC','EMEA','AMER'].map(r => ({ r, on: r === reg ? 'true' : 'false', bg: r === reg ? '#8fd14f' : 'transparent', fg: r === reg ? '#0b0d0a' : '#a9b59c', pick: () => this.setState({ reg: r }) }));
-    const mt = ['Standings + player comps','K/DA Cup stats','TPC season'].map((t, i) => ({ t, fg: i === 2 ? '#fff' : '#8b947f', bc: i === 2 ? '#8fd14f' : 'transparent' }));
+    const mt = ['K/DA Cup stats','Standings + player comps','TPC season'].map((t, i) => ({ t, fg: i === 2 ? '#fff' : '#8b947f', bc: i === 2 ? '#8fd14f' : 'transparent' }));
     const d = { ...DATA, cols: DATA.cols.map(c => ({ ...c, sc: c.live ? '#8b947f' : '#ffb35c', sub: c.live ? c.sub : (Date.now() < AMER_T ? 'Day 1 starts ' + new Date(AMER_T).toLocaleString([], { weekday: 'short', hour: '2-digit', minute: '2-digit' }) + ' your time' : 'Day 1 live now'), rows: c.rows.map(r => ({ ...r, op: r.cut ? '.55' : '1' })) })) };
     return { tabs, mt, reg, showReg: false, d, cards: DATA.cards[reg] };
   }
@@ -418,19 +418,22 @@ class Component extends DCLogic {
 return Component; })
 ];
 const root = document.getElementById('kdx');
-let tab = 0, comp = null, R0 = null;
+let tab = 1, comp = null, R0 = null;
+const NAV = [1, 0, 2], HASH = ['standings', 'stats', 'season'];  // nav order: stats, standings, season (component index)
 function tzRegion(D) { const z = (Intl.DateTimeFormat().resolvedOptions().timeZone || ''); const r = /^America/.test(z) ? 'AMER' : /^(Asia|Australia|Pacific)/.test(z) ? 'APAC' : 'EMEA'; return D.t1[r] ? r : 'EMEA'; }
+let userReg = null;
 function show(i, reg) {
-  tab = i; const C = COMPS[i](i === 0 ? DATA.t1 : i === 1 ? DATA.t2 : DATA.t3);
+  tab = i; reg = userReg || (i === 1 ? 'ALL' : tzRegion(DATA)); if (reg === 'ALL' && i !== 1) reg = tzRegion(DATA); const C = COMPS[i](i === 0 ? DATA.t1 : i === 1 ? DATA.t2 : DATA.t3);
   comp = new C({ region: reg }, paint); if (reg) comp.state.reg = reg; paint();
 }
 function paint() {
+  if (comp.state.reg) userReg = comp.state.reg;
   const vals = comp.renderVals(); const f = document.createDocumentFragment();
   build(document.getElementById('kdT' + (tab + 1)).content, vals, f);
   root.replaceChildren(f);
   root.querySelectorAll('nav[aria-label="Tournament sections"]').forEach(nv => { nv.classList.add('kdx-nav'); nv.setAttribute('role', 'tablist');
-    [...nv.children].forEach((s, i) => { s.setAttribute('role', 'tab'); s.tabIndex = 0; s.setAttribute('aria-selected', i === tab);
-      const go = () => { const r = comp.state.reg || comp.props.region; show(i, r); if (!EMBED) history.replaceState(null, '', '#' + ['standings', 'stats', 'season'][i]); };
+    [...nv.children].forEach((s, i) => { s.setAttribute('role', 'tab'); s.tabIndex = 0; s.setAttribute('aria-selected', NAV[i] === tab);
+      const ci = NAV[i]; const go = () => { const r = comp.state.reg || comp.props.region; show(ci, r); if (!EMBED) history.replaceState(null, '', '#' + HASH[ci]); };
       s.addEventListener('click', go); s.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } }); }); });
   postH();
 }
@@ -439,7 +442,7 @@ function postH() { if (!EMBED || parent === window) return; const h = document.d
 if (EMBED && window.ResizeObserver) new ResizeObserver(postH).observe(document.body);
 let DATA;
 fetch('recap.json', { cache: 'no-cache' }).then(r => r.json()).then(d => { DATA = d;
-  const h = location.hash.slice(1); show(['standings', 'stats', 'season'].indexOf(h) > 0 ? ['standings', 'stats', 'season'].indexOf(h) : 0, tzRegion(d));
+  const hi = HASH.indexOf(location.hash.slice(1)); show(hi >= 0 ? hi : 1, tzRegion(d));
 }).catch(() => { root.innerHTML = '<p class="kdx-load">Could not load the recap. Try reloading the page.</p>'; });
 </script>
 </body>
