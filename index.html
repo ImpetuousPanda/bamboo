@@ -1765,6 +1765,14 @@ html.cpt #cpt .cpc.lp-it{position:relative}
  .brand #clbm:not([hidden])::after{content:"";position:absolute;top:1px;right:1px;width:7px;height:7px;border-radius:50%;background:var(--bam)}
  html.uiv .brand .costs{display:none!important}
 }
+
+/* Dex: back to Compact button (ImpetuousPanda 19 Dec) */
+.dxbk{display:none}
+html.cdx #v-comps>.bar>.dxbk{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:8px;height:44px;padding:0 16px 0 12px;margin-right:auto;border:1px solid #3a4234;border-radius:10px;background:#131a11;color:#e8eedf;font:800 15px Inter,sans-serif;white-space:nowrap}
+html.cdx #v-comps>.bar>.dxbk:not([hidden]){display:flex!important}
+html.cdx #v-comps>.bar>.dxbk svg{color:var(--bam)}
+html.cdx #v-comps>.bar>.dxbk:hover{border-color:var(--bam);background:#1a2316;color:#fff}
+html.cdx #v-comps>.bar>.dxbk:focus-visible{outline:2px solid var(--bam);outline-offset:2px}
 </style>
 <style>
 .mqw{display:grid;grid-template-columns:1fr 1fr;gap:18px}.mqw>div{min-width:0}
@@ -1926,6 +1934,7 @@ header .calb .nbg{top:-8px;right:-8px}
 </div>
 <section id="v-comps">
 <div class="bar" role="group" aria-label="Filter">
+<button type="button" class="dxbk" id="dxbk" aria-label="Back to the compact tier list"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back to Compact</button>
 <button class="chip" type="button" data-t="" aria-pressed="true">All</button>
 <button class="chip" type="button" data-t="S" aria-pressed="false"><span class="sw" style="background:#e06666"></span>S</button>
 <button class="chip" type="button" data-t="A" aria-pressed="false"><span class="sw" style="background:#f6b26b"></span>A</button>
@@ -3509,6 +3518,9 @@ set(mode);})();
 </script>
 <script>/* one-row header: keep the open tab in view when the tab strip scrolls */
 (()=>{const h=document.querySelector('.brand header.top');if(!h)return;const f=()=>setTimeout(()=>{if(h.scrollWidth<=h.clientWidth+2)return;const a=h.querySelector('[aria-current]');if(!a)return;const l=a.getBoundingClientRect().left-h.getBoundingClientRect().left+h.scrollLeft;h.scrollLeft=Math.max(0,l-40);},60);new MutationObserver(f).observe(h,{subtree:true,attributes:true,attributeFilter:['aria-current']});addEventListener('load',f);})();
+</script>
+<script>/* Dex back button: same as pressing Compact */
+(()=>{const b=document.getElementById('dxbk');if(!b)return;b.addEventListener('click',()=>{const c=document.querySelector('.vmode button[data-vm="compact"]');if(c)c.click();scrollTo({top:0,behavior:'instant'});});})();
 </script>
 </body>
 </html>
