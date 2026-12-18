@@ -1707,6 +1707,64 @@ html.cpt #cpt .cpc.lp-it{position:relative}
 
 #cpt .lp-fbs .lp-fb{cursor:pointer}#cpt .lp-fbs .lp-fb:hover .lp-go{background:#a6e264}
 #cpt .lp-fv[aria-pressed=true]{color:#ffd966!important;text-shadow:0 0 6px rgba(255,217,102,.6)}
+
+/* one-row header (ImpetuousPanda 19 Dec): logo + tabs + What's new on one row */
+.lgw{display:flex;flex-direction:column;flex:none}
+.mby{margin:-15px 0 0 52px;line-height:15px;font-size:11.5px;font-weight:700;color:var(--mut);text-decoration:none;white-space:nowrap}
+.mby b{color:var(--bam);font-weight:800}.mby:hover b{text-decoration:underline}
+.mwn{display:flex;flex-direction:column;align-items:flex-end;gap:3px;flex:none;white-space:nowrap}
+.mwn .clb{margin:0;display:flex;align-items:center;gap:6px;height:28px;padding:0 11px;box-sizing:border-box}
+.mwn .clb[hidden]{display:none}
+.mwn .clb i{width:7px;height:7px;border-radius:50%;background:var(--bam);box-shadow:0 0 6px var(--bam)}
+.mwsub{font-size:10.5px;color:var(--mut);font-weight:600}
+@media (min-width:760px){
+ .brand{flex-wrap:nowrap!important;align-items:center;gap:0 18px!important;padding-bottom:0!important;margin-bottom:18px!important;border-bottom:1px solid #222b1e!important}
+ .brand .logo .tg{display:none}
+ .brand .logo .wm{padding-bottom:15px}
+ .brand header.top{flex:1;min-width:0;border-bottom:0!important;margin:0!important;flex-wrap:nowrap!important;overflow:visible!important}
+ .brand #clbm{display:none!important}
+}
+@media (min-width:760px) and (max-width:1609px){
+ .rd .brand .ban,.rd .brand .side4>a,.rd .brand .uib{padding:0 8px!important;font-size:14px!important}
+}
+@media (min-width:760px) and (max-width:1499px){
+ .rd .brand .side4>a svg,.rd .brand .ban svg,.rd .brand .uib svg,.rd .brand .side4 .lic,.rd .brand .side4 .ic{display:none!important}
+ .brand .logo .wn{font-size:24px}.brand .logo svg{width:32px;height:36px}.mby{margin-left:44px}
+ .mwsub{display:none}
+ .rd .brand .calb{padding:0 9px}
+}
+@media (min-width:760px) and (max-width:1180px){
+ .brand{gap:0 10px!important}.rd .brand .ban,.rd .brand .side4>a,.rd .brand .uib{padding:0 6px!important;font-size:13px!important}
+ .brand .logo .wm,.mby{display:none}
+ .mwn .clb{font-size:0;width:30px;padding:0;justify-content:center;border-radius:50%;position:relative}
+ .mwn .clb i{position:absolute;top:1px;right:1px;box-shadow:none}
+ .mwn .clb::before{content:"\2726";font-size:14px}
+}
+@media (min-width:760px) and (max-width:960px){
+ .brand .calb .calt{display:none!important}
+ .brand header.top{overflow-x:auto!important;overflow-y:hidden!important;padding:10px 10px 0 0!important;scrollbar-width:none}
+ .brand header.top::-webkit-scrollbar{display:none}
+}
+@media (max-width:759px),(max-height:520px) and (max-width:1000px){
+ .brand{flex-wrap:nowrap!important;gap:0 8px!important;padding-bottom:0!important;margin-bottom:12px!important;align-items:center;border-bottom:1px solid #222b1e!important}
+ .brand .logo .wm,.mby,.mwn,#ladm,#tipsm,#calm,#colm,#patm,#lootm,#artm{display:none!important}
+ .brand .logo svg{width:28px;height:31px}
+ .brand header.top{order:1;display:flex!important;flex:1;min-width:0;flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;gap:0!important;margin:0!important;padding:10px 0 0!important;-webkit-mask:linear-gradient(90deg,#000 88%,transparent);mask:linear-gradient(90deg,#000 88%,transparent)}
+ .brand header .hl,.brand header .side,.brand header .side4,.brand header .views{display:contents!important}
+ .brand header .hr{display:flex!important;margin:0!important}
+ .brand .ban,.brand .side4>a,.brand .uib,.brand .calb{all:unset;box-sizing:border-box;display:flex!important;align-items:center;gap:6px;height:44px!important;padding:0 10px!important;font:600 14px Inter,sans-serif!important;color:#a9b59c!important;white-space:nowrap;border-bottom:2px solid transparent!important;background:none!important;position:relative;cursor:pointer}
+ .brand .ban[aria-current],.brand .side4>a[aria-current],.brand .uib[aria-current],.brand .calb[aria-current]{color:#fff!important;border-bottom-color:var(--bam)!important}
+ .brand .ban .kick,.brand .uib .kick{display:none!important}
+ .brand .ban h1,.brand .uib .uit{all:unset;font:inherit}
+ .brand .ban svg,.brand .side4 svg,.brand .uib svg,.brand .calb svg{width:15px;height:15px;flex:none}
+ .brand .side4 .lic,.brand .side4 .ic{width:16px!important;height:16px!important;flex:none}
+ .brand .costs,.brand .side4>a[hidden],.brand .gpb[hidden]{display:none!important}
+ .brand .calb{color:#ffd966!important}
+ .brand #clbm:not([hidden]){order:2;display:flex!important;align-items:center;justify-content:center;flex:none;width:32px;height:32px;padding:0;margin:0;border-radius:50%;font-size:0;position:relative;box-sizing:border-box}
+ .brand #clbm:not([hidden])::before{content:"\2726";font-size:15px}
+ .brand #clbm:not([hidden])::after{content:"";position:absolute;top:1px;right:1px;width:7px;height:7px;border-radius:50%;background:var(--bam)}
+ html.uiv .brand .costs{display:none!important}
+}
 </style>
 <style>
 .mqw{display:grid;grid-template-columns:1fr 1fr;gap:18px}.mqw>div{min-width:0}
@@ -1839,12 +1897,10 @@ header .calb .nbg{top:-8px;right:-8px}
 <body>
 <main class="band">
 <div class="brand">
-<a class="logo" href="#comps" aria-label="Bamboo, the TFT toolbox: home"><svg width="40" height="44" viewBox="0 0 74 82" aria-hidden="true"><path d="M37 3 L70 22 L70 60 L37 79 L4 60 L4 22 Z" fill="#15200f" stroke="#8fd14f" stroke-width="3.5" stroke-linejoin="round"/><rect x="30" y="16" width="14" height="52" rx="4" fill="#8fd14f"/><rect x="28" y="31" width="18" height="4" rx="2" fill="#5a9a2a"/><rect x="28" y="48" width="18" height="4" rx="2" fill="#5a9a2a"/><path d="M44 33 C54 26 60 26 64 28 C58 35 51 37 44 36 Z" fill="#c6ec8f"/><path d="M30 50 C21 44 15 44 11 46 C17 53 24 55 30 54 Z" fill="#c6ec8f"/></svg><span class="wm"><span class="wn">bamboo</span><span class="tg">THE TFT TOOLBOX</span></span></a>
-<span class="sp">Set 19 - Patch 19.2b · <span id="upd" title=""></span><button type="button" class="clb" id="clb" hidden aria-haspopup="dialog">What's new</button></span>
-<a class="by" href="https://x.com/ImpetuousPanda" target="_blank" rel="noopener"><span class="byw">by </span>@ImpetuousPanda</a>
+<div class="lgw"><a class="logo" href="#comps" aria-label="Bamboo, the TFT toolbox: home"><svg width="40" height="44" viewBox="0 0 74 82" aria-hidden="true"><path d="M37 3 L70 22 L70 60 L37 79 L4 60 L4 22 Z" fill="#15200f" stroke="#8fd14f" stroke-width="3.5" stroke-linejoin="round"/><rect x="30" y="16" width="14" height="52" rx="4" fill="#8fd14f"/><rect x="28" y="31" width="18" height="4" rx="2" fill="#5a9a2a"/><rect x="28" y="48" width="18" height="4" rx="2" fill="#5a9a2a"/><path d="M44 33 C54 26 60 26 64 28 C58 35 51 37 44 36 Z" fill="#c6ec8f"/><path d="M30 50 C21 44 15 44 11 46 C17 53 24 55 30 54 Z" fill="#c6ec8f"/></svg><span class="wm"><span class="wn">bamboo</span><span class="tg">THE TFT TOOLBOX</span></span></a>
+<a class="mby" href="https://x.com/ImpetuousPanda" target="_blank" rel="noopener">by <b>@ImpetuousPanda</b></a></div>
 <a class="ladm" id="ladm" href="#ladder" aria-label="Ladder Stats" title="Ladder Stats"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></a><a class="tipsm" id="tipsm" href="#tips" aria-label="Tech Vault" title="Tech Vault"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3.5" width="18" height="16" rx="2"/><circle cx="12" cy="11.5" r="4"/><path d="M12 7.5v1.6M12 13.9v1.6M8 11.5h1.6M14.4 11.5H16M6 19.5v1.5M18 19.5v1.5"/></svg></a><a class="colm" id="colm" href="#collab" aria-label="Collab Variations" title="Collab Variations"><span class="ic" id="colmic" aria-hidden="true"></span></a><a class="patm" id="patm" href="#patch" aria-label="Patch Changes" title="Patch Changes"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 15V4M3.5 7.5 7 4l3.5 3.5" stroke="#6aa84f"/><path d="M17 9v11M13.5 16.5 17 20l3.5-3.5" stroke="#e06666"/></svg></a><a class="lootm" id="lootm" href="#loot" aria-label="Loot Tables" title="Loot Tables"><span class="lic" aria-hidden="true"></span></a><a class="artm" id="artm" href="#artifacts" aria-label="Artifacts" title="Artifacts" hidden><span class="aic" aria-hidden="true"></span></a><button type="button" class="clb clbm" id="clbm" hidden aria-haspopup="dialog">What's new</button>
 <a class="calm" id="calm" href="#esports" aria-label="Esports calendar" title="Esports calendar"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></a>
-</div>
 <header class="top">
 <div class="hl"><a class="ban" id="ban" href="#comps"><svg class="tabi" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 6h3M4 12h3M4 18h3M10 6h10M10 12h10M10 18h10"/></svg><div class="kick">Set 19 - Patch 19.2b</div><h1>Meta Tierlist</h1></a>
 <a class="ban gpb" id="gpb" href="#gameplan" hidden><div class="kick">Comps by gameplan</div><h1>Meta Gameplan</h1></a>
@@ -1866,6 +1922,8 @@ header .calb .nbg{top:-8px;right:-8px}
 <a class="calb" id="calb" href="#esports" title="Esports calendar" aria-label="Esports calendar"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg><span class="calt">Esports</span></a>
 </div>
 </header>
+<div class="mwn"><button type="button" class="clb" id="clb" hidden aria-haspopup="dialog"><i aria-hidden="true"></i>What's new</button><span class="mwsub">19.2b · <span id="upd" title=""></span></span></div>
+</div>
 <section id="v-comps">
 <div class="bar" role="group" aria-label="Filter">
 <button class="chip" type="button" data-t="" aria-pressed="true">All</button>
@@ -3448,6 +3506,9 @@ sw.addEventListener('click',e=>{const b=e.target.closest('button');if(b)set(b.da
 new MutationObserver(load).observe(vc,{attributes:true,attributeFilter:['hidden']});
 addEventListener('message',e=>{if(e.source!==f.contentWindow)return;const d=e.data||{};if(d.bamboo==='kdh'){f.style.height=Math.ceil(d.h)+'px';document.getElementById('kxload').hidden=true;}});
 set(mode);})();
+</script>
+<script>/* one-row header: keep the open tab in view when the tab strip scrolls */
+(()=>{const h=document.querySelector('.brand header.top');if(!h)return;const f=()=>setTimeout(()=>{if(h.scrollWidth<=h.clientWidth+2)return;const a=h.querySelector('[aria-current]');if(!a)return;const l=a.getBoundingClientRect().left-h.getBoundingClientRect().left+h.scrollLeft;h.scrollLeft=Math.max(0,l-40);},60);new MutationObserver(f).observe(h,{subtree:true,attributes:true,attributeFilter:['aria-current']});addEventListener('load',f);})();
 </script>
 </body>
 </html>
