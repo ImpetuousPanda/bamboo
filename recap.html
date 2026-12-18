@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>K/DA Cup recap · Bamboo</title>
+<meta name="description" content="K/DA Cup (TFT Pro Circuit #1) recap: standings, every player's boards, comp and item stats, TPC season overview.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+body{margin:0;background:#0b0d0a;color:#e9eedf;font-family:Inter,system-ui,sans-serif}
+a{color:#c9d2bf}a:hover{color:#fff}
+.kda-row{cursor:pointer}.kda-row:hover{background:#151c11 !important}
+.kda-pick{cursor:pointer}.kda-pick:hover{background:#1a2414 !important}
+.kdx-nav span{cursor:pointer}.kdx-nav span:hover{color:#fff !important}
+.kdx-back{display:inline-block;margin:16px 28px 0;font:700 13px Inter,sans-serif;color:#a9b59c;text-decoration:none}
+.kdx-back:hover{color:#8fd14f}
+.kdx-load{padding:80px 20px;text-align:center;color:#8b947f;font-size:14px}
+body.kdx-embed .kdx-back{display:none}
+body.kdx-embed #kdx>div{padding:4px 0 8px !important;max-width:none !important}
+@media (max-width:900px){
+ #kdx>div{padding:16px 12px 28px !important}
+ #kdx [style*="repeat(3,minmax(0,1fr))"]{grid-template-columns:1fr !important}
+ #kdx section,#kdx [style*=" 1 520px"],#kdx [style*=" 1 640px"]{flex-basis:100% !important;max-width:100%}
+ #kdx [style*="2 1 520px"]{flex-wrap:wrap}
+ #kdx [style*="2 1 520px"]>div:last-child{align-items:flex-start !important}
+ #kdx [style*="2 1 520px"]>div:last-child>div{flex-wrap:wrap}
+}
+</style>
+</head>
+<body>
+<a class="kdx-back" href="index.html#calendar">← Bamboo · Esports</a>
+<div id="kdx"><p class="kdx-load">Loading the K/DA Cup recap…</p></div>
+<template id="kdT1">
+<div style="box-sizing:border-box;max-width:1360px;margin:0 auto;padding:22px 28px 36px;background:#0b0d0a;color:#e9eedf;font-family:Inter,system-ui,sans-serif;display:flex;flex-direction:column;gap:16px">
+
+<div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+<img src="tour/tpc.webp" alt="" style="width:50px;height:50px;object-fit:contain">
+<div style="display:flex;flex-direction:column;gap:3px;flex:1;min-width:260px">
+<span style="font-size:11px;font-weight:800;letter-spacing:.16em;color:#8fd14f">TFT PRO CIRCUIT · TPC #1 · TIER 1</span>
+<h1 style="margin:0;font-family:'Space Grotesk',Inter,sans-serif;font-size:32px;line-height:1.05;letter-spacing:-.02em;color:#fff">K/DA Cup</h1>
+<span style="font-size:13px;color:#a9b59c">18–20 Dec · 32 players per region · Day 1 → top 24 · Day 2 → 8 · Day 3 checkmate (20 pts, then win)</span>
+</div>
+<sc-if value="{{showReg}}" hint-placeholder-val="{{true}}"><div role="tablist" aria-label="Region" style="display:flex;gap:6px;padding:4px;border-radius:12px;background:#11160e;border:1px solid #1f2a19">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="3"><button type="button" role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}" style="min-width:72px;height:40px;border:0;border-radius:9px;font:800 13px Inter,sans-serif;letter-spacing:.04em;cursor:pointer;background:{{t.bg}};color:{{t.fg}}">{{t.r}}</button></sc-for>
+</div></sc-if>
+</div>
+<nav aria-label="Tournament sections" style="display:flex;gap:4px;border-bottom:1px solid #1f2a19">
+<sc-for list="{{mt}}" as="m" hint-placeholder-count="3"><span style="padding:10px 14px;font-size:13.5px;font-weight:800;color:{{m.fg}};border-bottom:2px solid {{m.bc}};margin-bottom:-1px">{{m.t}}</span></sc-for>
+</nav>
+
+<sc-if value="{{none}}" hint-placeholder-val="{{false}}"><div style="padding:60px 20px;text-align:center;border:1px dashed #2a3522;border-radius:14px;color:#a9b59c;font-size:15px">{{amer}}</div></sc-if>
+<sc-if value="{{has}}" hint-placeholder-val="{{true}}">
+<div style="display:flex;flex-wrap:wrap;gap:12px">
+<div style="flex:2 1 520px;display:flex;gap:16px;align-items:center;padding:16px 18px;border-radius:14px;background:linear-gradient(135deg,rgba(143,209,79,.16),rgba(143,209,79,.03));border:1px solid rgba(143,209,79,.5)">
+<img src="{{d.spot.cimg}}" alt="" style="width:76px;height:76px;border-radius:14px;border:2px solid #8fd14f;object-fit:cover;flex:none">
+<div style="display:flex;flex-direction:column;gap:5px;min-width:0;flex:1">
+<span style="font-size:10.5px;font-weight:900;letter-spacing:.14em;color:#8fd14f">SPOTLIGHT · {{d.spot.lab}}</span>
+<span style="display:flex;align-items:center;gap:9px;font-size:24px;font-weight:900;color:#fff"><img src="{{d.spot.flag}}" alt="{{d.spot.c}}" style="width:24px;height:18px;border-radius:2px">{{d.spot.n}}<span style="font-size:13px;font-weight:700;color:#a9b59c">{{d.spot.c}}</span></span>
+<span style="font-size:12.5px;color:#c9d2bf">{{d.spot.pts}} pts (+{{d.spot.lead}} over 2nd) · avg {{d.spot.a}} · {{d.spot.t4}} top 4s · {{d.spot.w}} wins · career avg {{d.spot.car}} · mostly {{d.spot.comp}}</span>
+<span style="display:flex;gap:3px"><sc-for list="{{d.spot.chips}}" as="c" hint-placeholder-count="6"><span style="width:22px;height:22px;border-radius:5px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;background:{{c.bg}};color:{{c.fg}}">{{c.v}}</span></sc-for></span>
+</div>
+<div style="display:flex;flex-direction:column;gap:4px;align-items:flex-end;flex:none">
+<span style="font-size:10px;font-weight:800;letter-spacing:.12em;color:#8b947f">BEST BOARD · {{d.spot.best.g}} · {{d.spot.best.comp}}</span>
+<div style="display:flex;gap:3px"><sc-for list="{{spotUnits}}" as="u" hint-placeholder-count="8"><img src="{{u.img}}" alt="{{u.n}}" title="{{u.n}}" style="width:30px;height:30px;border-radius:7px;object-fit:cover;border:2px solid {{u.ring}}"></sc-for></div>
+</div>
+</div>
+<sc-for list="{{d.kpi}}" as="k" hint-placeholder-count="4"><div style="flex:1 1 190px;display:flex;gap:11px;align-items:center;padding:12px 14px;border-radius:14px;background:#11160e;border:1px solid #1f2a19">
+<sc-if value="{{k.img}}" hint-placeholder-val="{{true}}"><img src="{{k.img}}" alt="" style="width:42px;height:42px;border-radius:10px;object-fit:cover;border:1px solid #2a3522"></sc-if>
+<div style="display:flex;flex-direction:column;gap:2px;min-width:0"><span style="font-size:10px;font-weight:800;letter-spacing:.12em;color:#8b947f;text-transform:uppercase">{{k.k}}</span><span style="font-size:16px;font-weight:900;color:#fff;line-height:1.15">{{k.v}}</span><span style="font-size:11px;color:#a9b59c">{{k.s}}</span></div>
+</div></sc-for>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start">
+<section aria-label="Standings" style="flex:1 1 640px;min-width:0;border-radius:14px;background:#0f130d;border:1px solid #1f2a19;overflow:hidden">
+<div style="display:flex;align-items:baseline;gap:10px;padding:13px 16px;border-bottom:1px solid #1f2a19;flex-wrap:wrap"><h2 style="margin:0;font-size:16px;font-weight:900">Standings</h2><span style="font-size:12px;color:#8b947f">click a player to see their boards · career = Tier 1 avg since Set 11</span></div>
+<div style="overflow-x:auto"><div style="min-width:640px">
+<div style="display:grid;grid-template-columns:24px 1fr 34px 40px 30px 150px 44px 52px 30px;gap:7px;padding:7px 14px;font-size:10px;font-weight:800;letter-spacing:.08em;color:#6d7566;text-transform:uppercase"><span>#</span><span>Player</span><span>Pts</span><span>Avg</span><span>T4</span><span>{{gh}}</span><span>Career</span><span>vs car.</span><span></span></div>
+<sc-for list="{{rows}}" as="s" hint-placeholder-count="32">
+<sc-if value="{{s.cut}}" hint-placeholder-val="{{false}}"><div style="display:flex;align-items:center;gap:10px;padding:5px 14px;font-size:10px;font-weight:900;letter-spacing:.12em;color:#ff8f6b;text-transform:uppercase"><span style="flex:1;height:1px;background:#4a2a1f"></span>{{s.cut}}<span style="flex:1;height:1px;background:#4a2a1f"></span></div></sc-if>
+<div class="kda-row" role="button" tabindex="0" aria-pressed="{{s.on}}" onClick="{{s.pick}}" style="display:grid;grid-template-columns:24px 1fr 34px 40px 30px 150px 44px 52px 30px;gap:7px;align-items:center;height:32px;padding:0 14px;border-top:1px solid #161c13;background:{{s.bg}};box-shadow:{{s.sh}};opacity:{{s.op}}">
+<span style="font-size:12px;font-weight:800;color:#8b947f">{{s.r}}</span>
+<span style="display:flex;align-items:center;gap:7px;min-width:0"><img src="{{s.flag}}" alt="{{s.c}}" style="width:18px;height:13px;border-radius:2px;flex:none"><span style="font-size:13px;font-weight:800;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{s.n}}</span><sc-if value="{{s.short}}" hint-placeholder-val="{{false}}"><span title="{{s.short}}" style="font-size:10px;color:#ffb35c">●</span></sc-if><sc-if value="{{s.tag}}" hint-placeholder-val="{{false}}"><span style="flex:none;font-size:9px;font-weight:900;letter-spacing:.08em;color:{{s.tagc}};border:1px solid {{s.tagc}};border-radius:4px;padding:1px 5px">{{s.tag}}</span></sc-if></span>
+<span style="font-size:13px;font-weight:900;color:#fff">{{s.pts}}</span>
+<span style="font-size:12.5px;font-weight:800;color:{{s.ac}}">{{s.a}}</span>
+<span style="font-size:12px;color:#c9d2bf">{{s.t4}}</span>
+<span style="display:flex;gap:3px"><sc-for list="{{s.chips}}" as="c" hint-placeholder-count="6"><span style="width:20px;height:20px;border-radius:5px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;background:{{c.bg}};color:{{c.fg}}">{{c.v}}</span></sc-for></span>
+<span style="font-size:12px;font-weight:700;color:#a9b59c">{{s.car}}</span>
+<span style="font-size:12px;font-weight:900;color:{{s.cdc}}">{{s.cd}}</span>
+<img src="{{s.fimg}}" alt="{{s.fn}}" title="{{s.fn}}" style="width:24px;height:24px;border-radius:6px;object-fit:cover;border:1px solid #2a3522">
+</div>
+</sc-for>
+</div></div>
+<sc-if value="{{hasShort}}" hint-placeholder-val="{{true}}"><p style="margin:0;padding:9px 14px;font-size:11px;color:#6d7566;border-top:1px solid #1f2a19"><span style="color:#ffb35c">●</span> one lobby has placements only (from the scoresheet), no boards</p></sc-if>
+</section>
+<section aria-label="Player comps" style="flex:1 1 520px;min-width:0;border-radius:14px;background:#0f130d;border:1px solid #1f2a19;display:flex;flex-direction:column">
+<div style="position:relative;padding:12px 14px;border-bottom:1px solid #1f2a19;display:flex;flex-direction:column;gap:10px">
+<button type="button" onClick="{{toggle}}" aria-expanded="{{open}}" style="display:flex;align-items:center;gap:10px;width:100%;height:44px;padding:0 12px;border-radius:10px;background:#131a11;border:1px solid #2a3522;color:#fff;font:800 14px Inter,sans-serif;cursor:pointer;text-align:left">
+<span style="font-size:12px;color:#8b947f;font-weight:800">#{{p.r}}</span><img src="{{p.flag}}" alt="" style="width:20px;height:15px;border-radius:2px"><span style="flex:1">{{p.n}}</span><span style="font-size:12px;color:#a9b59c">{{p.pts}} pts · avg {{p.a}}</span><span style="color:#8fd14f">▾</span></button>
+<sc-if value="{{open}}" hint-placeholder-val="{{false}}"><div style="position:absolute;left:14px;right:14px;top:58px;z-index:5;display:grid;grid-template-columns:1fr 1fr;gap:2px 10px;padding:8px;border-radius:12px;background:#11160e;border:1px solid #2a3522;box-shadow:0 18px 40px rgba(0,0,0,.6)">
+<sc-for list="{{dd}}" as="o" hint-placeholder-count="32"><div class="kda-pick" role="option" aria-selected="{{o.on}}" onClick="{{o.pick}}" style="display:flex;align-items:center;gap:7px;height:28px;padding:0 8px;border-radius:7px;background:{{o.bg}};font-size:12.5px"><span style="width:20px;color:#8b947f;font-weight:800">{{o.r}}</span><img src="{{o.flag}}" alt="" style="width:16px;height:12px;border-radius:2px"><span style="flex:1;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{o.n}}</span><span style="color:#a9b59c;font-weight:700">{{o.pts}}</span></div></sc-for>
+</div></sc-if>
+<div style="display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:#a9b59c"><span>{{p.t4}} top 4 · {{p.w}} wins</span><span>career avg <b style="color:#fff">{{p.car}}</b> <b style="color:{{p.cdc}}">{{p.cd}}</b></span><span>comps: {{p.compsum}}</span></div>
+</div>
+<div style="display:flex;flex-direction:column">
+<sc-for list="{{boards}}" as="b" hint-placeholder-count="6"><div style="display:flex;flex-direction:column;gap:8px;padding:11px 14px;border-bottom:1px solid #161c13">
+<div style="display:flex;align-items:center;gap:9px;flex-wrap:wrap">
+<span style="width:26px;height:26px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;background:{{b.pc.bg}};color:{{b.pc.fg}}">{{b.pl}}</span>
+<img src="{{b.cimg}}" alt="" style="width:26px;height:26px;border-radius:7px;object-fit:cover;border:1px solid #2a3522">
+<span style="font-size:13.5px;font-weight:900;color:#fff">{{b.comp}}</span>
+<sc-if value="{{b.auto}}" hint-placeholder-val="{{false}}"><span title="no ladder filter matched; sorted by unit proximity ({{b.sim}})" style="font-size:10px;font-weight:900;letter-spacing:.08em;color:#ffb35c;border:1px solid #6b4a1f;border-radius:5px;padding:2px 6px">AUTO · REVIEW</span></sc-if>
+<span style="margin-left:auto;font-size:11.5px;color:#8b947f">{{b.g}} · {{b.lob}} · Lvl {{b.lvl}}</span>
+</div>
+<div style="display:flex;gap:6px;flex-wrap:wrap">
+<sc-for list="{{b.units}}" as="u" hint-placeholder-count="9"><div style="display:flex;flex-direction:column;align-items:center;gap:2px;width:44px">
+<span style="font-size:9px;line-height:9px;color:#f2c230;letter-spacing:-1px;height:9px">{{u.stars}}</span>
+<img src="{{u.img}}" alt="{{u.n}}" title="{{u.n}}" style="width:40px;height:40px;border-radius:8px;object-fit:cover;border:2px solid {{u.ring}}">
+<div style="display:flex;gap:1px;height:15px"><sc-for list="{{u.items}}" as="i" hint-placeholder-count="3"><span title="{{i.t}}" style="display:inline-flex;align-items:center;justify-content:center;border-radius:3px;background-color:#1c2119;font-size:7px;font-weight:900;color:#c9d2bf;{{i.st}}">{{i.ab}}</span></sc-for></div>
+</div></sc-for>
+</div>
+</div></sc-for>
+</div>
+</section>
+</div>
+</sc-if>
+<p style="margin:0;font-size:11.5px;color:#6d7566">K/DA Cup boards. Comps sorted with the Bamboo ladder filters; boards no filter caught are sorted by unit proximity and tagged for review. Career: <a href="https://ganglystats.com/stats" style="color:#a9b59c">GanglyStats</a>.</p>
+</div>
+</template>
+<template id="kdT2">
+<div style="box-sizing:border-box;max-width:1360px;margin:0 auto;padding:22px 28px 36px;background:#0b0d0a;color:#e9eedf;font-family:Inter,system-ui,sans-serif;display:flex;flex-direction:column;gap:16px">
+
+<div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+<img src="tour/tpc.webp" alt="" style="width:50px;height:50px;object-fit:contain">
+<div style="display:flex;flex-direction:column;gap:3px;flex:1;min-width:260px">
+<span style="font-size:11px;font-weight:800;letter-spacing:.16em;color:#8fd14f">TFT PRO CIRCUIT · TPC #1 · TIER 1</span>
+<h1 style="margin:0;font-family:'Space Grotesk',Inter,sans-serif;font-size:32px;line-height:1.05;letter-spacing:-.02em;color:#fff">K/DA Cup</h1>
+<span style="font-size:13px;color:#a9b59c">18–20 Dec · 32 players per region · Day 1 → top 24 · Day 2 → 8 · Day 3 checkmate (20 pts, then win)</span>
+</div>
+<sc-if value="{{showReg}}" hint-placeholder-val="{{true}}"><div role="tablist" aria-label="Region" style="display:flex;gap:6px;padding:4px;border-radius:12px;background:#11160e;border:1px solid #1f2a19">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="3"><button type="button" role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}" style="min-width:72px;height:40px;border:0;border-radius:9px;font:800 13px Inter,sans-serif;letter-spacing:.04em;cursor:pointer;background:{{t.bg}};color:{{t.fg}}">{{t.r}}</button></sc-for>
+</div></sc-if>
+</div>
+<nav aria-label="Tournament sections" style="display:flex;gap:4px;border-bottom:1px solid #1f2a19">
+<sc-for list="{{mt}}" as="m" hint-placeholder-count="3"><span style="padding:10px 14px;font-size:13.5px;font-weight:800;color:{{m.fg}};border-bottom:2px solid {{m.bc}};margin-bottom:-1px">{{m.t}}</span></sc-for>
+</nav>
+
+<sc-if value="{{none}}" hint-placeholder-val="{{false}}"><div style="padding:60px 20px;text-align:center;border:1px dashed #2a3522;border-radius:14px;color:#a9b59c;font-size:15px">{{amer}}</div></sc-if>
+<sc-if value="{{has}}" hint-placeholder-val="{{true}}">
+<div style="display:flex;flex-wrap:wrap;gap:12px">
+<sc-for list="{{kpi}}" as="k" hint-placeholder-count="4"><div style="flex:1 1 220px;display:flex;flex-direction:column;gap:3px;padding:13px 16px;border-radius:14px;background:#11160e;border:1px solid {{k.bc}}"><span style="font-size:10px;font-weight:800;letter-spacing:.12em;color:#8b947f;text-transform:uppercase">{{k.k}}</span><span style="font-size:20px;font-weight:900;color:#fff">{{k.v}}</span><span style="font-size:11.5px;color:#a9b59c">{{k.s}}</span></div></sc-for>
+</div>
+<section aria-label="Comps" style="border-radius:14px;background:#0f130d;border:1px solid #1f2a19;overflow:hidden">
+<div style="display:flex;align-items:baseline;gap:10px;padding:13px 16px;border-bottom:1px solid #1f2a19;flex-wrap:wrap"><h2 style="margin:0;font-size:16px;font-weight:900">Comps at the K/DA Cup</h2><span style="font-size:12px;color:#8b947f">same comp buckets and tiers as Ladder Stats · pick rate = players on it per lobby of 8</span></div>
+<div style="overflow-x:auto"><div style="min-width:980px">
+<div style="display:grid;grid-template-columns:250px 54px 150px 54px 54px 46px 130px 1fr;gap:10px;padding:8px 16px;font-size:10px;font-weight:800;letter-spacing:.08em;color:#6d7566;text-transform:uppercase"><span>Comp</span><span>Boards</span><span>Pick rate</span><span>Avg</span><span>Top 4</span><span>Wins</span><span>Placements 1→8</span><span>Best player on it</span></div>
+<sc-for list="{{d.comps}}" as="c" hint-placeholder-count="20"><div style="display:grid;grid-template-columns:250px 54px 150px 54px 54px 46px 130px 1fr;gap:10px;align-items:center;padding:6px 16px;border-top:1px solid #161c13">
+<span style="display:flex;align-items:center;gap:9px;min-width:0"><img src="{{c.img}}" alt="" style="width:30px;height:30px;border-radius:7px;object-fit:cover;border:1px solid #2a3522"><span style="font-size:13px;font-weight:800;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{c.n}}</span><sc-if value="{{c.t}}" hint-placeholder-val="{{true}}"><span style="font-size:10px;font-weight:900;color:#0b0d0a;background:{{c.tc}};border-radius:4px;padding:1px 5px">{{c.t}}</span></sc-if><sc-if value="{{c.auto}}" hint-placeholder-val="{{false}}"><span title="boards sorted by unit proximity" style="font-size:10px;font-weight:800;color:#ffb35c">+{{c.auto}} auto</span></sc-if></span>
+<span style="font-size:13px;font-weight:800">{{c.g}}</span>
+<span style="display:flex;align-items:center;gap:7px"><span style="flex:1;height:7px;border-radius:4px;background:#1a2016;overflow:hidden"><span style="display:block;height:100%;width:{{c.prw}};background:#8fd14f"></span></span><span style="font-size:12px;color:#c9d2bf;width:34px">{{c.pr}}</span></span>
+<span style="font-size:13px;font-weight:900;color:{{c.ac}}">{{c.a}}</span>
+<span style="font-size:12.5px;color:#c9d2bf">{{c.t4}}</span>
+<span style="font-size:12.5px;color:#c9d2bf">{{c.w}}</span>
+<span style="display:flex;align-items:flex-end;gap:2px;height:26px"><sc-for list="{{c.dist}}" as="h" hint-placeholder-count="8"><span style="width:12px;height:{{h.h}};background:{{h.bg}};border-radius:2px"></span></sc-for></span>
+<span style="display:flex;align-items:center;gap:6px;font-size:12.5px;color:#c9d2bf"><sc-if value="{{c.top}}" hint-placeholder-val="{{true}}"><img src="{{c.tflag}}" alt="" style="width:16px;height:12px;border-radius:2px"></sc-if>{{c.top}}</span>
+</div></sc-for>
+</div></div>
+</section>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px">
+<sc-for list="{{lists}}" as="L" hint-placeholder-count="4"><section aria-label="{{L.t}}" style="border-radius:14px;background:#0f130d;border:1px solid #1f2a19;padding:13px 16px;display:flex;flex-direction:column;gap:7px">
+<div style="display:flex;flex-direction:column;gap:2px"><h2 style="margin:0;font-size:15px;font-weight:900">{{L.t}}</h2><span style="font-size:11.5px;color:#8b947f">{{L.s}}</span></div>
+<sc-for list="{{L.rows}}" as="r" hint-placeholder-count="8"><div style="display:flex;align-items:center;gap:9px;height:30px">
+<span title="{{r.n}}" style="display:inline-flex;align-items:center;justify-content:center;flex:none;border-radius:6px;background-color:#1c2119;font-size:9px;font-weight:900;color:#c9d2bf;{{r.ic.st}}">{{r.ic.ab}}</span>
+<span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px"><span style="font-size:12.5px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{r.n}}</span><span style="height:4px;border-radius:2px;background:#1a2016;overflow:hidden"><span style="display:block;height:100%;width:{{r.w}};background:#4a6a32"></span></span></span>
+<span style="font-size:11.5px;color:#8b947f;width:44px;text-align:right">{{r.g}}×</span>
+<span style="font-size:13px;font-weight:900;color:{{r.ac}};width:38px;text-align:right">{{r.a}}</span>
+</div></sc-for>
+</section></sc-for>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px">
+<section aria-label="Most itemized units" style="border-radius:14px;background:#0f130d;border:1px solid #1f2a19;padding:13px 16px;display:flex;flex-direction:column;gap:7px">
+<div style="display:flex;flex-direction:column;gap:2px"><h2 style="margin:0;font-size:15px;font-weight:900">Most itemized units</h2><span style="font-size:11.5px;color:#8b947f">boards with the unit on 3 items · their top items</span></div>
+<sc-for list="{{d.itemized}}" as="u" hint-placeholder-count="10"><div style="display:flex;align-items:center;gap:9px;height:34px">
+<img src="{{u.img}}" alt="" style="width:30px;height:30px;border-radius:7px;object-fit:cover;border:2px solid #f2c230">
+<span style="flex:1;font-size:12.5px;font-weight:800;color:#fff">{{u.n}}</span>
+<span style="display:flex;gap:2px"><sc-for list="{{u.items}}" as="i" hint-placeholder-count="3"><span title="{{i.t}} ×{{i.k}}" style="display:inline-flex;align-items:center;justify-content:center;border-radius:4px;background-color:#1c2119;font-size:8px;font-weight:900;color:#c9d2bf;{{i.st}}">{{i.ab}}</span></sc-for></span>
+<span style="font-size:11.5px;color:#8b947f;width:30px;text-align:right">{{u.g}}×</span>
+<span style="font-size:13px;font-weight:900;color:{{u.ac}};width:36px;text-align:right">{{u.a}}</span>
+</div></sc-for>
+</section>
+<section aria-label="Best units" style="border-radius:14px;background:#0f130d;border:1px solid #1f2a19;padding:13px 16px;display:flex;flex-direction:column;gap:7px">
+<div style="display:flex;flex-direction:column;gap:2px"><h2 style="margin:0;font-size:15px;font-weight:900">Best performing units</h2><span style="font-size:11.5px;color:#8b947f">avg placement of boards that fielded them · min sample</span></div>
+<sc-for list="{{d.units}}" as="u" hint-placeholder-count="10"><div style="display:flex;align-items:center;gap:9px;height:34px">
+<img src="{{u.img}}" alt="" style="width:30px;height:30px;border-radius:7px;object-fit:cover;border:1px solid #2a3522">
+<span style="flex:1;font-size:12.5px;font-weight:800;color:#fff">{{u.n}}</span>
+<span style="font-size:11.5px;color:#8b947f">{{u.g}} boards · {{u.s3}} ★★★</span>
+<span style="font-size:13px;font-weight:900;color:{{u.ac}};width:36px;text-align:right">{{u.a}}</span>
+</div></sc-for>
+</section>
+<section aria-label="Three stars and levels" style="border-radius:14px;background:#0f130d;border:1px solid #1f2a19;padding:13px 16px;display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;flex-direction:column;gap:2px"><h2 style="margin:0;font-size:15px;font-weight:900">3-star units</h2><span style="font-size:11.5px;color:#8b947f">how often · avg placement when 3-starred</span></div>
+<div style="display:flex;flex-wrap:wrap;gap:8px"><sc-for list="{{d.three}}" as="u" hint-placeholder-count="8"><div style="display:flex;flex-direction:column;align-items:center;gap:2px;width:52px"><span style="font-size:9px;color:#f2c230;letter-spacing:-1px">★★★</span><img src="{{u.img}}" alt="{{u.n}}" title="{{u.n}}" style="width:38px;height:38px;border-radius:8px;object-fit:cover;border:2px solid #f2c230"><span style="font-size:11px;font-weight:800;color:#fff">{{u.k}}×</span><span style="font-size:10.5px;color:#a9b59c">{{u.a}}</span></div></sc-for></div>
+<div style="display:flex;flex-direction:column;gap:2px;margin-top:4px"><h2 style="margin:0;font-size:15px;font-weight:900">Final level</h2><span style="font-size:11.5px;color:#8b947f">share of boards · avg placement</span></div>
+<sc-for list="{{d.lvl}}" as="l" hint-placeholder-count="4"><div style="display:flex;align-items:center;gap:9px;height:22px"><span style="width:44px;font-size:12px;font-weight:800">{{l.l}}</span><span style="flex:1;height:8px;border-radius:4px;background:#1a2016;overflow:hidden"><span style="display:block;height:100%;width:{{l.w}};background:#6cb6ff"></span></span><span style="width:40px;font-size:11.5px;color:#8b947f;text-align:right">{{l.w}}</span><span style="width:36px;font-size:12.5px;font-weight:900;color:{{l.ac}};text-align:right">{{l.a}}</span></div></sc-for>
+</section>
+</div>
+<sc-if value="{{d.nrev}}" hint-placeholder-val="{{true}}"><section aria-label="Boards to review" style="border-radius:14px;background:#0f130d;border:1px solid #3d2e14;overflow:hidden">
+<div style="display:flex;align-items:baseline;gap:10px;padding:13px 16px;border-bottom:1px solid #1f2a19;flex-wrap:wrap"><h2 style="margin:0;font-size:16px;font-weight:900">Boards to review</h2><span style="font-size:12px;color:#ffb35c">{{d.nrev}} boards ({{d.auto_pct}}) matched no ladder filter · auto-sorted by closest unit match, lowest confidence first</span></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(600px,1fr))">
+<sc-for list="{{rev}}" as="b" hint-placeholder-count="10"><div style="display:flex;flex-direction:column;gap:6px;padding:10px 16px;border-bottom:1px solid #161c13;border-right:1px solid #161c13">
+<div style="display:flex;align-items:center;gap:8px;font-size:12.5px;flex-wrap:wrap"><span style="width:22px;height:22px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;background:{{b.pc.bg}};color:{{b.pc.fg}}">{{b.pl}}</span><img src="{{b.flag}}" alt="" style="width:16px;height:12px;border-radius:2px"><b style="color:#fff">{{b.p}}</b><span style="color:#8b947f">{{b.g}}</span><span style="margin-left:auto;color:#ffb35c;font-weight:800">→ {{b.comp}}</span><span style="color:#8b947f">match {{b.sim}}</span></div>
+<div style="display:flex;gap:4px;flex-wrap:wrap"><sc-for list="{{b.units}}" as="u" hint-placeholder-count="9"><div style="display:flex;flex-direction:column;align-items:center;gap:1px;width:36px"><img src="{{u.img}}" alt="{{u.n}}" title="{{u.n}} {{u.stars}}" style="width:32px;height:32px;border-radius:7px;object-fit:cover;border:2px solid {{u.ring}}"><div style="display:flex;gap:1px;height:11px"><sc-for list="{{u.items}}" as="i" hint-placeholder-count="3"><span title="{{i.t}}" style="display:inline-block;border-radius:2px;background-color:#1c2119;{{i.st}}"></span></sc-for></div></div></sc-for></div>
+</div></sc-for>
+</div>
+</section></sc-if>
+</sc-if>
+<p style="margin:0;font-size:11.5px;color:#6d7566">K/DA Cup. Augments are not available for tournament games. K/DA Cup vs ladder comparison unlocks after Day 3, when samples are big enough.</p>
+</div>
+</template>
+<template id="kdT3">
+<div style="box-sizing:border-box;max-width:1360px;margin:0 auto;padding:22px 28px 36px;background:#0b0d0a;color:#e9eedf;font-family:Inter,system-ui,sans-serif;display:flex;flex-direction:column;gap:16px">
+
+<div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+<img src="tour/tpc.webp" alt="" style="width:50px;height:50px;object-fit:contain">
+<div style="display:flex;flex-direction:column;gap:3px;flex:1;min-width:260px">
+<span style="font-size:11px;font-weight:800;letter-spacing:.16em;color:#8fd14f">TFT PRO CIRCUIT · TPC #1 · TIER 1</span>
+<h1 style="margin:0;font-family:'Space Grotesk',Inter,sans-serif;font-size:32px;line-height:1.05;letter-spacing:-.02em;color:#fff">K/DA Cup</h1>
+<span style="font-size:13px;color:#a9b59c">18–20 Dec · 32 players per region · Day 1 → top 24 · Day 2 → 8 · Day 3 checkmate (20 pts, then win)</span>
+</div>
+<sc-if value="{{showReg}}" hint-placeholder-val="{{true}}"><div role="tablist" aria-label="Region" style="display:flex;gap:6px;padding:4px;border-radius:12px;background:#11160e;border:1px solid #1f2a19">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="3"><button type="button" role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}" style="min-width:72px;height:40px;border:0;border-radius:9px;font:800 13px Inter,sans-serif;letter-spacing:.04em;cursor:pointer;background:{{t.bg}};color:{{t.fg}}">{{t.r}}</button></sc-for>
+</div></sc-if>
+</div>
+<nav aria-label="Tournament sections" style="display:flex;gap:4px;border-bottom:1px solid #1f2a19">
+<sc-for list="{{mt}}" as="m" hint-placeholder-count="3"><span style="padding:10px 14px;font-size:13.5px;font-weight:800;color:{{m.fg}};border-bottom:2px solid {{m.bc}};margin-bottom:-1px">{{m.t}}</span></sc-for>
+</nav>
+
+<div style="display:flex;flex-direction:column;gap:4px"><h2 style="margin:0;font-family:'Space Grotesk',Inter,sans-serif;font-size:24px;font-weight:700;color:#fff">TPC Set 19 season</h2><span style="font-size:13px;color:#a9b59c">3 Cups per region (K/DA, True Damage, Ionic Spark) · the same 32 players per region all season · standings below update after every Cup day</span></div>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px">
+<sc-for list="{{d.cols}}" as="col" hint-placeholder-count="3"><section aria-label="{{col.R}} standings" style="border-radius:14px;background:#0f130d;border:1px solid #1f2a19;overflow:hidden">
+<div style="display:flex;align-items:baseline;gap:8px;padding:12px 14px;border-bottom:1px solid #1f2a19"><h3 style="margin:0;font-size:16px;font-weight:900">{{col.R}}</h3><span style="font-size:11.5px;color:{{col.sc}}">{{col.sub}}</span></div>
+<div style="display:grid;grid-template-columns:22px 1fr 32px 38px;gap:6px;padding:6px 14px;font-size:10px;font-weight:800;letter-spacing:.08em;color:#6d7566;text-transform:uppercase"><span>#</span><span>Player</span><span>Pts</span><span>Avg</span></div>
+<sc-for list="{{col.rows}}" as="r" hint-placeholder-count="32"><div style="display:grid;grid-template-columns:22px 1fr 32px 38px;gap:6px;align-items:center;height:25px;padding:0 14px;border-top:1px solid #151a12;opacity:{{r.op}}">
+<span style="font-size:11.5px;font-weight:800;color:#8b947f">{{r.r}}</span>
+<span style="display:flex;align-items:center;gap:6px;min-width:0"><img src="{{r.flag}}" alt="" style="width:16px;height:12px;border-radius:2px;flex:none"><span style="font-size:12.5px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{r.n}}</span></span>
+<span style="font-size:12.5px;font-weight:900">{{r.pts}}</span>
+<span style="font-size:12px;font-weight:800;color:{{r.ac}}">{{r.a}}</span>
+</div></sc-for>
+</section></sc-for>
+</div>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px">
+<sc-for list="{{d.regc}}" as="g" hint-placeholder-count="3"><div style="display:flex;flex-direction:column;gap:8px;padding:14px 16px;border-radius:14px;background:#11160e;border:1px solid #1f2a19">
+<span title="The region's 32 TPC players, using their GanglyStats history since Set 11: Tier 1 events (Tactician's Cups and Golden Spatula in Sets 11-14, TPC Cups from Set 15, Regional Finals, CN national events) plus the Tactician's Crown." style="font-size:10.5px;font-weight:900;letter-spacing:.14em;color:#8fd14f;cursor:help">{{g.R}} · REGIONAL STRENGTH ⓘ</span>
+<div style="display:flex;gap:26px;flex-wrap:wrap;align-items:flex-end">
+<span title="Average of each player's career avg placement since Set 11 (Tier 1 events plus the Tactician's Crown). Every player counts once; players with no history are left out." style="display:flex;flex-direction:column;cursor:help"><b style="font-size:22px;color:#fff">{{g.a}}</b><span style="font-size:11px;color:#8b947f">avg placement ⓘ</span></span>
+<span title="{{g.expt}}" style="flex:1;min-width:150px;display:flex;flex-direction:column;gap:5px;cursor:help"><span style="display:flex;align-items:baseline;gap:8px"><b style="font-size:22px;color:#8fd14f">{{g.exp}}</b><span style="font-size:11px;color:#8b947f">TPC experience ⓘ</span></span><span style="height:8px;border-radius:4px;background:#1a2016;overflow:hidden"><span style="display:block;height:100%;width:{{g.exp}};background:#8fd14f"></span></span></span>
+</div></div></sc-for>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start">
+<section aria-label="Country ranking" style="flex:1 1 560px;min-width:0;border-radius:14px;background:#0f130d;border:1px solid #1f2a19;overflow:hidden">
+<div style="display:flex;align-items:baseline;gap:10px;padding:13px 16px;border-bottom:1px solid #1f2a19;flex-wrap:wrap"><h2 style="margin:0;font-size:16px;font-weight:900">Country ranking</h2><span style="font-size:12px;color:#8b947f">players in the TPC · K/DA Cup avg · career avg · titles</span></div>
+<div style="display:grid;grid-template-columns:150px 1fr 56px 56px 44px;gap:10px;padding:7px 16px;font-size:10px;font-weight:800;letter-spacing:.08em;color:#6d7566;text-transform:uppercase"><span>Country</span><span>Players</span><span>Cup</span><span>Career</span><span>Titles</span></div>
+<sc-for list="{{d.ctry}}" as="c" hint-placeholder-count="14"><div style="display:grid;grid-template-columns:150px 1fr 56px 56px 44px;gap:10px;align-items:center;height:30px;padding:0 16px;border-top:1px solid #161c13">
+<span style="display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:800;color:#fff;min-width:0"><img src="{{c.flag}}" alt="" style="width:20px;height:15px;border-radius:2px">{{c.c}}</span>
+<span title="{{c.top}}" style="display:flex;align-items:center;gap:8px"><span style="flex:1;height:8px;border-radius:4px;background:#1a2016;overflow:hidden"><span style="display:block;height:100%;width:{{c.w}};background:#8fd14f"></span></span><b style="font-size:12px;width:18px">{{c.n}}</b></span>
+<span style="font-size:12.5px;font-weight:900;color:{{c.cupc}}">{{c.cup}}</span>
+<span style="font-size:12.5px;color:#c9d2bf">{{c.car}}</span>
+<span style="font-size:12.5px;font-weight:800;color:#f2c230">{{c.tit}}</span>
+</div></sc-for>
+</section>
+<div style="flex:1 1 460px;min-width:0;display:flex;flex-direction:column;gap:16px">
+<section aria-label="Career board" style="border-radius:14px;background:#0f130d;border:1px solid #1f2a19;overflow:hidden">
+<div style="display:flex;align-items:baseline;gap:10px;padding:13px 16px;border-bottom:1px solid #1f2a19;flex-wrap:wrap"><h2 style="margin:0;font-size:16px;font-weight:900">Career board</h2><span style="font-size:12px;color:#8b947f">best career avg among the 96 · 100+ Tier 1 games</span></div>
+<sc-for list="{{d.cb}}" as="r" hint-placeholder-count="15"><div style="display:grid;grid-template-columns:22px 1fr 42px 50px 44px 40px 30px;gap:8px;align-items:center;height:28px;padding:0 16px;border-top:1px solid #161c13">
+<span style="font-size:11.5px;font-weight:800;color:#8b947f">{{r.r}}</span>
+<span style="display:flex;align-items:center;gap:6px;min-width:0"><img src="{{r.flag}}" alt="" style="width:16px;height:12px;border-radius:2px"><span style="font-size:12.5px;font-weight:800;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{r.n}}</span></span>
+<span style="font-size:11px;color:#8b947f">{{r.reg}}</span>
+<span style="font-size:11.5px;color:#8b947f">{{r.gp}} g</span>
+<span style="font-size:12.5px;font-weight:900;color:{{r.ac}}">{{r.a}}</span>
+<span style="font-size:11.5px;color:#c9d2bf">{{r.t4}}</span>
+<span style="font-size:12px;font-weight:800;color:#f2c230">{{r.tit}}</span>
+</div></sc-for>
+</section>
+<section aria-label="Trophy cabinet" style="border-radius:14px;background:#0f130d;border:1px solid #1f2a19;padding:13px 16px;display:flex;flex-direction:column;gap:7px">
+<div style="display:flex;align-items:baseline;gap:10px"><h2 style="margin:0;font-size:16px;font-weight:900">Trophy cabinet</h2><span style="font-size:12px;color:#8b947f">Tier 1 event wins since Set 11</span></div>
+<sc-for list="{{d.tt}}" as="t" hint-placeholder-count="10"><div style="display:flex;align-items:center;gap:8px;height:22px"><img src="{{t.flag}}" alt="" style="width:16px;height:12px;border-radius:2px"><span style="width:130px;font-size:12.5px;font-weight:800;color:#fff">{{t.n}}</span><span style="flex:1;height:10px;border-radius:3px;background:#1a2016;overflow:hidden"><span style="display:block;height:100%;width:{{t.w}};background:#f2c230"></span></span><b style="width:18px;font-size:12.5px;color:#f2c230">{{t.tit}}</b><span style="font-size:11px;color:#8b947f;width:62px;text-align:right">{{t.ev}} events</span></div></sc-for>
+</section>
+</div>
+</div>
+<section aria-label="Player cards" style="display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><h2 style="margin:0;font-size:18px;font-weight:900">The {{reg}} 32</h2><span style="font-size:12px;color:#8b947f;flex:1">sorted by career avg · bars = career avg placement per set, Set 11 → 19 (taller and greener = better, flat grey = no Tier 1 games that set) · Set 19 = Tier 1 games this set before the K/DA Cup</span>
+<div role="tablist" aria-label="Region" style="display:flex;gap:6px;padding:4px;border-radius:12px;background:#11160e;border:1px solid #1f2a19"><sc-for list="{{tabs}}" as="t" hint-placeholder-count="3"><button type="button" role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}" style="min-width:66px;height:36px;border:0;border-radius:9px;font:800 12.5px Inter,sans-serif;cursor:pointer;background:{{t.bg}};color:{{t.fg}}">{{t.r}}</button></sc-for></div></div>
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px">
+<sc-for list="{{cards}}" as="p" hint-placeholder-count="32"><div style="display:flex;flex-direction:column;gap:8px;padding:12px 13px;border-radius:13px;background:#0f130d;border:1px solid #1f2a19">
+<div style="display:flex;align-items:center;gap:8px"><img src="{{p.flag}}" alt="{{p.c}}" style="width:20px;height:15px;border-radius:2px"><span style="display:flex;flex-direction:column;min-width:0;flex:1"><b style="font-size:14px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{p.n}}</b><span style="font-size:11px;color:#8b947f">{{p.c}}</span></span><span style="font-size:10.5px;font-weight:800;color:{{p.cupc}};text-align:right">K/DA {{p.cup}}</span></div>
+<sc-if value="{{p.car}}" hint-placeholder-val="{{true}}"><div style="display:flex;flex-direction:column;gap:7px">
+<div style="display:flex;gap:12px"><span style="display:flex;flex-direction:column"><b style="font-size:17px;color:{{p.ac}}">{{p.a}}</b><span style="font-size:10px;color:#8b947f">career avg</span></span><span style="display:flex;flex-direction:column"><b style="font-size:17px;color:#fff">{{p.t4}}</b><span style="font-size:10px;color:#8b947f">top 4</span></span><span style="display:flex;flex-direction:column"><b style="font-size:17px;color:#f2c230">{{p.tit}}</b><span style="font-size:10px;color:#8b947f">titles</span></span><span style="display:flex;flex-direction:column"><b style="font-size:17px;color:{{p.s19c}}">{{p.s19}}</b><span style="font-size:10px;color:#8b947f">Set 19</span></span></div>
+<div style="display:flex;align-items:flex-end;gap:3px;height:26px"><sc-for list="{{p.sets}}" as="s" hint-placeholder-count="9"><span title="{{s.t}}" style="flex:1;height:{{s.h}};background:{{s.bg}};border-radius:2px"></span></sc-for></div>
+<span style="font-size:11px;color:#a9b59c">{{p.gp}} games · TPC avg {{p.tpca}} ({{p.tpcg}} g) · best {{p.best}}</span>
+</div></sc-if>
+<sc-if value="{{p.nocar}}" hint-placeholder-val="{{false}}"><span style="font-size:11.5px;color:#6d7566">No Tier 1 history on GanglyStats yet. First TPC season.</span></sc-if>
+</div></sc-for>
+</div>
+</section>
+<p style="margin:0;font-size:11.5px;color:#6d7566">Career: <a href="https://ganglystats.com/stats" style="color:#a9b59c">GanglyStats</a> (Tier 1 events: Tactician's Cups and Golden Spatula in Sets 11–14, TPC Cups from Set 15, Regional Finals, CN national events; plus the Tactician's Crown). Countries: Liquipedia. TPC vs ladder form comes after Day 3, once we have every player's ladder account.</p>
+</div>
+</template>
+
+<script>
+const EMBED = /[?&]embed=1/.test(location.search);
+if (EMBED) document.body.classList.add('kdx-embed');
+class DCLogic { constructor(props, rr) { this.props = props; this.state = {}; this._rr = rr; } setState(p) { this.state = { ...this.state, ...p }; this._rr(); } }
+const SVG = 'http://www.w3.org/2000/svg';
+function get(sc, p) { p = p.trim(); if (p === 'true') return true; if (p === 'false') return false; let v = sc; for (const k of p.split('.')) { if (v == null) return undefined; v = v[k]; } return v; }
+function ip(s, sc) { if (s == null || s.indexOf('{{') < 0) return s; const m = s.match(/^\{\{([^}]+)\}\}$/); if (m) return get(sc, m[1]);
+  return s.replace(/\{\{([^}]+)\}\}/g, (_, p) => { const v = get(sc, p); return v == null ? '' : v; }); }
+function truthy(v) { return !!v && v !== 'false' && !(Array.isArray(v) && !v.length); }
+function build(node, sc, out) {
+  for (const n of node.childNodes) {
+    if (n.nodeType === 3) { const v = ip(n.data, sc); out.appendChild(document.createTextNode(v == null ? '' : String(v))); continue; }
+    if (n.nodeType !== 1) continue;
+    const tag = n.localName;
+    if (tag === 'sc-for') { const L = ip(n.getAttribute('list'), sc) || [], as = n.getAttribute('as'); for (const it of L) { const s2 = Object.create(sc); s2[as] = it; build(n, s2, out); } continue; }
+    if (tag === 'sc-if') { if (truthy(ip(n.getAttribute('value'), sc))) build(n, sc, out); continue; }
+    const el = n.namespaceURI === SVG ? document.createElementNS(SVG, tag) : document.createElement(tag);
+    for (const a of n.attributes) {
+      if (a.name.startsWith('hint-')) continue;
+      const v = ip(a.value, sc);
+      if (a.name.startsWith('on')) { if (typeof v === 'function') { const ev = a.name.slice(2).toLowerCase(); el.addEventListener(ev, v); if (ev === 'click' && el.getAttribute('role') === 'button') el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); v(e); } }); } continue; }
+      if (v == null || v === false) continue;
+      el.setAttribute(a.name, v === true ? '' : String(v));
+    }
+    build(n.content || n, sc, el); out.appendChild(el);
+  }
+}
+const COMPS = [
+(DATA => {
+
+
+const AMER_T = Date.UTC(2026, 11, 18, 20, 0);
+function amerMsg(what) { const t = new Date(AMER_T); const loc = t.toLocaleString([], { weekday: 'short', hour: '2-digit', minute: '2-digit' });
+  return Date.now() < AMER_T ? `AMER Day 1 starts ${loc} your time. ${what} fill in after the games.` : `AMER Day 1 is live. ${what} fill in after the day ends.`; }
+const IT = DATA._it, ICONS = DATA._icons;
+function itm(ix) { const [t, p, ab] = IT[ix]; const S = 15;
+  return p < 0 ? { t, ab, st: `width:${S}px;height:${S}px` } : { t, ab: '', st: `width:${S}px;height:${S}px;background-image:url(${ICONS});background-size:${16*S}px ${31*S}px;background-position:-${(p%16)*S}px -${Math.floor(p/16)*S}px` }; }
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    const reg = st.reg || this.props.region || 'EMEA';
+    const tabs = ['APAC','EMEA','AMER'].map(r => ({ r, on: r === reg ? 'true' : 'false', bg: r === reg ? '#8fd14f' : 'transparent', fg: r === reg ? '#0b0d0a' : '#a9b59c', pick: () => this.setState({ reg: r, sel: null, open: false }) }));
+    const mt = ['Standings + player comps','K/DA Cup stats','TPC season'].map((t, i) => ({ t, fg: i === 0 ? '#fff' : '#8b947f', bc: i === 0 ? '#8fd14f' : 'transparent' }));
+    const d = DATA[reg];
+    if (!d) return { tabs, mt, reg, showReg: true, none: true, amer: amerMsg('Standings and boards'), has: false, d: { spot: { chips: [], best: {} }, kpi: [] }, rows: [], dd: [], boards: [], p: {}, spotUnits: [], open: false, toggle: () => {} };
+    const selN = st.sel || d.stand[0].n;
+    const pick = n => () => this.setState({ sel: n, open: false });
+    const rows = d.stand.map(s => ({ ...s, on: s.n === selN ? 'true' : 'false', bg: s.n === selN ? '#172312' : 'transparent', sh: s.n === selN ? 'inset 3px 0 0 #8fd14f' : 'none', pick: pick(s.n), fimg: s.fav[0].img, fn: s.fav.map(f => f.n + ' ×' + f.k).join(', ') }));
+    const half = Math.ceil(d.stand.length / 2), L = d.stand.slice(0, half), R = d.stand.slice(half), dd = [];
+    for (let i = 0; i < half; i++) for (const s of [L[i], R[i]]) if (s) dd.push({ r: s.r, n: s.n, flag: s.flag, pts: s.pts, on: s.n === selN ? 'true' : 'false', bg: s.n === selN ? '#1f2c17' : 'transparent', pick: pick(s.n) });
+    const p0 = d.stand.find(s => s.n === selN);
+    const cs = {}; p0.boards.forEach(b => cs[b.comp] = (cs[b.comp] || 0) + 1);
+    const p = { ...p0, compsum: Object.entries(cs).map(([k, v]) => v > 1 ? `${k} ×${v}` : k).join(', ') };
+    const boards = p0.boards.map(b => ({ ...b, units: b.units.map(u => ({ ...u, items: u.items.map(itm) })) }));
+    const spotUnits = d.spot.best.units.slice(0, 9); const gh = 'Day ' + d.day + ' games', hasShort = d.stand.some(s => s.short);
+    return { tabs, mt, reg, gh, hasShort, showReg: true, none: false, has: true, d, rows, dd, p, boards, spotUnits, open: !!st.open, toggle: () => this.setState({ open: !st.open }) };
+  }
+}
+
+return Component; }),
+(DATA => {
+
+
+const AMER_T = Date.UTC(2026, 11, 18, 20, 0);
+function amerMsg(what) { const t = new Date(AMER_T); const loc = t.toLocaleString([], { weekday: 'short', hour: '2-digit', minute: '2-digit' });
+  return Date.now() < AMER_T ? `AMER Day 1 starts ${loc} your time. ${what} fill in after the games.` : `AMER Day 1 is live. ${what} fill in after the day ends.`; }
+const IT = DATA._it, ICONS = DATA._icons;
+function itm(ix, S) { const [t, p, ab] = IT[ix];
+  return p < 0 ? { t, ab, st: `width:${S}px;height:${S}px` } : { t, ab: '', st: `width:${S}px;height:${S}px;background-image:url(${ICONS});background-size:${16*S}px ${31*S}px;background-position:-${(p%16)*S}px -${Math.floor(p/16)*S}px` }; }
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    const reg = st.reg || this.props.filter || 'ALL';
+    const tabs = ['ALL','APAC','EMEA','AMER'].map(r => ({ r: r === 'ALL' ? 'All' : r, on: r === reg ? 'true' : 'false', bg: r === reg ? '#8fd14f' : 'transparent', fg: r === reg ? '#0b0d0a' : '#a9b59c', pick: () => this.setState({ reg: r }) }));
+    const mt = ['Standings + player comps','K/DA Cup stats','TPC season'].map((t, i) => ({ t, fg: i === 1 ? '#fff' : '#8b947f', bc: i === 1 ? '#8fd14f' : 'transparent' }));
+    const d = DATA[reg];
+    if (!d) return { tabs, mt, showReg: true, none: true, amer: amerMsg('Stats'), has: false, d: { comps: [], itemized: [], units: [], three: [], lvl: [] }, kpi: [], lists: [], rev: [] };
+    const kpi = [
+      { k: 'Boards', v: d.n, s: `${d.ng} lobbies · ${d.lab}`, bc: '#1f2a19' },
+      { k: 'Comps seen', v: d.nc, s: `top: ${d.comps[0].n} (${d.comps[0].g})`, bc: '#1f2a19' },
+      d.nrev ? { k: 'Auto-sorted', v: d.auto_pct, s: `${d.nrev} boards by unit proximity · review below`, bc: '#3d2e14' } : { k: 'Hand-sorted', v: d.nman, s: 'boards no filter caught, reviewed by Bamboo', bc: '#1f2a19' },
+      { k: 'K/DA Cup vs ladder', v: 'After Day 3', s: '6 games per player is too small a sample', bc: '#1f2a19' } ];
+    const lists = [
+      { t: 'Best items', s: 'avg placement of the holder\u2019s board · completed items', rows: d.items },
+      { t: 'Most built items', s: 'how many times it was on a final board', rows: d.popular },
+      { t: 'Best artifacts', s: 'Ornn and artifact items · small samples', rows: d.arts },
+      { t: 'Emblems', s: 'avg placement when an emblem was on the board', rows: d.embs } ];
+    const rev = d.rev.slice(0, 12).map(b => ({ ...b, units: b.units.map(u => ({ ...u, items: u.items.map(i => itm(i, 11)) })) }));
+    return { tabs, mt, showReg: true, none: false, has: true, d, kpi, lists, rev };
+  }
+}
+
+return Component; }),
+(DATA => {
+
+
+const AMER_T = Date.UTC(2026, 11, 18, 20, 0);
+function amerMsg(what) { const t = new Date(AMER_T); const loc = t.toLocaleString([], { weekday: 'short', hour: '2-digit', minute: '2-digit' });
+  return Date.now() < AMER_T ? `AMER Day 1 starts ${loc} your time. ${what} fill in after the games.` : `AMER Day 1 is live. ${what} fill in after the day ends.`; }
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    const reg = st.reg || this.props.region || 'EMEA';
+    const tabs = ['APAC','EMEA','AMER'].map(r => ({ r, on: r === reg ? 'true' : 'false', bg: r === reg ? '#8fd14f' : 'transparent', fg: r === reg ? '#0b0d0a' : '#a9b59c', pick: () => this.setState({ reg: r }) }));
+    const mt = ['Standings + player comps','K/DA Cup stats','TPC season'].map((t, i) => ({ t, fg: i === 2 ? '#fff' : '#8b947f', bc: i === 2 ? '#8fd14f' : 'transparent' }));
+    const d = { ...DATA, cols: DATA.cols.map(c => ({ ...c, sc: c.live ? '#8b947f' : '#ffb35c', sub: c.live ? c.sub : (Date.now() < AMER_T ? 'Day 1 starts ' + new Date(AMER_T).toLocaleString([], { weekday: 'short', hour: '2-digit', minute: '2-digit' }) + ' your time' : 'Day 1 live now'), rows: c.rows.map(r => ({ ...r, op: r.cut ? '.55' : '1' })) })) };
+    return { tabs, mt, reg, showReg: false, d, cards: DATA.cards[reg] };
+  }
+}
+
+return Component; })
+];
+const root = document.getElementById('kdx');
+let tab = 0, comp = null, R0 = null;
+function tzRegion(D) { const z = (Intl.DateTimeFormat().resolvedOptions().timeZone || ''); const r = /^America/.test(z) ? 'AMER' : /^(Asia|Australia|Pacific)/.test(z) ? 'APAC' : 'EMEA'; return D.t1[r] ? r : 'EMEA'; }
+function show(i, reg) {
+  tab = i; const C = COMPS[i](i === 0 ? DATA.t1 : i === 1 ? DATA.t2 : DATA.t3);
+  comp = new C({ region: reg }, paint); if (reg) comp.state.reg = reg; paint();
+}
+function paint() {
+  const vals = comp.renderVals(); const f = document.createDocumentFragment();
+  build(document.getElementById('kdT' + (tab + 1)).content, vals, f);
+  root.replaceChildren(f);
+  root.querySelectorAll('nav[aria-label="Tournament sections"]').forEach(nv => { nv.classList.add('kdx-nav'); nv.setAttribute('role', 'tablist');
+    [...nv.children].forEach((s, i) => { s.setAttribute('role', 'tab'); s.tabIndex = 0; s.setAttribute('aria-selected', i === tab);
+      const go = () => { const r = comp.state.reg || comp.props.region; show(i, r); if (!EMBED) history.replaceState(null, '', '#' + ['standings', 'stats', 'season'][i]); };
+      s.addEventListener('click', go); s.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } }); }); });
+  postH();
+}
+let lastH = 0;
+function postH() { if (!EMBED || parent === window) return; const h = document.documentElement.scrollHeight; if (Math.abs(h - lastH) > 2) { lastH = h; parent.postMessage({ bamboo: 'kdh', h }, '*'); } }
+if (EMBED && window.ResizeObserver) new ResizeObserver(postH).observe(document.body);
+let DATA;
+fetch('recap.json', { cache: 'no-cache' }).then(r => r.json()).then(d => { DATA = d;
+  const h = location.hash.slice(1); show(['standings', 'stats', 'season'].indexOf(h) > 0 ? ['standings', 'stats', 'season'].indexOf(h) : 0, tzRegion(d));
+}).catch(() => { root.innerHTML = '<p class="kdx-load">Could not load the recap. Try reloading the page.</p>'; });
+</script>
+</body>
+</html>
