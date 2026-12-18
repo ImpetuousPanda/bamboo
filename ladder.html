@@ -127,15 +127,16 @@ a{color:inherit}main{max-width:1180px;margin:0 auto;padding:28px 20px 60px}
 #vt button.cht.on{background:#18240f;color:#b6ec7a;border-color:#8fd14f;box-shadow:inset 0 0 0 1px #8fd14f,0 0 16px rgba(143,209,79,.3)}
 @media(max-width:640px){#vt button.cht{padding:9px 16px;font-size:13.5px}#vt button.cht svg{width:18px;height:18px}}
 
-.lx-det .dA,.lx-det .dA2,.lx-det .dI1,.lx-det .dI2{position:relative}
-.lx-det .dA>.iip,.lx-det .dA2>.iip,.lx-det .dI1>.iip,.lx-det .dI2>.iip{display:none;position:absolute;left:0;bottom:calc(100% - 4px);z-index:5;max-width:380px;margin:0;padding:10px 12px;background:#1a1f15;border:1px solid #3a4a32;border-radius:10px;color:#cfd8c4;font-size:12.5px;line-height:1.45;box-shadow:0 10px 30px rgba(0,0,0,.55)}
-.lx-det h3.lx-hint{cursor:help;display:inline-flex;align-items:center;gap:6px;text-decoration:underline dotted #5d6b52;text-underline-offset:4px;outline:none}
-.lx-det h3.lx-hint::after{content:'i';display:inline-grid;place-items:center;width:14px;height:14px;border-radius:50%;border:1px solid #5d6b52;font:800 9px/1 Inter,sans-serif;letter-spacing:0;text-transform:none;color:#9aa58d}
-.lx-det h3.lx-hint:hover,.lx-det h3.lx-hint:focus-visible{color:#dfe8d2}
-.lx-det h3.lx-hint:hover~.iip,.lx-det h3.lx-hint:focus~.iip{display:block}
+.det .dA,.det .dA2,.det .dI1,.det .dI2{position:relative}
+.det .dA>.iip,.det .dA2>.iip,.det .dI1>.iip,.det .dI2>.iip{display:none;position:absolute;left:0;bottom:calc(100% - 4px);z-index:5;max-width:380px;margin:0;padding:10px 12px;background:#1a1f15;border:1px solid #3a4a32;border-radius:10px;color:#cfd8c4;font-size:12.5px;line-height:1.45;box-shadow:0 10px 30px rgba(0,0,0,.55)}
+.det h3.lx-hint{cursor:help;display:inline-flex;align-items:center;gap:6px;text-decoration:underline dotted #5d6b52;text-underline-offset:4px;outline:none}
+.det h3.lx-hint::after{content:'i';display:inline-grid;place-items:center;width:14px;height:14px;border-radius:50%;border:1px solid #5d6b52;font:800 9px/1 Inter,sans-serif;letter-spacing:0;text-transform:none;color:#9aa58d}
+.det h3.lx-hint:hover,.det h3.lx-hint:focus-visible{color:#dfe8d2}
+.det h3.lx-hint:hover~.iip,.det h3.lx-hint:focus~.iip{display:block}
 
 html.emb .top{display:none}html.emb main{max-width:none;padding:0 0 24px}html.emb,html.emb body{background:#0b0d0a}
 html.emb .lx-side{position:relative;top:0;will-change:transform}
+@media(max-width:759px){.det .dA>.iip,.det .dA2>.iip,.det .dI1>.iip,.det .dI2>.iip{max-width:calc(100vw - 48px)}}
 </style></head><body><main>
 <div class="top"><div><h1>Ladder Stats · Patch 19.2 · Master+</h1><p id="sub"></p></div><a class="back" href="index.html">← Back to the tier list</a></div>
 <section class="kpis" id="kpis"></section>
@@ -214,7 +215,7 @@ function det(c){const s=c;let h='';
  const mx=Math.max(...c.lv.map(x=>x[1]));
  h+=`<div class="dL"><h3>Final level</h3><div class="lvs">${c.lv.map(([l,n,a])=>`<div><span>Lvl ${l}</span><i style="width:${Math.round(100*n/mx)}%" title="${n} games"></i><b class="${cls(a,n)}">${f2(a)}</b></div>`).join('')}</div>
   <h3>By region</h3><div class="rgs">${['EUW','NA','VN','KR'].map(r=>{const x=c.reg[r];return `<div>${r}<b class="${x.g?cls(x.a,x.g):'few'}">${x.g?f2(x.a):'–'}</b>${x.g} games</div>`}).join('')}</div></div>`;
- return h;}
+ const T=document.createElement('div');T.innerHTML=h;T.querySelectorAll('.dA>h3:first-child,.dA2>h3:first-child,.dI1>h3:first-child,.dI2>h3:first-child').forEach(x=>{if(x.parentElement.querySelector(':scope>.iip')){x.className='lx-hint';x.tabIndex=0;}});return T.innerHTML;}
 let ldSel=null;const LDM=matchMedia('(max-width:759px)'),LDX=()=>!LDM.matches;
 const ldxSync=()=>document.documentElement.classList.toggle('lxon',LDX());
 function ldxShell(){const v=document.getElementById('ldx');if(v.dataset.on)return;v.dataset.on=1;
