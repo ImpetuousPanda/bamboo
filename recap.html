@@ -60,7 +60,7 @@ body.kdx-embed #kdx>div{padding:4px 0 8px !important;max-width:none !important}
 <div style="display:flex;flex-direction:column;gap:5px;min-width:0;flex:1">
 <span style="font-size:10.5px;font-weight:900;letter-spacing:.14em;color:#8fd14f">SPOTLIGHT · {{d.spot.lab}}</span>
 <span style="display:flex;align-items:center;gap:9px;font-size:24px;font-weight:900;color:#fff"><img src="{{d.spot.flag}}" alt="{{d.spot.c}}" style="width:24px;height:18px;border-radius:2px">{{d.spot.n}}<span style="font-size:13px;font-weight:700;color:#a9b59c">{{d.spot.c}}</span></span>
-<span style="font-size:12.5px;color:#c9d2bf">{{d.spot.pts}} pts (+{{d.spot.lead}} over 2nd) · avg {{d.spot.a}} · {{d.spot.t4}} top 4s · {{d.spot.w}} wins · career avg {{d.spot.car}} · mostly {{d.spot.comp}}</span>
+<div style="display:flex;gap:26px;flex-wrap:wrap;align-items:flex-end;margin:2px 0"><span style="display:flex;flex-direction:column;gap:1px"><span style="font-size:10.5px;font-weight:800;letter-spacing:.12em;color:#8b947f">POSITION</span><span style="font-size:22px;font-weight:900;color:#fff;line-height:1.1">#1</span></span><span style="display:flex;flex-direction:column;gap:1px"><span style="font-size:10.5px;font-weight:800;letter-spacing:.12em;color:#8b947f">POINTS</span><span style="font-size:22px;font-weight:900;color:#fff;line-height:1.1">{{d.spot.pts}}</span></span><span style="display:flex;flex-direction:column;gap:1px"><span style="font-size:10.5px;font-weight:800;letter-spacing:.12em;color:#8b947f">AVP</span><span style="font-size:22px;font-weight:900;color:#9be15d;line-height:1.1">{{d.spot.a}}</span></span></div>
 <span style="display:flex;gap:3px"><sc-for list="{{d.spot.chips}}" as="c" hint-placeholder-count="6"><span style="width:22px;height:22px;border-radius:5px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;background:{{c.bg}};color:{{c.fg}}">{{c.v}}</span></sc-for></span>
 </div>
 <div style="display:flex;flex-direction:column;gap:4px;align-items:flex-end;flex:none">
@@ -102,7 +102,8 @@ body.kdx-embed #kdx>div{padding:4px 0 8px !important;max-width:none !important}
 <sc-if value="{{open}}" hint-placeholder-val="{{false}}"><div style="position:absolute;left:14px;right:14px;top:58px;z-index:5;display:grid;grid-template-columns:1fr 1fr;gap:2px 10px;padding:8px;border-radius:12px;background:#11160e;border:1px solid #2a3522;box-shadow:0 18px 40px rgba(0,0,0,.6)">
 <sc-for list="{{dd}}" as="o" hint-placeholder-count="32"><div class="kda-pick" role="option" aria-selected="{{o.on}}" onClick="{{o.pick}}" style="display:flex;align-items:center;gap:7px;height:28px;padding:0 8px;border-radius:7px;background:{{o.bg}};font-size:12.5px"><span style="width:20px;color:#8b947f;font-weight:800">{{o.r}}</span><img src="{{o.flag}}" alt="" style="width:16px;height:12px;border-radius:2px"><span style="flex:1;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{o.n}}</span><span style="color:#a9b59c;font-weight:700">{{o.pts}}</span></div></sc-for>
 </div></sc-if>
-<div style="display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:#a9b59c"><span>{{p.t4}} top 4 · {{p.w}} wins</span><span>career avg <b style="color:#fff">{{p.car}}</b> <b style="color:{{p.cdc}}">{{p.cd}}</b></span><span>comps: {{p.compsum}}</span></div>
+
+<div style="display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center"><sc-for list="{{boards}}" as="b" hint-placeholder-count="6"><span title="{{b.gs}}: {{b.comp}} · {{b.pl}}" style="display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:800;color:#8b947f">{{b.gs}}<span role="img" aria-label="{{b.comp}}" style="position:relative;border-radius:6px;box-shadow:inset 0 0 0 2px {{b.col}};{{b.icos}}"><span style="position:absolute;right:-5px;bottom:-5px;min-width:13px;height:13px;border-radius:4px;font-size:9px;font-weight:900;line-height:13px;text-align:center;background:{{b.pc.bg}};color:{{b.pc.fg}}">{{b.pl}}</span></span></span></sc-for></div>
 </div>
 <div style="display:flex;flex-direction:column">
 <sc-for list="{{boards}}" as="b" hint-placeholder-count="6"><div style="display:flex;flex-direction:column;gap:8px;padding:11px 14px;border-bottom:1px solid #161c13;background:linear-gradient(90deg,color-mix(in srgb,{{b.col}} 20%,transparent),transparent 320px)">
@@ -152,7 +153,7 @@ body.kdx-embed #kdx>div{padding:4px 0 8px !important;max-width:none !important}
 <sc-for list="{{kpi}}" as="k" hint-placeholder-count="4"><div style="flex:1 1 220px;display:flex;flex-direction:column;gap:3px;padding:13px 16px;border-radius:14px;background:#11160e;border:1px solid {{k.bc}}"><span style="font-size:10px;font-weight:800;letter-spacing:.12em;color:#8b947f;text-transform:uppercase">{{k.k}}</span><span style="font-size:20px;font-weight:900;color:#fff">{{k.v}}</span><span style="font-size:11.5px;color:#a9b59c">{{k.s}}</span></div></sc-for>
 </div>
 <section aria-label="Comps" style="border-radius:14px;background:#0f130d;border:1px solid #1f2a19;overflow:hidden">
-<div style="display:flex;align-items:baseline;gap:10px;padding:13px 16px;border-bottom:1px solid #1f2a19;flex-wrap:wrap"><h2 style="margin:0;font-size:16px;font-weight:900">K/DA Cup Comp Stats</h2><span style="font-size:12px;color:#8b947f">same comp buckets as the tier list · pick rate = players on it per lobby of 8 · click a comp to see every board</span></div>
+<div style="display:flex;align-items:baseline;gap:10px;padding:13px 16px;border-bottom:1px solid #1f2a19;flex-wrap:wrap"><h2 style="margin:0;font-size:16px;font-weight:900">K/DA Cup Comp Stats</h2><span style="font-size:12px;color:#8b947f">pick rate = players on it per lobby of 8 · click a comp to see every board</span></div>
 <div style="overflow-x:auto"><div style="min-width:980px">
 <div style="display:grid;grid-template-columns:330px 60px 54px 60px 60px 130px 74px 1fr;gap:10px;padding:8px 16px;font-size:10px;font-weight:800;letter-spacing:.08em;color:#6d7566;text-transform:uppercase"><span>Comp</span><span>Games</span><span>Avg</span><span>Top 4%</span><span>Win %</span><span>Placements 1→8</span><span>Pick rate</span><span>Best player on it</span></div>
 <sc-for list="{{d.comps}}" as="c" hint-placeholder-count="20"><div class="kdx-comp" data-link="{{c.lk}}" data-comp="{{c.n}}" role="button" tabindex="0" aria-expanded="{{c.open}}" onClick="{{c.tog}}" style="display:grid;grid-template-columns:330px 60px 54px 60px 60px 130px 74px 1fr;gap:10px;align-items:center;padding:8px 16px;border-top:1px solid #161c13;background:linear-gradient(90deg,color-mix(in srgb,{{c.col}} 22%,transparent),transparent 340px)">
@@ -186,19 +187,19 @@ body.kdx-embed #kdx>div{padding:4px 0 8px !important;max-width:none !important}
 </div>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px">
 <section aria-label="Most itemized units" style="border-radius:14px;background:#0f130d;border:1px solid #1f2a19;padding:13px 16px;display:flex;flex-direction:column;gap:7px">
-<div style="display:flex;flex-direction:column;gap:2px"><h2 style="margin:0;font-size:15px;font-weight:900">Most itemized units</h2><span style="font-size:11.5px;color:#8b947f">boards with the unit on 3 items · their top items</span></div>
-<sc-for list="{{d.itemized}}" as="u" hint-placeholder-count="10"><div style="display:flex;align-items:center;gap:9px;height:34px">
-<img src="{{u.img}}" alt="" style="width:30px;height:30px;border-radius:7px;object-fit:cover;border:2px solid #f2c230">
+<div style="display:flex;flex-direction:column;gap:2px"><h2 style="margin:0;font-size:15px;font-weight:900">Most itemized units</h2><span style="font-size:11.5px;color:#8b947f">top 3 items with how often each was on it · times itemized · avg placement</span></div>
+<sc-for list="{{d.itemized}}" as="u" hint-placeholder-count="10"><div style="display:flex;align-items:center;gap:9px;height:38px;background:linear-gradient(90deg,color-mix(in srgb,{{u.cc}} 20%,transparent),transparent 70%);border-radius:9px;padding:0 6px;">
+<img src="{{u.img}}" alt="" style="width:30px;height:30px;border-radius:7px;object-fit:cover;border:2px solid {{u.cc}}">
 <span style="flex:1;font-size:12.5px;font-weight:800;color:#fff">{{u.n}}</span>
-<span style="display:flex;gap:2px"><sc-for list="{{u.items}}" as="i" hint-placeholder-count="3"><span title="{{i.t}} ×{{i.k}}" style="display:inline-flex;align-items:center;justify-content:center;border-radius:4px;background-color:#1c2119;font-size:8px;font-weight:900;color:#c9d2bf;{{i.st}}">{{i.ab}}</span></sc-for></span>
-<span style="font-size:11.5px;color:#8b947f;width:30px;text-align:right">{{u.g}}×</span>
-<span style="font-size:13px;font-weight:900;color:{{u.ac}};width:36px;text-align:right">{{u.a}}</span>
+<span style="display:flex;gap:8px"><sc-for list="{{u.items}}" as="i" hint-placeholder-count="3"><span style="display:inline-flex;align-items:center;gap:3px;width:48px"><span title="{{i.t}}" style="display:inline-flex;align-items:center;justify-content:center;border-radius:4px;background-color:#1c2119;font-size:8px;font-weight:900;color:#c9d2bf;{{i.st}}">{{i.ab}}</span><span style="font-size:11px;font-weight:700;color:#a9b59c">×{{i.k}}</span></span></sc-for></span>
+<span title="times this unit held 3 items" style="font-size:13px;font-weight:800;color:#e9eedf;width:38px;text-align:right">{{u.g}}×</span>
+<span title="average placement" style="font-size:13px;font-weight:900;color:{{u.ac}};width:40px;text-align:right">{{u.a}}</span>
 </div></sc-for>
 </section>
 <section aria-label="Best units" style="border-radius:14px;background:#0f130d;border:1px solid #1f2a19;padding:13px 16px;display:flex;flex-direction:column;gap:7px">
 <div style="display:flex;flex-direction:column;gap:2px"><h2 style="margin:0;font-size:15px;font-weight:900">Best performing units</h2><span style="font-size:11.5px;color:#8b947f">avg placement of boards that fielded them · min sample</span></div>
-<sc-for list="{{d.units}}" as="u" hint-placeholder-count="10"><div style="display:flex;align-items:center;gap:9px;height:34px">
-<img src="{{u.img}}" alt="" style="width:30px;height:30px;border-radius:7px;object-fit:cover;border:1px solid #2a3522">
+<sc-for list="{{d.units}}" as="u" hint-placeholder-count="10"><div style="display:flex;align-items:center;gap:9px;height:38px;background:linear-gradient(90deg,color-mix(in srgb,{{u.cc}} 20%,transparent),transparent 70%);border-radius:9px;padding:0 6px;">
+<img src="{{u.img}}" alt="" style="width:30px;height:30px;border-radius:7px;object-fit:cover;border:2px solid {{u.cc}}">
 <span style="flex:1;font-size:12.5px;font-weight:800;color:#fff">{{u.n}}</span>
 <span style="font-size:11.5px;color:#8b947f">{{u.g}} boards · {{u.s3}} ★★★</span>
 <span style="font-size:13px;font-weight:900;color:{{u.ac}};width:36px;text-align:right">{{u.a}}</span>
@@ -206,7 +207,7 @@ body.kdx-embed #kdx>div{padding:4px 0 8px !important;max-width:none !important}
 </section>
 <section aria-label="Three stars and levels" style="border-radius:14px;background:#0f130d;border:1px solid #1f2a19;padding:13px 16px;display:flex;flex-direction:column;gap:10px">
 <div style="display:flex;flex-direction:column;gap:2px"><h2 style="margin:0;font-size:15px;font-weight:900">3-star units</h2><span style="font-size:11.5px;color:#8b947f">how often · avg placement when 3-starred</span></div>
-<div style="display:flex;flex-wrap:wrap;gap:8px"><sc-for list="{{d.three}}" as="u" hint-placeholder-count="8"><div style="display:flex;flex-direction:column;align-items:center;gap:2px;width:52px"><span style="font-size:9px;color:#f2c230;letter-spacing:-1px">★★★</span><img src="{{u.img}}" alt="{{u.n}}" title="{{u.n}}" style="width:38px;height:38px;border-radius:8px;object-fit:cover;border:2px solid #f2c230"><span style="font-size:11px;font-weight:800;color:#fff">{{u.k}}×</span><span style="font-size:10.5px;color:#a9b59c">{{u.a}}</span></div></sc-for></div>
+<div style="display:flex;flex-wrap:wrap;gap:8px"><sc-for list="{{d.three}}" as="u" hint-placeholder-count="8"><div style="display:flex;flex-direction:column;align-items:center;gap:2px;width:52px"><span style="font-size:9px;color:#f2c230;letter-spacing:-1px">★★★</span><img src="{{u.img}}" alt="{{u.n}}" title="{{u.n}}" style="width:38px;height:38px;border-radius:8px;object-fit:cover;border:2px solid {{u.cc}}"><span style="font-size:11px;font-weight:800;color:#fff">{{u.k}}×</span><span style="font-size:10.5px;color:#a9b59c">{{u.a}}</span></div></sc-for></div>
 <div style="display:flex;flex-direction:column;gap:2px;margin-top:4px"><h2 style="margin:0;font-size:15px;font-weight:900">Final level</h2><span style="font-size:11.5px;color:#8b947f">share of boards · avg placement</span></div>
 <sc-for list="{{d.lvl}}" as="l" hint-placeholder-count="4"><div style="display:flex;align-items:center;gap:9px;height:22px"><span style="width:44px;font-size:12px;font-weight:800">{{l.l}}</span><span style="flex:1;height:8px;border-radius:4px;background:#1a2016;overflow:hidden"><span style="display:block;height:100%;width:{{l.w}};background:#6cb6ff"></span></span><span style="width:40px;font-size:11.5px;color:#8b947f;text-align:right">{{l.w}}</span><span style="width:36px;font-size:12.5px;font-weight:900;color:{{l.ac}};text-align:right">{{l.a}}</span></div></sc-for>
 </section>
@@ -221,7 +222,6 @@ body.kdx-embed #kdx>div{padding:4px 0 8px !important;max-width:none !important}
 </div>
 </section></sc-if>
 </sc-if>
-<p style="margin:0;font-size:11.5px;color:#6d7566">K/DA Cup. Augments are not available for tournament games. K/DA Cup vs ladder comparison unlocks after Day 3, when samples are big enough.</p>
 </div>
 </template>
 <template id="kdT3">
@@ -334,7 +334,7 @@ function build(node, sc, out) {
       if (a.name.startsWith('hint-')) continue;
       const v = ip(a.value, sc);
       if (a.name.startsWith('on')) { if (typeof v === 'function') { const ev = a.name.slice(2).toLowerCase(); el.addEventListener(ev, v); if (ev === 'click' && el.getAttribute('role') === 'button') el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); v(e); } }); } continue; }
-      if (v == null || v === false) continue;
+      if (v == null || (v === false && !a.name.startsWith('aria-'))) continue;
       el.setAttribute(a.name, v === true ? '' : String(v));
     }
     build(n.content || n, sc, el); out.appendChild(el);
@@ -450,6 +450,9 @@ function paint() {
       s.addEventListener('click', go); s.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } }); }); });
   postH();
 }
+// Standings: the player dropdown closes on a click anywhere else, or on Escape
+document.addEventListener('click', e => { if (tab === 0 && comp && comp.state.open === true && !e.target.closest('button[aria-expanded], .kda-pick, [role=option]')) comp.setState({ open: false }); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && tab === 0 && comp && comp.state.open === true) comp.setState({ open: false }); });
 let lastH = 0;
 function postH() { if (!EMBED || parent === window) return; const h = document.documentElement.scrollHeight; if (Math.abs(h - lastH) > 2) { lastH = h; parent.postMessage({ bamboo: 'kdh', h }, '*'); } }
 if (EMBED && window.ResizeObserver) new ResizeObserver(postH).observe(document.body);
