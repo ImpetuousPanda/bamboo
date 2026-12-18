@@ -1820,6 +1820,7 @@ html.cpt #cpt .cpc.lp-it{position:relative}
 #tours .treg a{background:color-mix(in srgb,var(--tc) 22%,transparent);border:1px solid color-mix(in srgb,var(--tc) 55%,transparent);color:#fff}
 #tours .treg a:hover{background:var(--tc);color:#0b0d0a}
 #tours .treg .off{color:#8b947f;border:1px dashed #2f3a28}
+#tours .e2tier{margin-left:auto;font-size:10px;font-weight:800;letter-spacing:.06em;color:#a9b59c;background:#1c2517;border:1px solid #2a3522;padding:2px 6px;border-radius:5px;white-space:nowrap}
 #tours .tg-trials{--tc:#a98bff}#tours .tg-tpc{--tc:#f2c230}#tours .tg-regionals{--tc:#ffb35c}#tours .tg-crown{--tc:#e683b8}#tours .tg-brawl{--tc:#2fd4cf}
 .rd header.top .calb,header .calb{height:36px;padding:0 13px;border:1px solid #2a3522;border-radius:10px;background:#131a11;color:#fff;font-weight:700;font-size:13.5px}
 header .calb svg{color:#f2c230}
@@ -2821,7 +2822,7 @@ const buildCal=()=>{evBuilt=true;const now=new Date(),today=new Date(now.getFull
    const upcoming=allT.flatMap(g=>g[3]).filter(t=>t.S>today).sort((a,b)=>a.S-b.S)[0];
    const logo=(k,ic)=>ic?`<img class="tlogo" src="${ic}" alt="">`:`<span class="tlogo tb4">4v4</span>`;
    th=`<h3 class="tours-h">Tournaments<small>Scoresheets by region</small></h3><div class="tgroups">`+allT.filter(g=>g[3].length).map(([k,lab,ic,ts])=>`<div class="tgrp tg-${k}">
-     <div class="tgh">${logo(k,ic)}<b>${esc(lab)}</b></div>
+     <div class="tgh">${logo(k,ic)}<b>${esc(lab)}</b>${k==='trials'?'<small class="e2tier">Tier 2</small>':k==='tpc'?'<small class="e2tier">Tier 1</small>':''}</div>
      ${ts.map(t=>{const rng=e2r(t);
        const regs=RG.filter(([f2])=>f2!=='lc'||t.links.lc||/True Damage/i.test(t.n));
        return `<div class="trow${t.E<today?' past':''}${t===upcoming?' next':''}"><div class="tn"><b>${esc(t.n)}${t.S<=today&&t.E>=today?'<em class="lv">Live</em>':''}${t===upcoming?'<em>Next</em>':''}</b><span>${rng}</span></div><div class="treg">${regs.map(([f2,r])=>t.links[f2]?`<a href="${esc(t.links[f2])}" target="_blank" rel="noopener" title="${esc(t.n)} – ${r} scoresheet">${RS[r]}</a>`:`<span class="off" title="${r} scoresheet not out yet">${RS[r]}</span>`).join('')}</div></div>`;}).join('')}</div>`).join('')+'</div>';
