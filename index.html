@@ -3380,6 +3380,7 @@ const openXVM=i=>{hide();let m=document.getElementById('xvm');if(m)m.remove();co
     if(el=e.target.closest('[data-tip]')){cur===el&&Date.now()-tipT>450?hide():show(el);return;}
     hide();});};
 document.addEventListener('click',e=>{const b=e.target.closest('.xvgo');if(b){e.preventDefault();openXVM(+b.dataset.xvi);}});
+addEventListener('message',e=>{const d=e.data||{};if(d.bamboo!=='kdcomp')return;const f=document.getElementById('kxf');if(!f||e.source!==f.contentWindow)return;const i=D.comps.findIndex(c=>c.n===d.n);if(i>=0&&D.xv&&D.xv[i])openXVM(i);});
 // phone: leaving the tier list (e.g. "Every unit's itemization" in the comp sheet) closes the open comp sheet (ImpetuousPanda 18 Dec)
 addEventListener('hashchange',()=>{const m=document.getElementById('xvm');if(m&&HB()!=='comps'){const x=m.querySelector('.xmx');if(x)x.click();else{m.remove();document.documentElement.classList.remove('xmopen');}}});
 const toggleXV=i=>{if(XM()){if(D.xv&&D.xv[i])openXVM(+i);return;}const was=xvOpen;cptHold=String(was)!==String(i);closeXV();cptHold=false;if(String(was)===String(i)){pinI=null;apply();return;}
