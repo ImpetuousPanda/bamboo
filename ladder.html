@@ -78,7 +78,7 @@ a{color:inherit}main{max-width:1180px;margin:0 auto;padding:28px 20px 60px}
 .wsc .wsm .nm{flex:0 0 132px}.wsc .wsm .wtr{flex:1;height:10px}.wsc .wsm .v{width:48px;text-align:right}.wsc{display:flex;flex-direction:column}.wsc .wsall{margin-top:auto;padding-top:8px;align-self:flex-end}
 .lx{display:none}html.lxon .lx{display:flex;gap:16px;align-items:flex-start}html.lxon .lxhide,html.lxon #tbl{display:none}
 @media(min-width:1300px){main{max-width:1500px}}
-.lx-side{width:360px;flex:none;position:sticky;top:12px;display:flex;flex-direction:column;background:#0d100b;border:1px solid #1f2a19;border-radius:18px;max-height:calc(100vh - 24px);overflow:hidden}
+.lx-side{width:360px;flex:none;position:sticky;top:12px;display:flex;flex-direction:column;background:#0d100b;border:1px solid #1f2a19;border-radius:18px;max-height:calc(var(--pvh,100vh) - 24px);overflow:hidden}
 .lx-top{padding:14px 14px 6px;display:flex;flex-direction:column;gap:8px}
 .lx-q{height:40px;border-radius:10px;border:1px solid #2b2f26;background:#141813;color:#f3efe0;padding:0 14px;font:500 14px Inter,sans-serif;outline:none;width:100%}
 .lx-q:focus{border-color:#8fd14f}.lx-few{font-size:12px;color:var(--mut);display:flex;align-items:center;gap:6px}
@@ -133,6 +133,9 @@ a{color:inherit}main{max-width:1180px;margin:0 auto;padding:28px 20px 60px}
 .lx-det h3.lx-hint::after{content:'i';display:inline-grid;place-items:center;width:14px;height:14px;border-radius:50%;border:1px solid #5d6b52;font:800 9px/1 Inter,sans-serif;letter-spacing:0;text-transform:none;color:#9aa58d}
 .lx-det h3.lx-hint:hover,.lx-det h3.lx-hint:focus-visible{color:#dfe8d2}
 .lx-det h3.lx-hint:hover~.iip,.lx-det h3.lx-hint:focus~.iip{display:block}
+
+html.emb .top{display:none}html.emb main{max-width:none;padding:0 0 24px}html.emb,html.emb body{background:#0b0d0a}
+html.emb .lx-side{position:relative;top:0;will-change:transform}
 </style></head><body><main>
 <div class="top"><div><h1>Ladder Stats · Patch 19.2 · Master+</h1><p id="sub"></p></div><a class="back" href="index.html">← Back to the tier list</a></div>
 <section class="kpis" id="kpis"></section>
@@ -328,5 +331,17 @@ document.querySelectorAll('#vt button').forEach(b=>b.onclick=()=>{document.query
 document.getElementById('q').oninput=table;document.getElementById('few').onchange=table;
 ldxSync();LDM.addEventListener('change',()=>{ldxSync();table();});
 kpis();cards();table();ws();
-try{const s=JSON.parse(localStorage.getItem('bamboo.seen')||'{}')||{};s.ladder="2026-12-18|Ladder Stats: new Dex layout";localStorage.setItem('bamboo.seen',JSON.stringify(s));}catch(e){}
+const EMB=window.parent!==window&&/embed=1/.test(location.search);
+if(EMB){document.documentElement.classList.add('emb');let vt=0;
+ const post=()=>{const m=document.querySelector('main');parent.postMessage({bamboo:'ldh',h:m.getBoundingClientRect().bottom+scrollY},'*');};
+ new ResizeObserver(post).observe(document.body);post();
+ const stick=()=>{const sd=document.querySelector('.lx-side'),lx=document.getElementById('ldx');if(!sd||!lx||!LDX()){if(sd)sd.style.transform='';return;}
+  const base=lx.getBoundingClientRect().top+scrollY,mx=Math.max(0,lx.offsetHeight-sd.offsetHeight);sd.style.transform=`translateY(${Math.round(Math.min(mx,Math.max(0,vt+12-base)))}px)`;};
+ addEventListener('message',e=>{if(e.source!==parent)return;const d=e.data||{};
+  if(d.bamboo==='ldv'){vt=d.top;document.documentElement.style.setProperty('--pvh',d.vh+'px');stick();}
+  else if(d.bamboo==='ldopen'&&d.n){document.querySelector('#vt button[data-v="c"]').click();openComp(d.n);}});
+ const _sv=Element.prototype.scrollIntoView;Element.prototype.scrollIntoView=function(o){if(this.closest&&this.closest('#lxl')){return _sv.call(this,{block:'nearest'});}parent.postMessage({bamboo:'ldscroll',y:this.getBoundingClientRect().top+scrollY,smooth:!!(o&&o.behavior==='smooth')},'*');};
+ window.ldStick=stick;
+ const n0=decodeURIComponent((location.hash.match(/c=([^&]*)/)||[])[1]||'');if(n0)setTimeout(()=>openComp(n0),0);}
+try{const s=JSON.parse(localStorage.getItem('bamboo.seen')||'{}')||{};s.ladder="2026-12-18|Ladder Stats is now a tab";localStorage.setItem('bamboo.seen',JSON.stringify(s));}catch(e){}
 </script></body></html>
