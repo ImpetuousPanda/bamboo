@@ -286,7 +286,8 @@ function table(){if(LDX()){ldxList();return;}const q=document.getElementById('q'
   <div class="n">${s.g.toLocaleString('en')}<div class="pr"><i style="width:${Math.max(2,Math.round(100*s.g/mxg))}%"></i></div></div>
   <div class="n avg ${cls(s.a,s.g)}">${f2(s.a)}</div><div class="n c-t4">${s.t4}%</div><div class="n c-w">${s.w}%</div></div><div class="det">${det(c)}</div>`}).join('')||'<p style="padding:12px">No comps match.</p>';
  document.querySelectorAll('.hd button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(sortK===k)sortD=-sortD;else{sortK=k;sortD=k==='a'?1:-1}table()});
- document.querySelectorAll('.row').forEach(r=>r.onclick=()=>r.classList.toggle('open'));}
+ document.querySelectorAll('.row').forEach(r=>r.onclick=()=>{const o=!r.classList.contains('open'),y=r.getBoundingClientRect().top;rowsShut(r);r.classList.toggle('open',o);const d=r.getBoundingClientRect().top-y;if(d)window.scrollBy(0,d);});}
+function rowsShut(k){document.querySelectorAll('.row.open').forEach(x=>{if(x!==k)x.classList.remove('open')});}
 function ws(){const t=(R==='all'?TT():TT().reg[R])||{g:0,wins:0},W=t.wins,all=D.comps.filter(c=>S(c).wins>0).sort((x,y)=>S(y).wins-S(x).wins);
  const top=all.slice(0,25),rest=all.slice(25).reduce((a,c)=>a+S(c).wins,0),unk=W-all.reduce((a,c)=>a+S(c).wins,0),mx=S(top[0]).wins/W;
  const bar=(c,nm,w,g)=>{const sh=100*w/W,pl=g==null?null:100*g/t.g,d=pl==null?0:sh-pl;return `<div class="wsr${c?' ck':''}"${c?` data-n="${esc(nm)}"`:''}><span class="cel">${c?ic('c:'+c.carry,c.carry)+tier(c.t):''}<span>${esc(nm)}</span></span><span class="wtr"><i style="width:${Math.min(100,100*sh/(100*mx)).toFixed(1)}%"></i>${pl!=null?`<u style="left:${Math.min(100,100*pl/(100*mx)).toFixed(1)}%" title="share of games ${pl.toFixed(1)}%"></u>`:''}</span><b>${sh.toFixed(1)}%</b><span class="g">${w.toLocaleString('en')} wins${pl!=null?` · <span class="dl ${d>=0.5?'up':d<=-0.5?'dn':''}">${d>=0?'+':'−'}${Math.abs(d).toFixed(1)}</span> vs play`:''}</span></div>`};
@@ -294,7 +295,7 @@ function ws(){const t=(R==='all'?TT():TT().reg[R])||{g:0,wins:0},W=t.wins,all=D.
  document.getElementById('wsb').innerHTML=top.map(c=>bar(c,c.n,S(c).wins,S(c).g)).join('')+(rest?bar(null,`Other comps (${all.length-25})`,rest,null):'')+(unk>0?bar(null,'Unmatched boards',unk,null):'');
  document.querySelectorAll('#wsb .wsr.ck').forEach(r=>r.onclick=()=>{document.querySelector('#vt button[data-v="c"]').click();openComp(r.dataset.n)});}
 function openComp(n){if(LDX()){ldSel=n;ldxShell();document.getElementById('ldq').value='';document.getElementById('ldfew').checked=true;ldxList();const r=document.querySelector(`#lxl [data-lxn="${CSS.escape(n)}"]`);if(r)r.scrollIntoView({block:'nearest'});document.getElementById('ldx').scrollIntoView({behavior:'smooth',block:'start'});return;}document.getElementById('q').value='';document.getElementById('few').checked=true;table();
- const r=[...document.querySelectorAll('.row')].find(x=>x.dataset.n===n);if(r){r.classList.add('open');r.scrollIntoView({behavior:'smooth',block:'center'})}}
+ const r=[...document.querySelectorAll('.row')].find(x=>x.dataset.n===n);if(r){rowsShut(r);r.classList.add('open');r.scrollIntoView({behavior:'smooth',block:'center'})}}
 document.querySelectorAll('#tw button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#tw button').forEach(x=>x.classList.toggle('on',x===b));TW=b.dataset.w;kpis();cards();table();ws();charts()});
 const RK0={comps:D.comps,tot:D.tot};
 document.querySelectorAll('#rkf button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#rkf button').forEach(x=>x.classList.toggle('on',x===b));const k=b.dataset.k,v=k==='all'?RK0:D.rk[k];if(!v)return;D.comps=v.comps;D.tot=v.tot;kpis();cards();table();ws();charts()});
