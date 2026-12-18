@@ -127,8 +127,8 @@ a{color:inherit}main{max-width:1180px;margin:0 auto;padding:28px 20px 60px}
 #vt button.cht.on{background:#18240f;color:#b6ec7a;border-color:#8fd14f;box-shadow:inset 0 0 0 1px #8fd14f,0 0 16px rgba(143,209,79,.3)}
 @media(max-width:640px){#vt button.cht{padding:9px 16px;font-size:13.5px}#vt button.cht svg{width:18px;height:18px}}
 
-.lx-det .dA,.lx-det .dA2{position:relative}
-.lx-det .dA>.iip,.lx-det .dA2>.iip{display:none;position:absolute;left:0;top:30px;z-index:5;max-width:380px;margin:0;padding:10px 12px;background:#1a1f15;border:1px solid #3a4a32;border-radius:10px;color:#cfd8c4;font-size:12.5px;line-height:1.45;box-shadow:0 10px 30px rgba(0,0,0,.55)}
+.lx-det .dA,.lx-det .dA2,.lx-det .dI1,.lx-det .dI2{position:relative}
+.lx-det .dA>.iip,.lx-det .dA2>.iip,.lx-det .dI1>.iip,.lx-det .dI2>.iip{display:none;position:absolute;left:0;bottom:calc(100% - 4px);z-index:5;max-width:380px;margin:0;padding:10px 12px;background:#1a1f15;border:1px solid #3a4a32;border-radius:10px;color:#cfd8c4;font-size:12.5px;line-height:1.45;box-shadow:0 10px 30px rgba(0,0,0,.55)}
 .lx-det h3.lx-hint{cursor:help;display:inline-flex;align-items:center;gap:6px;text-decoration:underline dotted #5d6b52;text-underline-offset:4px;outline:none}
 .lx-det h3.lx-hint::after{content:'i';display:inline-grid;place-items:center;width:14px;height:14px;border-radius:50%;border:1px solid #5d6b52;font:800 9px/1 Inter,sans-serif;letter-spacing:0;text-transform:none;color:#9aa58d}
 .lx-det h3.lx-hint:hover,.lx-det h3.lx-hint:focus-visible{color:#dfe8d2}
@@ -234,7 +234,7 @@ function ldxMain(){const m=document.getElementById('lxm'),c=D.comps.find(x=>x.n=
  m.innerHTML=`<section class="lx-hd" style="--tc:${TB[c.t]||'#888'}"><i class="ic lx-port" style="${pos('c:'+c.carry)}"></i><div class="lx-ti"><div class="lx-kick">${tier(c.t)}<span>${esc(c.carry)} carry</span></div><h2>${esc(c.n)}${FXS(c)}</h2><p>${R==='all'?'All regions':R}${D.rk&&document.querySelector('#rkf button.on')&&document.querySelector('#rkf button.on').dataset.k!=='all'?' · '+document.querySelector('#rkf button.on').textContent:''} · ${esc(document.querySelector('#tw button.on')?document.querySelector('#tw button.on').textContent:'')}</p></div>
   <div class="lx-tiles"><div><b class="${cls(s.a,s.g)}">${f2(s.a)}</b><small>Avg place${d!=null?` · <span class="${d<=-0.005?'good':d>=0.005?'bad':''}">${d<0?'−':'+'}${Math.abs(d).toFixed(2)}</span> vs avg`:''}</small></div><div><b>${s.t4}%</b><small>Top 4</small></div><div><b>${s.w}%</b><small>Win rate</small></div><div><b>${s.g.toLocaleString('en')}</b><small>Games · ${pl.toFixed(1)}% of all</small></div><div><b>${ws.toFixed(1)}%</b><small>Win share</small></div></div></section>
   <section class="lx-body"><div class="det lx-det">${det(c)}</div></section>`;
- m.querySelectorAll('.lx-det .dA>h3:first-child,.lx-det .dA2>h3:first-child').forEach(h=>{if(h.parentElement.querySelector(':scope>.iip')){h.tabIndex=0;h.classList.add('lx-hint');}});}
+ m.querySelectorAll('.lx-det .dA>h3:first-child,.lx-det .dA2>h3:first-child,.lx-det .dI1>h3:first-child,.lx-det .dI2>h3:first-child').forEach(h=>{if(h.parentElement.querySelector(':scope>.iip')){h.tabIndex=0;h.classList.add('lx-hint');}});}
 function table(){if(LDX()){ldxList();return;}const q=document.getElementById('q').value.trim().toLowerCase(),few=document.getElementById('few').checked;
  const mxg=Math.max(...D.comps.map(c=>S(c).g));
  const cs=D.comps.filter(c=>S(c).g>0&&(few||S(c).g>=100)&&(!q||c.n.toLowerCase().includes(q)||c.units.some(([u])=>u.toLowerCase().includes(q))))
