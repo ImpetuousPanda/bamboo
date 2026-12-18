@@ -103,11 +103,11 @@ body.kdx-embed #kdx>div{padding:4px 0 8px !important;max-width:none !important}
 <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:#a9b59c"><span>{{p.t4}} top 4 · {{p.w}} wins</span><span>career avg <b style="color:#fff">{{p.car}}</b> <b style="color:{{p.cdc}}">{{p.cd}}</b></span><span>comps: {{p.compsum}}</span></div>
 </div>
 <div style="display:flex;flex-direction:column">
-<sc-for list="{{boards}}" as="b" hint-placeholder-count="6"><div style="display:flex;flex-direction:column;gap:8px;padding:11px 14px;border-bottom:1px solid #161c13">
+<sc-for list="{{boards}}" as="b" hint-placeholder-count="6"><div style="display:flex;flex-direction:column;gap:8px;padding:11px 14px;border-bottom:1px solid #161c13;background:linear-gradient(90deg,color-mix(in srgb,{{b.col}} 20%,transparent),transparent 320px)">
 <div style="display:flex;align-items:center;gap:9px;flex-wrap:wrap">
 <span style="width:26px;height:26px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;background:{{b.pc.bg}};color:{{b.pc.fg}}">{{b.pl}}</span>
-<img src="{{b.cimg}}" alt="" style="width:26px;height:26px;border-radius:7px;object-fit:cover;border:1px solid #2a3522">
-<span style="font-size:13.5px;font-weight:900;color:#fff">{{b.comp}}</span>
+<span role="img" aria-label="{{b.comp}}" style="flex:none;border-radius:8px;{{b.ico}}"></span>
+<span style="font-size:15.5px;font-weight:800;color:#fff">{{b.comp}}</span>
 <sc-if value="{{b.auto}}" hint-placeholder-val="{{false}}"><span title="no ladder filter matched; sorted by unit proximity ({{b.sim}})" style="font-size:10px;font-weight:900;letter-spacing:.08em;color:#ffb35c;border:1px solid #6b4a1f;border-radius:5px;padding:2px 6px">AUTO · REVIEW</span></sc-if>
 <span style="margin-left:auto;font-size:11.5px;color:#8b947f">{{b.g}} · {{b.lob}} · Lvl {{b.lvl}}</span>
 </div>
