@@ -94,6 +94,8 @@ body.kdx-embed #kdx>div{padding:4px 0 8px !important;max-width:none !important}
 <div style="display:flex;flex-direction:column;gap:2px;min-width:0"><span style="font-size:10px;font-weight:800;letter-spacing:.12em;color:#8b947f;text-transform:uppercase">{{k.k}}</span><span style="font-size:16px;font-weight:900;color:#fff;line-height:1.15">{{k.v}}</span><span style="font-size:11px;color:#a9b59c">{{k.s}}</span></div>
 </div></sc-for>
 </div>
+<div role="tablist" aria-label="Standings view" style="display:flex;align-items:center;gap:4px;padding:4px;border-radius:12px;background:#11160e;border:1px solid #1f2a19;align-self:flex-start"><sc-for list="{{vw}}" as="v" hint-placeholder-count="2"><button type="button" role="tab" aria-selected="{{v.on}}" onClick="{{v.pick}}" style="height:34px;padding:0 16px;border-radius:9px;border:0;cursor:pointer;font:800 13px Inter,sans-serif;background:{{v.bg}};color:{{v.fg}}">{{v.t}}</button></sc-for></div>
+<sc-if value="{{isStand}}" hint-placeholder-val="{{true}}">
 <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start">
 <section aria-label="Standings" style="flex:1 1 640px;min-width:0;border-radius:14px;background:#0f130d;border:1px solid #1f2a19;overflow:hidden">
 <div style="display:flex;align-items:baseline;gap:10px;padding:13px 16px;border-bottom:1px solid #1f2a19;flex-wrap:wrap"><h2 style="margin:0;font-size:16px;font-weight:900">Standings</h2><span style="font-size:12px;color:#8b947f">click a player to see their boards · career = Tier 1 avg since Set 11</span></div>
@@ -145,6 +147,25 @@ body.kdx-embed #kdx>div{padding:4px 0 8px !important;max-width:none !important}
 </div>
 </section>
 </div>
+</sc-if>
+<sc-if value="{{isLob}}" hint-placeholder-val="{{false}}">
+<section aria-label="Lobbies" style="border-radius:14px;background:#0f130d;border:1px solid #1f2a19;overflow:hidden">
+<div style="display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid #1f2a19;flex-wrap:wrap"><h2 style="margin:0;font-size:16px;font-weight:900">Lobbies</h2><span style="font-size:12px;color:#8b947f">{{lg.lab}} · from the official scoresheet</span>
+<div style="display:flex;gap:4px;flex-wrap:wrap;margin-left:auto"><sc-for list="{{lgs}}" as="g" hint-placeholder-count="8"><button type="button" aria-pressed="{{g.on}}" onClick="{{g.pick}}" style="height:28px;padding:0 10px;border-radius:8px;cursor:pointer;font:800 12px Inter,sans-serif;border:1px solid {{g.bc}};background:{{g.bg}};color:{{g.fg}}">{{g.k}}</button></sc-for></div></div>
+<div class="kdl-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;padding:14px">
+<sc-for list="{{lg.lobbies}}" as="l" hint-placeholder-count="4"><div style="border-radius:12px;background:#11160e;border:1px solid #1f2a19;overflow:hidden">
+<div style="display:flex;align-items:center;justify-content:space-between;padding:9px 12px;border-bottom:1px solid #1f2a19"><span style="font-size:13px;font-weight:900;color:#fff">{{l.n}}</span><span style="font-size:10px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:{{l.stc}}">{{l.st}}</span></div>
+<sc-for list="{{l.rows}}" as="q" hint-placeholder-count="8"><div class="kdl-row" role="button" tabindex="0" onClick="{{q.go}}" style="display:grid;grid-template-columns:22px 18px minmax(0,1fr) 30px 30px;gap:8px;align-items:center;height:30px;padding:0 12px;border-top:1px solid #161c13;cursor:pointer">
+<span style="width:22px;height:22px;border-radius:5px;display:inline-flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:900;background:{{q.bg}};color:{{q.fg}}">{{q.pl}}</span>
+<img src="{{q.flag}}" alt="" style="width:18px;height:13px;border-radius:2px">
+<span style="font-size:13px;font-weight:800;color:#e9eedf;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{q.n}}</span>
+<span style="font-size:12px;font-weight:800;color:#9be15d;text-align:right">{{q.pts}}</span>
+<span title="Current standings position" style="font-size:11px;color:#6d7566;text-align:right">{{q.r}}</span>
+</div></sc-for>
+</div></sc-for>
+</div>
+</section>
+</sc-if>
 </sc-if>
 <p style="margin:0;font-size:11.5px;color:#6d7566">K/DA Cup boards. Comps sorted with the Bamboo ladder filters; boards no filter caught are sorted by unit proximity and tagged for review. Career: <a href="https://ganglystats.com/stats" style="color:#a9b59c">GanglyStats</a>.</p>
 </div>
@@ -402,7 +423,7 @@ class Component extends DCLogic {
     const tabs = ['APAC','EMEA','AMER'].map(r => ({ r, on: r === reg ? 'true' : 'false', bg: r === reg ? '#8fd14f' : 'transparent', fg: r === reg ? '#0b0d0a' : '#a9b59c', pick: () => this.setState({ reg: r, sel: null, open: false }) }));
     const mt = [['comps','K/DA Cup Comps','Comps',1],['stand','Player Standings','Standings',0],['graphs','Data Graphs','Graphs',3],['tpc','TPC Standings','TPC',2]].map(([k, t, sh, ci]) => { const on = ci === 0; return { k, t, sh, on: on ? 'true' : 'false', bg: on ? '#8fd14f' : 'transparent', fg: on ? '#0b0d0a' : '#b4bda8', ic: on ? '#0b0d0a' : '#8fd14f', tf: on ? 'brightness(0)' : 'none', isC: k === 'comps', isS: k === 'stand', isG: k === 'graphs', isT: k === 'tpc' }; });
     const d = DATA[reg];
-    if (!d) return { tabs, mt, reg, showReg: true, none: true, amer: amerMsg('Standings and boards'), has: false, d: { spot: { chips: [], best: {}, st: { dots: [] } }, kpi: [] }, rows: [], dd: [], boards: [], p: {}, spotUnits: [], open: false, toggle: () => {} };
+    if (!d) return { tabs, mt, reg, showReg: true, none: true, amer: amerMsg('Standings and boards'), has: false, d: { spot: { chips: [], best: {}, st: { dots: [] } }, kpi: [] }, rows: [], dd: [], boards: [], p: {}, spotUnits: [], open: false, toggle: () => {}, vw: [], isStand: false, isLob: false, lgs: [], lg: { lobbies: [] } };
     const selN = st.sel || d.stand[0].n;
     const pick = n => () => this.setState(st.sel === n ? { mclosed: !st.mclosed, open: false } : { sel: n, open: false, mclosed: false });
     const rows = d.stand.map(s => ({ ...s, on: s.n === selN ? 'true' : 'false', bg: s.n === selN ? '#172312' : 'transparent', sh: s.n === selN ? 'inset 3px 0 0 #8fd14f' : 'none', pick: pick(s.n), fimg: s.fav[0].img, fn: s.fav.map(f => f.n + ' ×' + f.k).join(', ') }));
@@ -413,7 +434,13 @@ class Component extends DCLogic {
     const p = { ...p0, compsum: Object.entries(cs).map(([k, v]) => v > 1 ? `${k} ×${v}` : k).join(', ') };
     const boards = p0.boards.map(b => ({ ...b, units: b.units.map(u => ({ ...u, items: u.items.map(itm) })) }));
     const spotUnits = d.spot.best.units.slice(0, 9); const gh = 'Day ' + d.day + ' games', hasShort = d.stand.some(s => s.short);
-    return { tabs, mt, reg, gh, hasShort, sheet: SHEETS[reg], showReg: true, none: false, has: true, d, rows, dd, p, boards, spotUnits, open: !!st.open, toggle: () => this.setState({ open: !st.open }) };
+    const view = st.view || 'stand';
+    const vw = [['stand','Standings'],['lob','Lobbies']].map(([k, t]) => ({ t, on: k === view ? 'true' : 'false', bg: k === view ? '#8fd14f' : 'transparent', fg: k === view ? '#0b0d0a' : '#a9b59c', pick: () => this.setState({ view: k }) }));
+    const LS = d.lobs || []; const lk = LS.some(g => g.k === st.lg) ? st.lg : (LS.find(g => g.lobbies.some(l => l.st !== 'final')) || LS[LS.length - 1] || {}).k;
+    const lgs = LS.map(g => { const on = g.k === lk; return { k: g.k, on: on ? 'true' : 'false', bg: on ? '#8fd14f' : 'transparent', fg: on ? '#0b0d0a' : '#a9b59c', bc: on ? '#8fd14f' : '#2a3522', pick: () => this.setState({ lg: g.k }) }; });
+    const lg0 = LS.find(g => g.k === lk) || { lab: '', lobbies: [] };
+    const lg = { ...lg0, lobbies: lg0.lobbies.map(l => ({ ...l, rows: l.rows.map(q => ({ ...q, go: () => this.setState({ view: 'stand', sel: q.n, open: false, mclosed: false }) })) })) };
+    return { tabs, mt, reg, gh, hasShort, vw, isStand: view === 'stand', isLob: view === 'lob', lgs, lg, sheet: SHEETS[reg], showReg: true, none: false, has: true, d, rows, dd, p, boards, spotUnits, open: !!st.open, toggle: () => this.setState({ open: !st.open }) };
   }
 }
 
