@@ -3016,7 +3016,7 @@ const cptLv=c=>parseInt(String(c.l||'').replace(/\D/g,''))||0;
 const cptFeat=(()=>{let F=null;return()=>{if(F)return F;F=[];const L=(LWS&&LWS.c)||{},idx=n=>D.comps.findIndex(c=>c.n===n),T=(LWS&&LWS.tot&&LWS.tot.g)||1;
   const rows=Object.entries(L).filter(([n])=>idx(n)>=0&&!CXVK.has(n));/*cxvar3*/
   const _wh=!!(LWS&&LWS.tot&&LWS.tot.whole),CPN=_wh?4000:2000,_lb=(LWS&&LWS.tot&&LWS.tot.label)||'Master+',CPG=/lobbies$/.test(_lb)?'games in '+_lb:_lb+' games';   // whole lobbies: twice the boards per comp, so twice the bar
-  const best=rows.filter(([n,v])=>v[2]>=CPN&&v[4]!=null).sort((a,b)=>a[1][4]-b[1][4])[0];
+  const best=rows.filter(([n,v])=>v[2]>=CPN&&v[4]!=null&&D.comps[idx(n)].t!=='X')/*cotpx*/.sort((a,b)=>a[1][4]-b[1][4])[0];
   if(best)F.push({k:'Comp of the patch',i:idx(best[0]),why:`Best avg place of any comp with ${CPN.toLocaleString('en')}+ games: <b>${best[1][4].toFixed(2)}</b> over ${best[1][2].toLocaleString('en')} ${CPG}, ${best[1][5]}% top 4.`});
   const ND=Math.max(0,...rows.map(([n,v])=>(v[9]||[]).length));
   if(ND>=2){const tot=[...Array(ND)].map((_,d)=>rows.reduce((s,[n,v])=>s+((v[9]||[]).length===ND?v[9][d][0]:0),0)||1);
