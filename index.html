@@ -1400,6 +1400,18 @@ html.cdx #a21,html.cdx #v-comps>.hint,html.cdx #wrap,html.cdx #cpt,html.cdx #emp
 .cx-row small{display:flex;align-items:center;gap:6px}
 .cx-tb{font-style:normal;font-size:10px;font-weight:900;color:#0b0d0a;border-radius:4px;padding:0 5px;line-height:15px}
 .cx-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:18px}
+/*cxvar*/.cx-vw{display:flex;flex-direction:column}
+.cx-vt{display:flex;gap:6px;padding-left:22px;position:relative;z-index:2;margin-bottom:-1px;flex-wrap:wrap}
+.cx-vt button{display:flex;align-items:center;gap:9px;padding:6px 14px 6px 6px;border:1px solid #1f2a19;border-bottom-color:transparent;border-radius:14px 14px 0 0;background:#0b0d09;color:#8c9680;font:600 14px/1.1 Inter,sans-serif;cursor:pointer;transition:background .15s,color .15s}
+.cx-vt button:hover{color:#dfe6d2;background:#10130d}
+.cx-vt button[aria-selected=true]{background:#121410;color:#f3efe0;box-shadow:inset 0 3px 0 var(--lv)}
+.cx-vt img,.cx-vt .ic{width:30px;height:30px;border-radius:9px;object-fit:cover;box-shadow:0 0 0 2px var(--lv);flex:none}
+.cx-vt button>span{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left}
+.cx-vt small{font:500 11px/1 Inter,sans-serif;color:#7d8771;letter-spacing:.2px}
+.cx-vt button[aria-selected=true] small{color:#a9b39b}
+.cx-vt em{font-style:normal;font-weight:700}
+.cx-vw .cx-hd{border-top-left-radius:14px}
+.cx-vn{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:6px;background:#1d2716;color:#b6d98f;font:700 10.5px/1.4 Inter,sans-serif;font-style:normal;vertical-align:1px}
 .cx-hd{position:relative;overflow:hidden;display:flex;align-items:center;gap:22px;flex-wrap:wrap;border-radius:24px;background:#121410;border:1px solid #1f2a19;border-left:6px solid var(--c);padding:20px 24px}
 .cx-bg{position:absolute;right:0;top:0;bottom:0;width:55%;background-size:cover;background-position:center 22%;opacity:.16;-webkit-mask-image:linear-gradient(90deg,transparent,#000 70%);mask-image:linear-gradient(90deg,transparent,#000 70%);pointer-events:none}
 .cx-hd>*:not(.cx-bg){position:relative}
@@ -2052,7 +2064,9 @@ const nil=(w)=>`<div class="c nil"${w?` style="width:${w}px"`:''}></div>`;
 const item=x=>!x?nil():tipc(x[1]==='Radiant'||x[1]==='Artifact'?`${x[0]}|${x[1]}`:x[0],ic(x[2])+(D.fr[x[1]]!=null?`<div class="ic fr" style="${pos(D.fr[x[1]])}"></div>`:''));
 const aug=x=>!x?nil():tipc(`${x[0]}|${x[1]} augment`,ic(x[2]),'ar ar-'+x[1]);
 const tiers=['S','A','B','C','H','X'];
-const groups=tiers.map(t=>[t,D.comps.map((c,i)=>[c,i]).filter(([c])=>c.t===t)]).filter(g=>g[1].length);
+/*cxvar2*/const CXVAR={'Vertical Beach Pop':['Beach Jazz']};   // parent comp -> its variations: tabs in the Dex, no own card in Compact / List (ImpetuousPanda 19 Dec)
+const CXVK=new Set(Object.entries(CXVAR).filter(([p])=>D.comps.some(c=>c.n===p)).flatMap(([,ks])=>ks));
+const groups=tiers.map(t=>[t,D.comps.map((c,i)=>[c,i]).filter(([c])=>c.t===t&&!CXVK.has(c.n))]).filter(g=>g[1].length);
 // Win? as a crown: Yes green, Potential yellow-green, Conditional orange with "?", No dim crown-off
 const CROWN='M3 8.2l4.6 3.9L12 4.8l4.4 7.3L21 8.2l-1.9 10.3H4.9z';
 const WM={Yes:['#7cc95a',0],Potential:['#c9c24a',0],Conditional:['#f39c38',1],No:['#5c5c5c',2]};
@@ -2664,7 +2678,7 @@ const CPT_TL={S:'OP',A:'Strong',B:'Solid',C:'Conditional',H:'Hero augment',X:'Si
 let cptMode='all',cptSlide=0,cptTimer=null;try{cptMode=localStorage.getItem('bamboo.cmode')||'all';}catch(e){}
 const cptLv=c=>parseInt(String(c.l||'').replace(/\D/g,''))||0;
 const cptFeat=(()=>{let F=null;return()=>{if(F)return F;F=[];const L=(LWS&&LWS.c)||{},idx=n=>D.comps.findIndex(c=>c.n===n),T=(LWS&&LWS.tot&&LWS.tot.g)||1;
-  const rows=Object.entries(L).filter(([n])=>idx(n)>=0);
+  const rows=Object.entries(L).filter(([n])=>idx(n)>=0&&!CXVK.has(n));/*cxvar3*/
   const _wh=!!(LWS&&LWS.tot&&LWS.tot.whole),CPN=_wh?4000:2000,_lb=(LWS&&LWS.tot&&LWS.tot.label)||'Master+',CPG=/lobbies$/.test(_lb)?'games in '+_lb:_lb+' games';   // whole lobbies: twice the boards per comp, so twice the bar
   const best=rows.filter(([n,v])=>v[2]>=CPN&&v[4]!=null).sort((a,b)=>a[1][4]-b[1][4])[0];
   if(best)F.push({k:'Comp of the patch',i:idx(best[0]),why:`Best avg place of any comp with ${CPN.toLocaleString('en')}+ games: <b>${best[1][4].toFixed(2)}</b> over ${best[1][2].toLocaleString('en')} ${CPG}, ${best[1][5]}% top 4.`});
@@ -2675,7 +2689,7 @@ const cptFeat=(()=>{let F=null;return()=>{if(F)return F;F=[];const L=(LWS&&LWS.c
   CPT_NEW.forEach(n=>{const i=idx(n);if(i<0)return;const v=L[n];F.push({k:'New',i,why:`Fresh on the tier list.${v&&v[2]>=50?` <b>${v[4].toFixed(2)}</b> avg place, ${v[5]}% top 4 over ${v[2].toLocaleString('en')} ${CPG} so far.`:''}`});});
   return F;};})();
 function cptSide(){const P=(D.patches||[])[0]||{},ch=(P.sections||[]).flatMap(s=>s.items||[]).filter(x=>x.k==='unit'&&(x.d==='nerf'||x.d==='buff')).slice(0,2);
-  const T=(LWS&&LWS.tot&&LWS.tot.g)||0,top=Object.entries((LWS&&LWS.c)||{}).sort((a,b)=>b[1][2]-a[1][2]).slice(0,10),col=['#8fd14f','#6fa8dc','#f0a95e','#c9a2ff','#f2cd5c','#e57373','#5fe3f0','#b5d98a','#9ab4ff','#e0a3c8'];
+  const T=(LWS&&LWS.tot&&LWS.tot.g)||0,top=Object.entries((LWS&&LWS.c)||{}).filter(([n])=>!CXVK.has(n)).sort((a,b)=>b[1][2]-a[1][2]).slice(0,10),col=['#8fd14f','#6fa8dc','#f0a95e','#c9a2ff','#f2cd5c','#e57373','#5fe3f0','#b5d98a','#9ab4ff','#e0a3c8'];
   const art=n=>{const c=D.comps.find(x=>x.n===n),A=c&&D.art&&D.art[c.c[0]];return A?A.f.replace(/^art\//,'art160/'):'';};
   return `<div class="lp-side">${ch.length?`<a class="lp-bx" href="#patch"><h3>Patch ${esc(P.ver||'')}<span>All changes →</span></h3><div class="lp-nf">${ch.map(x=>`<div><span class="ic" style="${pos(x.p)}"></span><span><b>${esc(x.n)}</b><small class="${x.d==='buff'?'up':''}">${x.d==='buff'?'▲ BUFF':'▼ NERF'}</small></span></div>`).join('')}</div></a>`:''}
     ${T&&top.length?`<a class="lp-bx" href="#ladder"><h3>Most played · share of boards<span>Ladder →</span></h3><div class="lp-shb">${top.map(([n,v],k)=>`<i style="width:${(100*v[2]/T).toFixed(1)}%;background:${col[k]}"></i>`).join('')}<i style="flex:1;background:#262d20"></i></div><div class="lp-shl">${top.map(([n,v],k)=>`<span style="--c:${col[k]}" title="${esc(n)}"><em style="background-image:url('${art(n)}')"></em>${(100*v[2]/T).toFixed(1)}%</span>`).join('')}</div></a>`:''}</div>`;}
@@ -2692,8 +2706,8 @@ function cptGo(k){const f=document.getElementById('lpfeat');if(!f)return;const T
 function cptCycle(){clearInterval(cptTimer);cptTimer=setInterval(()=>{const f=document.getElementById('lpfeat');if(!f||!cptOn||document.hidden||f.classList.contains('paused')||HB()!=='comps')return;cptGo(cptSlide+1);},20000);}
 function cptDraw(){if(!cptReady||!cptOn)return;const box=document.getElementById('cpt');
   const ok=c=>cptMode==='fav'?favs.has(c.n):cptMode==='f8'?cptLv(c)>=8:cptMode==='rr'?cptLv(c)<8:true;
-  const n8=D.comps.filter(c=>cptLv(c)>=8).length;
-  const fl=`<div class="lp-fl" role="group" aria-label="Show comps">${[['all','All',D.comps.length],['f8','Fast 8',n8],['rr','Reroll',D.comps.length-n8],['fav','★ Favourites',favs.size]].map(([k,l,n])=>`<button type="button" data-lpm="${k}" aria-pressed="${cptMode===k}">${l} <small>${n}</small></button>`).join('')}</div>`;
+  const CPN=D.comps.filter(c=>!CXVK.has(c.n)),n8=CPN.filter(c=>cptLv(c)>=8).length;
+  const fl=`<div class="lp-fl" role="group" aria-label="Show comps">${[['all','All',CPN.length],['f8','Fast 8',n8],['rr','Reroll',CPN.length-n8],['fav','★ Favourites',favs.size]].map(([k,l,n])=>`<button type="button" data-lpm="${k}" aria-pressed="${cptMode===k}">${l} <small>${n}</small></button>`).join('')}</div>`;
   const ic=k=>`<span class="ic" style="${pos(k)}"></span>`;
   const cols=groups.map(([t,g])=>{const v=g.filter(([c,i])=>vis[i]!==false&&ok(c));
     return `<div class="lp-col" style="--t:${TB[t]||'#888'}"><div class="lp-ch"><b>${esc(t)}</b><div><span>${CPT_TL[t]||''}</span><small>${v.length} comp${v.length===1?'':'s'}</small></div></div><div class="lp-li">${v.map(([c,i])=>{const A=D.art&&D.art[c.c[0]];
@@ -2714,7 +2728,7 @@ function cptBack(){const y=cptBackY;cptBackY=null;cptSet(true,false);requestAnim
 document.querySelectorAll('.vmode button[data-vm]').forEach(b=>b.addEventListener('click',()=>cptSet(b.dataset.vm==='compact',true)));
 (()=>{const box=document.getElementById('cpt');
   const open=card=>{const i=card.dataset.u;hide();
-    if(!XM()&&!DXPH.matches){cxQ='';const q=document.getElementById('cxq');if(q)q.value='';const t=CXT.find(t=>t[0]===cxTab);if(cxFav&&!favs.has(D.comps[i].n))cxFav=false;if(!cxFav&&(!t||!t[2].includes(D.comps[i].t)))cxTab='ALL';cxSel=+i;cxMode(true,false);cxAuto=true;scrollTo({top:0,behavior:'instant'});requestAnimationFrame(()=>{const r=document.querySelector(`#cxlist .cx-row[data-cxi="${i}"]`),L=document.getElementById('cxlist');if(r&&L)L.scrollTop+=r.getBoundingClientRect().top-L.getBoundingClientRect().top-(L.clientHeight-r.offsetHeight)/2;scrollTo({top:0,behavior:'instant'});});return;}
+    if(!XM()&&!DXPH.matches){cxQ='';const q=document.getElementById('cxq');if(q)q.value='';const t=CXT.find(t=>t[0]===cxTab);const pi=cxPar(+i);if(cxFav&&!favs.has(D.comps[pi].n))cxFav=false;if(!cxFav&&(!t||!t[2].includes(D.comps[pi].t)))cxTab='ALL';cxSel=pi;cxVar=+i;cxMode(true,false);cxAuto=true;scrollTo({top:0,behavior:'instant'});requestAnimationFrame(()=>{const r=document.querySelector(`#cxlist .cx-row[data-cxi="${cxSel}"]`),L=document.getElementById('cxlist');if(r&&L)L.scrollTop+=r.getBoundingClientRect().top-L.getBoundingClientRect().top-(L.clientHeight-r.offsetHeight)/2;scrollTo({top:0,behavior:'instant'});});return;}
     if(D.xv&&D.xv[i]){if(XM()){openXVM(+i);return;}
       const y=scrollY;cptSet(false,false);toggleXV(i);cptBackY=y;
       requestAnimationFrame(()=>{const r=tbl.querySelector(`.row[data-i="${i}"]`);if(r){const top=r.getBoundingClientRect().top+scrollY-110;scrollTo({top,behavior:'instant'});}});return;}
@@ -3101,15 +3115,25 @@ const CXT=[['DEF','Default',['S','A','B'],'#f0a95e'],['ALL','All',['S','A','B','
 let cxAuto=false;   // Dex opened by clicking a comp (not by the Dex button): not saved, and leaving the tier list goes back to the saved view (ImpetuousPanda 18 Dec)
 let cxOn=false,cxTab='DEF',cxSel=null,cxQ='',cxSort='tier',cxFav=false;
 try{cxOn=localStorage.getItem('bamboo.cview3')==='on';}catch(e){cxOn=false;}   // compact is the default view (ImpetuousPanda 18 Dec); Dex only once picked   // sort always starts on tier order
+/*cxvar*/let cxVar=null,cxVG=null;
+const cxGroups=()=>{if(cxVG)return cxVG;cxVG={};const ix=n=>D.comps.findIndex(c=>c.n===n);
+  Object.entries(CXVAR).forEach(([p,ks])=>{const pi=ix(p);if(pi<0)return;const g=[pi,...ks.map(ix).filter(k=>k>=0&&k!==pi)];if(g.length>1)g.forEach(k=>cxVG[k]=g);});return cxVG;};
+const cxPar=i=>{const g=cxGroups()[i];return g?g[0]:i;};
+const cxIsVar=i=>{const g=cxGroups()[i];return !!g&&g[0]!==i;};
+const cxCur=()=>{if(cxSel==null)return null;const g=cxGroups()[cxSel];return g&&cxVar!=null&&g.includes(cxVar)?cxVar:cxSel;};
+function cxVT(i){const g=cxGroups()[i];if(!g)return '';
+  return `<div class="cx-vt" role="tablist" aria-label="Comp variations">${g.map((k,n)=>{const c=D.comps[k],A=D.art&&D.art[c.c[0]],a=cxAvg(c);
+    return `<button type="button" role="tab" data-cxv="${k}" aria-selected="${k===i}" style="--lv:${LV[c.l]||'#555'}">${A?`<img src="${esc(A.f.replace(/^art\//,'art160/'))}" alt="">`:`<span class="ic" style="${pos(c.c[1])}"></span>`}<span>${esc(c.n)}<small>${n?'Variation':'Main comp'} · ${esc(c.l)}${a!=null?` · <em class="${dxCls(a)}">${a.toFixed(2)}</em>`:''}</small></span></button>`;}).join('')}</div>`;}
+const cxVW=(i,hd)=>{const t=cxVT(i);return t?`<div class="cx-vw">${t}${hd}</div>`:hd;};
 const cxL=c=>(LWS&&LWS.c&&LWS.c[c.n])||null;
 const cxAvg=c=>{const l=cxL(c);return l&&l[2]>=30?l[4]:null;};
 const cxPort=(c,cls)=>{const A=D.art&&D.art[c.c[0]];return A?`<img class="${cls||''}" src="${esc(A.f.replace(/^art\//,'art160/'))}" alt="" loading="lazy">`:`<span class="ic s44" style="${pos(c.c[1])}"></span>`;};
 function cxList(){
   const q=cxQ.trim().toLowerCase(),all=D.comps.map((c,i)=>({c,i}));
   const tab=CXT.find(t=>t[0]===cxTab);let pool=q?all.filter(x=>x.c.n.toLowerCase().includes(q)||x.c.c[0].toLowerCase().includes(q)):all.filter(x=>tab[2].includes(x.c.t));
-  if(cxFav&&!q)pool=all.filter(x=>favs.has(x.c.n));
+  if(cxFav&&!q)pool=all.filter(x=>favs.has(x.c.n));{const sn=new Set();pool=pool.map(x=>cxIsVar(x.i)?{c:D.comps[cxPar(x.i)],i:cxPar(x.i)}:x).filter(x=>!sn.has(x.i)&&sn.add(x.i));}   // variations live in their parent's tabs
   const row=x=>{const c=x.c,l=cxL(c),a=cxAvg(c);
-    return `<button type="button" class="dx-row cx-row" data-cxi="${x.i}" aria-pressed="${x.i===cxSel}" style="--c:${TB[c.t]||'#777'};--k:${CCL(c)}"><span class="lp-pw" title="${esc(c.l||'')} comp">${cxPort(c)}</span><span class="dx-rn"><b>${favs.has(c.n)?'<i class="cx-st" title="Favourite">★</i>':''}${esc(c.n)}</b><small><i class="cx-tb" style="background:${TB[c.t]||'#777'}">${esc(c.t)}</i>${esc(c.l)}${l?' · '+l[2].toLocaleString()+' games':''}</small></span><span class="dx-av ${dxCls(a)}">${a!=null?a.toFixed(2):'—'}</span></button>`;};
+    return `<button type="button" class="dx-row cx-row" data-cxi="${x.i}" aria-pressed="${x.i===cxSel}" style="--c:${TB[c.t]||'#777'};--k:${CCL(c)}"><span class="lp-pw" title="${esc(c.l||'')} comp">${cxPort(c)}</span><span class="dx-rn"><b>${favs.has(c.n)?'<i class="cx-st" title="Favourite">★</i>':''}${esc(c.n)}</b><small><i class="cx-tb" style="background:${TB[c.t]||'#777'}">${esc(c.t)}</i>${esc(c.l)}${l?' · '+l[2].toLocaleString()+' games':''}${(cxGroups()[x.i]||[]).length>1?`<i class="cx-vn" title="Has variations">+${cxGroups()[x.i].length-1} var</i>`:''}</small></span><span class="dx-av ${dxCls(a)}">${a!=null?a.toFixed(2):'—'}</span></button>`;};
   let h='';
   if(cxSort==='avg'){const s=pool.slice().sort((a,b)=>(cxAvg(a.c)??9)-(cxAvg(b.c)??9)||a.i-b.i);
     if(s.length)h+=`<div class="dx-gl" style="--c:${tab[3]}"><i></i>Sorted by avg place · ${s.length}</div>`+s.map(row).join('');}
@@ -3145,7 +3169,7 @@ function cxParts(i){   // header + body of a comp's Dex view; also used by the L
       <span class="dx-k">Core items</span><div class="dx-il">${it(c.core)}</div><span class="dx-k">Special items</span><div class="dx-il">${it(c.sp)}</div>
       <span class="dx-k">Best augments</span><div class="dx-il">${[...c.a.filter(Boolean),...(c.xa||[]).slice(0,5)].map(a=>`<span class="ic s34" tabindex="0" data-tip="${esc(a[0])}|${esc(a[1])} augment" style="${pos(a[2])}"></span>`).join('')}</div></div>
       <div class="dx-card cx-lad">${ladBlock(c)||'<span class="dx-note">No ladder data yet</span>'}${muBlock(c)}</div><div class="cx-soon"><span aria-hidden="true">🐼</span><div><b>+ Info update coming soon</b><small>Board, when to play and variations for this comp are on the way.</small></div></div></div>`;}
-  return [hd,body];}
+  return [cxVW(i,hd),body];}
 function cxFill(el,i){const c=D.comps[i],X=D.xv&&D.xv[i];
   if(X){const t=document.createElement('div');t.innerHTML=xvHTML(i);const g=q=>t.querySelector('.xvin>'+q),A=el.querySelector('.cx-a'),B=el.querySelector('.cx-b'),C=el.querySelector('.cx-c');
     const bc=g('.xbcol'),va=g('.xvars'),ke=g('.xkeys'),au=g('.xaugs'),dy=g('.dyk');
@@ -3162,7 +3186,7 @@ function cxFill(el,i){const c=D.comps[i],X=D.xv&&D.xv[i];
 }
 function cxDetail(){
   const el=document.getElementById('cxmain');if(cxSel==null){el.innerHTML='';return;}
-  el.innerHTML=cxParts(cxSel).join('');cxFill(el,cxSel);
+  const j=cxCur();el.innerHTML=cxParts(j).join('');cxFill(el,j);
   cxOpenSync();
 }
 function cxRender(){const v=document.getElementById('cdx');if(!v.dataset.b){v.dataset.b='1';
@@ -3184,7 +3208,8 @@ document.querySelectorAll('.vmode button[data-vm]').forEach(b=>b.addEventListene
     if(e.target.closest('[data-cxfav]')){cxFav=!cxFav;cxList();return;}
     const t=e.target.closest('[data-cxt]');if(t){cxFav=false;cxQ='';document.getElementById('cxq').value='';cxTab=t.dataset.cxt;cxList();document.getElementById('cxlist').scrollTop=0;return;}
     {const sb=e.target.closest('[data-cxsort]');if(sb){if(sb.dataset.cxsort===cxSort)return;cxSort=sb.dataset.cxsort;cxList();document.getElementById('cxlist').scrollTop=0;return;}}
-    const r=e.target.closest('[data-cxi]');if(r){const same=+r.dataset.cxi===cxSel;cxSel=+r.dataset.cxi;v.querySelectorAll('.cx-row').forEach(x=>x.setAttribute('aria-pressed',String(x===r)));if(!same){hide();cxDetail();}if(innerWidth<900)document.getElementById('cxmain').scrollIntoView({behavior:'smooth',block:'start'});return;}
+    const vb=e.target.closest('[data-cxv]');if(vb){const k=+vb.dataset.cxv;if(k!==cxCur()){cxVar=k;hide();cxDetail();}return;}   // variation tab: swap the comp view in place
+    const r=e.target.closest('[data-cxi]');if(r){const same=+r.dataset.cxi===cxSel;if(!same)cxVar=null;cxSel=+r.dataset.cxi;v.querySelectorAll('.cx-row').forEach(x=>x.setAttribute('aria-pressed',String(x===r)));if(!same){hide();cxDetail();}if(innerWidth<900)document.getElementById('cxmain').scrollIntoView({behavior:'smooth',block:'start'});return;}
     if(e.target.closest('[data-cxclear]')){cxQ='';document.getElementById('cxq').value='';cxList();return;}
     const x=e.target.closest('[data-xb]');if(x){cur===x&&Date.now()-tipT>450?hide():showXB(x);return;}
     const k=e.target.closest('.carry,.key[data-it]');if(k){cur===k&&Date.now()-tipT>450?hide():showItems(k);return;}
@@ -3460,6 +3485,8 @@ const toggleXV=i=>{if(XM()){if(D.xv&&D.xv[i])openXVM(+i);return;}const was=xvOpe
   new ResizeObserver(()=>{if(document.getElementById('xv')===el&&Math.ceil(el.offsetHeight*XTZ())!==xvH){syncXVH();apply();}}).observe(el);};
 const syncXVH=()=>{const el=document.getElementById('xv');if(!el)return;xvH=Math.ceil(el.offsetHeight*XTZ());tbl.querySelectorAll('.xsp').forEach(s=>s.style.height=xvH+'px');};
 tbl.addEventListener('click',e=>{if(e.target.closest('.xclose')){pinI=null;closeXV();apply();}});
+tbl.addEventListener('click',e=>{const vb=e.target.closest('#xv [data-cxv]');if(!vb||vb.getAttribute('aria-selected')==='true')return;const el=document.getElementById('xv'),k=+vb.dataset.cxv;hide();   // variation tab in the tier list comp sheet (next frame: outside-click handlers must still see the tab inside #xv)
+  requestAnimationFrame(()=>{if(document.getElementById('xv')!==el)return;el.innerHTML='<button class="xclose" type="button" aria-label="Close" title="Close">✕</button>'+cxParts(k).join('');cxFill(el,k);cxOpenSync();});});
 tbl.addEventListener('click',e=>{const tg=e.target.closest('#xv [data-cxtog]');if(!tg)return;const k=tg.dataset.cxtog;cxOpen[k]=!cxOpen[k];try{localStorage.setItem('bamboo.cxopen',JSON.stringify(cxOpen));}catch(x){}cxOpenSync();});
 // desktop: a click anywhere outside the open comp view (and outside that comp's own row) closes it; Escape too
 document.addEventListener('click',e=>{if(xvOpen==null||XM()||e.pointerType==='touch')return;
