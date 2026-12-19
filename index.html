@@ -1716,7 +1716,7 @@ html.cpt .cpn{font-size:12.5px;min-height:30px}
 @media (min-width:1401px){.adx-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(360px,440px);align-items:start}
 .adx-big{display:contents}.adx-big>.ap-det{grid-column:1;grid-row:1}.adx-col{grid-column:2;grid-row:1/span 3}.adx-main>.ap-card{grid-column:1}}
 .adx .ap-lh,.adx .ap-lbtn{display:none}
-@media (max-width:759px){.ap-subs button[data-aps=holders]{display:none}}
+
 
 /* NEW badges on nav tabs */
 .hasnb{position:relative!important}
@@ -2150,7 +2150,17 @@ html.cpt #v-comps>.bar,html.cpt #v-comps>.a21{display:none!important}
 .lp-in h2{font-size:23px}
 .lp-in p{font-size:12px}
 }
-/*lpcmp-end*/</style></head>
+/*lpcmp-end*/</style><style>/*apvm*/
+.aptb-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:10px;margin:2px 0 6px}
+.aptb-c{background:#14130f;border:1px solid #2e2a22;border-radius:12px;padding:10px 12px 9px;min-width:0}
+.aptb-h{display:flex;align-items:center;gap:10px}.aptb-h .ap-u{width:36px;height:36px;flex:none}.aptb-h b{font-family:'Space Grotesk',Inter,sans-serif;font-size:18px;letter-spacing:-.02em;color:#f3efe0}.aptb-h .aptb-d{margin-left:auto;font-size:12px;color:#8d8775;white-space:nowrap}.aptb-h .aptb-d b{font:800 13px Inter,sans-serif;letter-spacing:0}.aptb-h .aptb-d b.up{color:#8fd14f}.aptb-h .aptb-d b.dn{color:#e57373}
+.aptb-c .abx{min-width:0;margin:6px 0 0;background:transparent;border:0;padding:0}
+.aptb-c .abx .ic{width:26px;height:26px}.aptb-c .abx-r{grid-template-columns:90px 1fr 36px 38px}
+.aptb-no{margin:8px 0 2px;font-size:12px;color:#8d8775}
+.apvm>.ap-best{margin-top:12px}
+@media (max-width:759px){.aptb-g{grid-template-columns:1fr}}
+</style>
+</head>
 <body>
 <main class="band">
 <div class="brand">
@@ -2858,7 +2868,7 @@ const AP_GROUPS=()=>{const A=D.artp.a;if(D.artp.tiered)return [['S','S tier',A.f
   return [['9+','Most used',A.filter(a=>a.us.length>=9)],['4–8','Common',A.filter(a=>a.us.length>=4&&a.us.length<9)],['1–3','Niche',A.filter(a=>a.us.length<4)]].filter(g=>g[2].length);};
 const AP_TC={S:'#e57373','A+':'#f0a95e',A:'#f2cd5c',B:'#8fd14f',B:'#f2cd5c','–':'#777','9+':'#8fd14f','4–8':'#6fa8dc','1–3':'#888'};
 let apSub='tier';
-const AP_SUBS=[['tier','Tier list'],['comp','Artifacts by comp'],['holders','Meta holders']];
+const AP_SUBS=[['tier','Tier list'],['comp','Artifacts by comp'],['holders','Value Map']];
 const apSubBar=()=>`<nav class="ap-subs">${AP_SUBS.map(([k,l])=>`<button type="button" data-aps="${k}" class="${apSub===k?'on':''}">${l}</button>`).join('')}</nav>`;
 const apTI=t=>['S','A+','A','B'].indexOf(t);
 const apArtFor=u=>D.artp.a.map(a=>[a,a.us.find(x=>x.u===u)]).filter(x=>x[1]).sort((p,q)=>apTI(p[1].tt)-apTI(q[1].tt));
@@ -2898,7 +2908,7 @@ function adxSideHTML(a){const L=a.ls,T=D.lws&&D.lws.tot||{};let h='';
   if(cs.length)h+=`<section class="dx-card adx-cs"><div class="adx-h">On the tier list</div>${cs.map(o=>{const A=D.artp.au[o.u];return `<button type="button" class="adx-c" data-dxcomp="${esc(o.c.n)}" title="Open ${esc(o.c.n)} in the tier list"><i class="cx-tb" style="background:${TB[o.c.t]||'#777'}">${esc(o.c.t)}</i><span class="ic" style="${pos(o.c.c[1])}"></span><b>${esc(o.c.n)}</b><small>${esc(o.r)}${o.u!==o.c.c[0]?' · '+esc(o.u):''}</small></button>`;}).join('')}</section>`;
   return h;}
 function adxMain(detail,hr){const a=D.artp.a.find(x=>x.n===apSel)||D.artp.a[0];
-  document.getElementById('adxmain').innerHTML=`<div class="adx-big" style="--tc:${AP_TC[a.t]||'#5a6352'}">${detail}<div class="adx-col">${adxSideHTML(a)}</div></div>${apMap()}${hr}`;}
+  document.getElementById('adxmain').innerHTML=`<div class="adx-big" style="--tc:${AP_TC[a.t]||'#5a6352'}">${detail}<div class="adx-col">${adxSideHTML(a)}</div></div>${hr}`;}
 function adxWire(v){if(v.dataset.adxon)return;v.dataset.adxon=1;
   v.addEventListener('click',e=>{const r=e.target.closest('[data-adx]');if(r&&!e.target.closest('[data-apu]')){apSel=r.dataset.adx;hide();buildArtp();return;}
     const so=e.target.closest('[data-adxsort]');if(so){adxSort=so.dataset.adxsort;adxList();return;}
@@ -2911,7 +2921,7 @@ function apMap(){const V=D.artp.a.filter(a=>a.ls&&a.ls.g>=150);if(!V.length)retu
     <div class="vm"><div class="vm-z" style="top:${Y(0)}%"><span>average</span></div><span class="vm-q" style="left:60%;top:2%">Strong and flexible</span><span class="vm-q" style="left:2%;top:2%">Strong on a few units</span><span class="vm-q" style="left:60%;top:91%">Common but weaker</span>
     ${V.map(a=>`<button type="button" class="vm-p${a.n===apSel?' on':''}" data-apa="${esc(a.n)}" style="left:${X(a.us.length)}%;top:${Y(a.ls.d)}%">${apIc(a.ic,'sm')}${a.t?`<i style="--tc:${AP_TC[a.t]}">${a.t}</i>`:''}</button>`).join('')}
     <span class="vm-a" style="left:-50px;top:-2px">better</span><span class="vm-a" style="left:-50px;bottom:-2px">worse</span><span class="vm-a" style="left:0;bottom:-24px">used by 1 unit</span><span class="vm-a" style="right:0;bottom:-24px">used by ${mx} units</span></div></section>`;}
-function buildArtp(){const v=document.getElementById('apv'),P=D.artp,mx=Math.max(...P.a.map(a=>a.us.length));if(apSub==='holders'&&ADX_PH.matches)apSub='tier';if(!apSel)apSel=P.a[0].n;
+function buildArtp(){const v=document.getElementById('apv'),P=D.artp,mx=Math.max(...P.a.map(a=>a.us.length));if(!apSel)apSel=P.a[0].n;
   if(apSub==='comp'){v.innerHTML=apSubBar()+apByComp();apWire(v);return;}
   const list=AP_GROUPS().map(([k,lab,as])=>`<div class="ap-g"><div class="ap-gt" style="--tc:${AP_TC[k]}"><b>${esc(k)}</b><span>${esc(lab)}</span></div><div class="ap-gl" style="--r:${Math.ceil(as.length/2)}">${as.map(a=>{const nf=a.nt?a.nt.S:a.us.filter(x=>x.f).length;return `<button type="button" class="ap-r${a.n===apSel?' on':''}" data-apa="${esc(a.n)}">${apIc(a.ic)}<span class="ap-rn"><b>${esc(a.n)}</b><span class="ap-bar"><i style="width:${(a.us.length/mx*100).toFixed(0)}%"></i></span></span><span class="ap-rc">${a.us.length}<small>${nf?(a.nt?`S on ${nf}`:`${nf} first`):''}</small></span><span class="ap-rp">${a.us.slice(0,4).map(x=>apU(x)).join('')}</span></button>`;}).join('')}</div></div>`).join('');
   const a=P.a.find(x=>x.n===apSel)||P.a[0],first=a.us.filter(x=>x.f),rest=a.us.filter(x=>!x.f),byT=t=>a.us.filter(x=>x.tt===t);
@@ -2924,8 +2934,8 @@ function buildArtp(){const v=document.getElementById('apv'),P=D.artp,mx=Math.max
       ${a.ls?`<div class="ap-lbox" hidden>${apCard(a)}</div>`:''}
       ${desc?`<div class="ap-desc">${desc}</div>`:''}</div>
       ${a.note?`<div class="ap-mk"><span>${esc(a.note)}</span></div>`:''}</div>
-    ${a.nt?[['S',byT('S')],['A+',byT('A+')],['also',a.us.filter(x=>x.tt==='A'||x.tt==='B')]].filter(g=>g[1].length).map(([t,us])=>`<div class="ap-l">${t==='also'?(byT('S').length||byT('A+').length?'Also good on':'Good on'):`<span class="ap-tchip" style="--tc:${AP_TC[t]}">${t}</span> on ${us.length} unit${us.length>1?'s':''}`}</div><div class="ap-us">${us.map(x=>apU(x,1)).join('')}</div>`).join(''):`${first.length?`<div class="ap-l">First choice for</div><div class="ap-us">${first.map(x=>apU(x,1)).join('')}</div>`:''}${rest.length?`<div class="ap-l">${first.length?'Also good on':'Good on'}</div><div class="ap-us">${rest.map(x=>apU(x,1)).join('')}</div>`:''}`}
-    <div class="ap-foot"><p class="ap-hint">Hover or tap a unit for its full itemization.</p>${a.ls?'<p class="ap-lh">Hover an artifact or unit for ladder stats</p>':''}</div></section>`;
+    ${a.nt?[['S',byT('S')],['A+',byT('A+')],['also',a.us.filter(x=>x.tt==='A'||x.tt==='B')]].filter(g=>g[1].length).map(([t,us])=>`<div class="ap-l">${t==='also'?(byT('S').length||byT('A+').length?'Also good on':'Good on'):`<span class="ap-tchip" style="--tc:${AP_TC[t]}">${t}</span> on ${us.length} unit${us.length>1?'s':''}`}</div>${apUsB(a,us,t)}`).join(''):`${first.length?`<div class="ap-l">First choice for</div><div class="ap-us">${first.map(x=>apU(x,1)).join('')}</div>`:''}${rest.length?`<div class="ap-l">${first.length?'Also good on':'Good on'}</div><div class="ap-us">${rest.map(x=>apU(x,1)).join('')}</div>`:''}`}
+    <div class="ap-foot"><p class="ap-hint">Builds: the artifact (orange ring) + 2 items, the usual items it replaces, share of games, avg place (green / red = better / worse than the usual build). Hover or tap a unit for its full itemization.</p>${a.ls?'<p class="ap-lh">Hover an artifact or unit for ladder stats</p>':''}</div></section>`;
   // meta holders: carries, 2nd carries and tanks of S/A/B comps, 3-5 cost, that list an artifact
   const MU={};D.comps.filter(c=>['S','A','B'].includes(c.t)).forEach(c=>[c.c,c.k2,c.tk].forEach(x=>{if(!x||!P.au[x[0]])return;const co=P.au[x[0]][0][2];if(co<3)return;(MU[x[0]]=MU[x[0]]||{c:co,n:0}).n++;}));
   const cols=Object.entries(MU).sort((x,y)=>y[1].c-x[1].c||y[1].n-x[1].n||x[0].localeCompare(y[0])).map(x=>x[0]);
@@ -2939,9 +2949,9 @@ function buildArtp(){const v=document.getElementById('apv'),P=D.artp,mx=Math.max
     <div class="mx-wrap"><div class="mx" style="grid-template-columns:162px repeat(${ncol},minmax(24px,1fr))">${head}${body}</div></div></section>`:'';
   const notes=P.a.filter(a=>a.note);
   const hr=notes.length?`<section class="ap-card ap-hr"><h3>Highrolls and exceptions</h3>${notes.map(a=>`<div class="ap-hn">${apIc(a.ic,'sm')}<div><b>${esc(a.n)}</b><p>${esc(a.note)}</p></div></div>`).join('')}</section>`:'';
-  if(apSub==='holders'){v.innerHTML=apSubBar()+(best||'<section class="ap-card"><p class="ap-sub">No meta holders yet.</p></section>');apWire(v);return;}
+  if(apSub==='holders'){v.innerHTML=apSubBar()+`<div class="apvm">${apMap()||'<section class="ap-card"><p class="ap-sub">Not enough ladder games for the value map yet.</p></section>'}${ADX_PH.matches?'':best}</div>`;apWire(v);return;}
   if(adxOn()){if(!v.querySelector('.adx')){v.innerHTML=apSubBar()+adxShell();apWire(v);adxWire(v);}adxList();adxMain(detail,hr);return;}
-  v.innerHTML=apSubBar()+`<div class="ap-wrap"><aside class="ap-card ap-list"><h2 class="ap-title">Artifact Tier List</h2><p class="ap-sub">${P.mode==='stats'?'Tiers from Master+ ladder results: placement when a unit holds it, compared with that unit\'s usual placement (minus = better). 150+ games.':P.mode==='manual'?'Tiered by ImpetuousPanda from each unit\'s itemization. The bar shows how many units use each one.':P.tiered?'Ranked by strength. The bar shows how many units on the tier list use each one.':'Ranked by how many units on the tier list use each artifact.'}</p>${list}</aside><div class="ap-main">${detail}${apMap()}${hr}</div></div>`;
+  v.innerHTML=apSubBar()+`<div class="ap-wrap"><aside class="ap-card ap-list"><h2 class="ap-title">Artifact Tier List</h2><p class="ap-sub">${P.mode==='stats'?'Tiers from Master+ ladder results: placement when a unit holds it, compared with that unit\'s usual placement (minus = better). 150+ games.':P.mode==='manual'?'Tiered by ImpetuousPanda from each unit\'s itemization. The bar shows how many units use each one.':P.tiered?'Ranked by strength. The bar shows how many units on the tier list use each one.':'Ranked by how many units on the tier list use each artifact.'}</p>${list}</aside><div class="ap-main">${detail}${hr}</div></div>`;
   apWire(v);}
 tip.addEventListener('click',e=>{const b=e.target.closest('[data-apopen]');if(!b)return;apSel=b.dataset.apopen;apSub='tier';hide();buildArtp();document.querySelector('.ap-det')?.scrollIntoView({behavior:'smooth',block:'start'});});
 function apWire(v){
@@ -2960,6 +2970,12 @@ const apBuilds=(an,u)=>{const B=D.artb,E=B&&B.a&&B.a[an]&&B.a[an][u];if(!E)retur
     const cls=base?(av<=base[2]-0.15?'g':av>=base[2]+0.15?'r':''):'';
     return `<div class="abx-r"><span class="abx-b">${abxI(an,'abx-a')}${o.map(i=>abxI(i)).join('')}</span><span class="abx-sw">${sw.length&&sw.length<3?sw.map(i=>`<span class="abx-x">${abxI(i)}</span>`).join(''):''}</span><span class="abx-p">${Math.round(100*g/n)}%</span><span class="abx-v ${cls}">${av.toFixed(2)}</span></div>`;}).join('');
   return `<div class="abx"><div class="abx-h">Top builds on ${esc(u)}<small>${n.toLocaleString('en')} games</small></div><div class="abx-r abx-k"><span>Build</span><span>${base?'Replaces':''}</span><span>Share</span><span>Avg</span></div>${rows}${base?`<div class="abx-u"><em>Usual ${esc(u)} build</em>${base[0].map(i=>abxI(i)).join('')}<b>${base[2].toFixed(2)}</b></div>`:''}</div>`;};
+const apTBC=(a,x)=>{const A=D.artp.au[x.u],L=a.ls&&a.ls.u&&a.ls.u[x.u];/*apvm*/
+  return `<div class="aptb-c"><div class="aptb-h"><span class="ap-u" tabindex="0" data-apu="${esc(x.u)}" style="--k:${CC[A[0][2]]||'#777'}"><span class="ic" style="${pos(A[0][1])}"></span></span><b>${esc(x.u)}</b>${L?`<span class="aptb-d" title="Placement with ${esc(a.n)} vs ${esc(x.u)}'s usual · ${L[2].toFixed(2)} avg place · ${L[1]} games">${apD(L[0])} vs usual</span>`:''}</div>${apBuilds(a.n,x.u)||`<p class="aptb-no">Not enough ladder games with ${esc(a.n)} on ${esc(x.u)} yet for build data.</p>`}</div>`;};
+const apUsB=(a,us,t)=>{const top=a.us.some(x=>x.tt==='S'||x.tt==='A+');
+  if(t!=='also'||!top){const has=x=>D.artb&&D.artb.a&&D.artb.a[a.n]&&D.artb.a[a.n][x.u];const cu=t==='also'?us.filter(has).slice(0,4):us,pu=us.filter(x=>!cu.includes(x));
+    return (cu.length?`<div class="aptb-g">${cu.map(x=>apTBC(a,x)).join('')}</div>`:'')+(pu.length?`<div class="ap-us">${pu.map(x=>apU(x,1)).join('')}</div>`:'');}
+  return `<div class="ap-us">${us.map(x=>apU(x,1)).join('')}</div>`;};
 const apD=d=>`<b class="${d<=-0.1?'up':d>=0.1?'dn':''}">${d>0?'+':d<0?'−':'±'}${Math.abs(d).toFixed(2)}</b>`;
 const apLadLine=(an,u)=>{const a=D.artp.a.find(x=>x.n===an),L=a&&a.ls&&a.ls.u[u];if(!L)return '';return `<div class="apl-u">${apIc(a.ic,'sm')}<span>With <b>${esc(an)}</b>: ${apD(L[0])} vs ${esc(u)}'s usual · <b>${L[2].toFixed(2)}</b> avg place · ${L[1]} games</span></div>`;};
 const apCard=a=>{const L=a.ls;if(!L)return '';const us=Object.entries(L.u).sort((x,y)=>x[1][0]-y[1][0]);const top=us.slice(0,3),bot=us.length>4?us.slice(-1).filter(x=>x[1][0]>0):[];
