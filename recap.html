@@ -541,7 +541,8 @@ return Component; })
 const root = document.getElementById('kdx');
 let tab = 1, comp = null, R0 = null;
 const NAV = [1, 0, 3, 2], HASH = ['standings', 'stats', 'season', 'graphs'];  // nav order: stats, standings, season (component index)
-function tzRegion(D) { const z = (Intl.DateTimeFormat().resolvedOptions().timeZone || ''); const r = /^America/.test(z) ? 'AMER' : /^(Asia|Australia|Pacific)/.test(z) ? 'APAC' : 'EMEA'; return D.t1[r] ? r : 'EMEA'; }
+const DEF_REG = 'AMER';   // David 19 Dec: the upcoming region opens by default (set '' to go back to time-zone guessing)
+function tzRegion(D) { if (DEF_REG && D.t1[DEF_REG]) return DEF_REG; const z = (Intl.DateTimeFormat().resolvedOptions().timeZone || ''); const r = /^America/.test(z) ? 'AMER' : /^(Asia|Australia|Pacific)/.test(z) ? 'APAC' : 'EMEA'; return D.t1[r] ? r : 'EMEA'; }
 let userReg = null, FMT_OPEN = false;
 function show(i, reg) {
   tab = i; reg = userReg || (i === 1 ? 'ALL' : tzRegion(DATA)); if (reg === 'ALL' && i !== 1) reg = tzRegion(DATA); const C = COMPS[i](i === 0 ? DATA.t1 : i === 1 ? DATA.t2 : DATA.t3);
