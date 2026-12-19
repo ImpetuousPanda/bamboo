@@ -3295,7 +3295,7 @@ const apply=()=>{setTimeout(()=>redrawHL(),0);let n=0;D.comps.forEach((c,i)=>{
     const tb=document.querySelector(`.tg[data-g="${gi}"] .tier`);if(tb&&k){tb.style.height=H(k)+xvExtra(gi)+'px';tb.classList.toggle('short',H(k)+xvExtra(gi)<190);const sm=tb.querySelector('small');if(sm)sm.textContent=k;}});
   fit?refit():setScale(sc);cptDraw();
   document.getElementById('empty').style.display=n?'none':'block';document.getElementById('empty').textContent=favOnly&&!favs.size?'No favourites yet: tap the ☆ next to a comp name to add it.':'No comp matches that search.';
-  unitLookup();showQ('qs1',q);};
+  /* unit lookup bar removed (ImpetuousPanda 19 Dec) */showQ('qs1',q);};
 tbl.addEventListener('click',e=>{const b=e.target.closest('.lvb');if(!b)return;e.stopPropagation();
   qi.value=NZ(qi.value.trim())===NZ(b.dataset.l)?'':b.dataset.l;q=qi.value.trim().toLowerCase();hide();apply();syncA21();},true);
 tbl.addEventListener('click',e=>{const b=e.target.closest('.fav');if(!b)return;e.stopPropagation();e.preventDefault();
