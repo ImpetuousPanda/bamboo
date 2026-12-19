@@ -16,7 +16,7 @@
 body{margin:0;background:#0b0d0a;color:#e9eedf;font-family:Inter,system-ui,sans-serif}
 a{color:#c9d2bf}a:hover{color:#fff}
 .kda-row{cursor:pointer}.kda-row:hover{background:#151c11 !important}
-.kda-row a[href*="twitch.tv"]:hover{opacity:1!important;color:#a970ff!important}
+.kdtw:hover{opacity:1!important;color:#a970ff!important}
 .kda-pick{cursor:pointer}.kda-pick:hover{background:#1a2414 !important}
 .kdx-comp[data-link=y]{cursor:pointer}
 @media (max-width:1180px){.kdx-cu{display:none!important}}
@@ -347,7 +347,7 @@ body.kdx-embed #kdx>div{padding:4px 0 8px !important;max-width:none !important}
 <div role="tablist" aria-label="Region" style="display:flex;gap:6px;padding:4px;border-radius:12px;background:#11160e;border:1px solid #1f2a19"><sc-for list="{{tabs}}" as="t" hint-placeholder-count="3"><button type="button" role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}" style="min-width:66px;height:36px;border:0;border-radius:9px;font:800 12.5px Inter,sans-serif;cursor:pointer;background:{{t.bg}};color:{{t.fg}}">{{t.r}}</button></sc-for></div></div>
 <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px">
 <sc-for list="{{cards}}" as="p" hint-placeholder-count="32"><div style="display:flex;flex-direction:column;gap:8px;padding:12px 13px;border-radius:13px;background:#0f130d;border:1px solid #1f2a19">
-<div style="display:flex;align-items:center;gap:8px"><img src="{{p.flag}}" alt="{{p.c}}" style="width:20px;height:15px;border-radius:2px"><span style="display:flex;flex-direction:column;min-width:0;flex:1"><b style="font-size:14px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{p.n}}</b><span style="font-size:11px;color:#8b947f">{{p.c}}</span></span><span style="font-size:10.5px;font-weight:800;color:{{p.cupc}};text-align:right">K/DA {{p.cup}}</span></div>
+<div style="display:flex;align-items:center;gap:8px"><img src="{{p.flag}}" alt="{{p.c}}" style="width:20px;height:15px;border-radius:2px"><span style="display:flex;flex-direction:column;min-width:0;flex:1"><span style="display:flex;align-items:center;gap:6px;min-width:0"><b style="font-size:14px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{p.n}}</b><sc-if value="{{p.tw}}" hint-placeholder-val="{{false}}"><a class="kdtw" href="{{p.tw}}" target="_blank" rel="noopener" title="Watch {{p.n}} on Twitch" aria-label="Watch {{p.n}} on Twitch" style="flex:none;display:inline-flex;align-items:center;justify-content:center;width:13px;height:13px;color:#8f7cc4;opacity:.75"><svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M4.3 3 3 6.4v13.1h4.6V22h2.6l2.5-2.5h3.7l5-5V3H4.3zm15.4 10.6-2.9 2.9h-4.6l-2.5 2.5v-2.5H5.8V4.7h13.9v8.9zM16.8 7.6h-1.7v5h1.7v-5zm-4.6 0h-1.7v5h1.7v-5z"/></svg></a></sc-if></span><span style="font-size:11px;color:#8b947f">{{p.c}}</span></span><span style="font-size:10.5px;font-weight:800;color:{{p.cupc}};text-align:right">K/DA {{p.cup}}</span></div>
 <sc-if value="{{p.car}}" hint-placeholder-val="{{true}}"><div style="display:flex;flex-direction:column;gap:7px">
 <div style="display:flex;gap:12px"><span style="display:flex;flex-direction:column"><b style="font-size:17px;color:{{p.ac}}">{{p.a}}</b><span style="font-size:10px;color:#8b947f">career avg</span></span><span style="display:flex;flex-direction:column"><b style="font-size:17px;color:#fff">{{p.t4}}</b><span style="font-size:10px;color:#8b947f">top 4</span></span><span style="display:flex;flex-direction:column"><b style="font-size:17px;color:#f2c230">{{p.tit}}</b><span style="font-size:10px;color:#8b947f">titles</span></span><span style="display:flex;flex-direction:column"><b style="font-size:17px;color:{{p.s19c}}">{{p.s19}}</b><span style="font-size:10px;color:#8b947f">Set 19</span></span></div>
 <div style="display:flex;align-items:flex-end;gap:3px;height:26px"><sc-for list="{{p.sets}}" as="s" hint-placeholder-count="9"><span title="{{s.t}}" style="flex:1;height:{{s.h}};background:{{s.bg}};border-radius:2px"></span></sc-for></div>
@@ -575,7 +575,7 @@ fetch('recap.json', { cache: 'no-cache' }).then(r => r.json()).then(d => { DATA 
 }).catch(() => { root.innerHTML = '<p class="kdx-load">Could not load the recap. Try reloading the page.</p>'; });
 </script>
 <script>/* Twitch LIVE badges: decapi.me uptime per on-screen player, cached 2 min (sessionStorage) */
-(()=>{const TTL=120000,K='kdtwlive',inflight={};let C={};try{C=JSON.parse(sessionStorage.getItem(K)||'{}')}catch(e){}
+(()=>{const TTL=300000,K='kdtwlive',inflight={};let C={};try{C=JSON.parse(sessionStorage.getItem(K)||'{}')}catch(e){}
 const save=()=>{try{sessionStorage.setItem(K,JSON.stringify(C))}catch(e){}};
 const mark=a=>{const h=a.dataset.h;const c=C[h];const on=!!(c&&c.l);a.classList.toggle('on',on);if(on)a.title=a.title.replace(/^Watch/,'LIVE now: watch');};
 function check(){const as=[...document.querySelectorAll('a.kdtw')];const now=Date.now();
