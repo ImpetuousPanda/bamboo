@@ -1032,6 +1032,139 @@ footer{font-size:13px;color:var(--mut);margin-top:18px}
 .pn-tab{all:unset;cursor:pointer;padding:10px 14px;font:700 14.5px Inter,sans-serif;color:#9aa58f;border-bottom:2px solid transparent;margin-bottom:-1px;display:inline-flex;align-items:center;gap:7px}
 .pn-tab small{font:700 11.5px Inter,sans-serif;padding:1px 7px;border-radius:999px;background:#1c2519;color:#b9c4b1}
 .pn-tab:hover{color:#fff}.pn-tab[aria-selected=true]{color:#fff;border-bottom-color:#8fd14f}.pn-tab[aria-selected=true] small{background:#8fd14f;color:#111}
+/*pnviews*/
+.pnvw{margin-left:auto;align-self:center;display:inline-flex;gap:2px;padding:3px;border-radius:10px;background:#131a11;border:1px solid #2a3524}
+.pnvw button{all:unset;cursor:pointer;padding:6px 12px;border-radius:7px;font:700 13px Inter,sans-serif;color:#9aa58f;white-space:nowrap}
+.pnvw button:hover{color:#fff}.pnvw button[aria-pressed=true]{background:#8fd14f;color:#111}
+.pnvw button:focus-visible,.pnl button:focus-visible,.pnw button:focus-visible,.pnm button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.pnl,.pnw,.pnm{--up:#7cc95a;--dn:#ef6f6f;--mx:#e3b94b;font-family:Inter,sans-serif}
+.pnl .up,.pnw .up,.pnm .up{color:var(--up)}.pnl .dn,.pnw .dn,.pnm .dn{color:var(--dn)}
+.pn-ln{color:#c9d2bf}.pn-ln .o{color:#aab4a2}.pn-ln .v{color:#7d8876}.pn-ln .a{color:#5d6857}.pn-ln b{font-weight:700}
+.buff .pn-ln b,.pn-ln.buff b{color:var(--up)}.nerf .pn-ln b,.pn-ln.nerf b{color:var(--dn)}.adjust .pn-ln b,.pn-ln.adjust b{color:var(--mx)}
+/* ledger: all changes */
+.pnl{display:flex;gap:26px;align-items:flex-start;margin-top:6px}
+.pnl-nav{width:210px;flex:none;position:sticky;top:12px;display:flex;flex-direction:column;gap:5px}
+.pnl-lab{font:800 11px Inter,sans-serif;letter-spacing:.14em;color:#7d8876;padding:0 12px 4px;text-transform:uppercase}
+.pnl-nv{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:7px;padding:10px 12px;border-radius:10px;color:#b9c4b1}
+.pnl-nv:hover{background:#141b12;color:#fff}
+.pnl-nv>span:first-child{display:flex;justify-content:space-between;gap:8px;font:800 14px Inter,sans-serif}.pnl-nv i{font-style:normal;color:#7d8876}
+.pnl-mx{display:flex;height:5px;border-radius:3px;overflow:hidden;background:#2a3424}.pnl-mx u{display:block}
+.pnl-flt{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;padding:12px;border-radius:12px;background:#10150e;border:1px solid #222b1e}
+.pnl-flt .chip{height:32px;padding:0 10px;font-size:13px;border-radius:8px;border-width:1px;border-color:#2f3a28;background:#131a11}
+.pnl-flt .chip[aria-pressed=true]{background:#8fd14f;border-color:#8fd14f;color:#111}
+.pnl-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:26px}
+.pnl-sec h3{margin:0 0 8px;font:900 21px Inter,sans-serif;color:#fff;scroll-margin-top:16px}.pnl-sec h3 small{font:600 13px Inter,sans-serif;color:#7d8876;margin-left:6px}
+.pnl-hd,.pnl-r{display:grid;grid-template-columns:44px 180px minmax(0,1fr) 290px 96px;gap:14px;align-items:center}
+.pnl-hd{padding:0 14px 7px;font:800 10.5px Inter,sans-serif;letter-spacing:.12em;color:#6f7b68;text-transform:uppercase}.pnl-hd>:last-child{text-align:right}
+.pnl-tb{border-radius:14px;overflow:hidden;border:1px solid #222b1e;background:#0e120c}
+.pnl-gh{display:flex;align-items:center;gap:9px;padding:11px 14px;background:#10150e;font:800 12.5px Inter,sans-serif;letter-spacing:.1em;color:#e2e8dc;text-transform:uppercase}
+.pnl-gh i{width:10px;height:10px;border-radius:3px;background:var(--k)}.pnl-gh small{font:600 12px Inter,sans-serif;letter-spacing:0;color:#7d8876;text-transform:none}
+.pnl-r{padding:10px 14px;border-top:1px solid #1c2419}.pnl-gh+.pnl-r,.pnl-tb>.pnl-r:first-child{border-top:0}
+.pnl-r>.ic{width:42px;height:42px;border-radius:10px;box-shadow:0 0 0 2px var(--r,#3a4a32)}
+.pnl-n{display:flex;flex-direction:column;gap:2px;min-width:0}.pnl-n b{font:800 15.5px Inter,sans-serif;color:#fff;overflow-wrap:anywhere}.pnl-n small{font:600 11.5px Inter,sans-serif;color:#7d8876}
+.pnl-l{display:flex;flex-direction:column;gap:2px;font:500 13.5px/1.45 Inter,sans-serif}
+.pnl-hit{display:flex;align-items:center;gap:10px;min-width:0}
+.pnl-avs{display:flex;padding-left:2px;flex:none}
+.pnl-av{all:unset;cursor:pointer;width:32px;height:32px;border-radius:50%;flex:none;background:#1a2016;box-shadow:0 0 0 2px var(--t),0 0 0 4px #0e120c;overflow:hidden;position:relative}
+.pnl-av+.pnl-av{margin-left:-7px}.pnl-av:hover{z-index:2;transform:translateY(-2px)}
+.pnl-av img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block}
+.pnl-hn{all:unset;cursor:pointer;font:700 12.5px Inter,sans-serif;color:#c9d2bf;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.pnl-hn:hover{color:#fff}.pnl-hn small{color:#7d8876;font-size:12px}
+.pnl-no{font:600 13px Inter,sans-serif;color:#4d5747}
+.pnl-d{justify-self:end;display:inline-flex;align-items:center;gap:4px;padding:5px 10px;border-radius:999px;font:800 11px Inter,sans-serif;letter-spacing:.06em;white-space:nowrap}
+.pnl-d.buff{color:var(--up);background:rgba(124,201,90,.14)}.pnl-d.nerf{color:var(--dn);background:rgba(239,111,111,.14)}.pnl-d.adjust{color:var(--mx);background:rgba(227,185,75,.14)}.pnl-d.fix{color:#aab3bc;background:rgba(154,163,173,.14)}
+.pnl-empty{padding:18px;color:#7d8876;font:600 14px Inter,sans-serif}
+/* ledger: comp impact */
+.pnw-kp{display:flex;gap:12px;margin:6px 0 24px;flex-wrap:wrap}
+.pnw-k1{flex:1 1 260px;display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:14px;background:#12170f;border:1px solid #232d1e;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.pnw-k1 .pnw-po{width:46px;height:46px}.pnw-k1 span.t{display:flex;flex-direction:column;gap:3px;min-width:0}.pnw-k1 small{font:800 10.5px Inter,sans-serif;letter-spacing:.12em;color:#7d8876;text-transform:uppercase}.pnw-k1 b{font:900 16.5px Inter,sans-serif;color:#fff}
+.pnw-k1 strong{margin-left:auto;font:900 26px Inter,sans-serif}
+.pnw-tiers{flex:1.3 1 320px;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:14px 16px;border-radius:14px;background:#12170f;border:1px solid #232d1e}
+.pnw-tiers small{font:800 10.5px Inter,sans-serif;letter-spacing:.12em;color:#7d8876;text-transform:uppercase}.pnw-tiers>div{display:flex;flex-wrap:wrap;gap:8px 16px}
+.pnw-tiers span{display:inline-flex;align-items:center;gap:5px;font:700 13px Inter,sans-serif;color:#c9d2bf}
+.pnw-tb{width:18px;height:18px;border-radius:4px;color:#111;font:900 11px/18px Inter,sans-serif;text-align:center;flex:none;font-style:normal}
+.pnw-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;align-items:start}
+.pnw-col{display:flex;flex-direction:column;gap:9px}
+.pnw-col h3{margin:0 0 4px;display:flex;align-items:center;gap:9px;font:900 20px Inter,sans-serif;color:#fff}.pnw-col h3 small{font:600 13px Inter,sans-serif;color:#7d8876}
+.pnw-r{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:flex;align-items:center;gap:13px;min-height:84px;padding:10px 16px 10px 12px;border-radius:14px;overflow:hidden;background:#12170f;border:1px solid #232d1e}
+.pnw-r:hover{border-color:#3d4d34}
+.pnw-bg{position:absolute;right:0;top:0;width:55%;height:100%;object-fit:cover;object-position:50% 22%;opacity:.38;pointer-events:none}
+.pnw-r::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#12170f 42%,rgba(18,23,15,.9) 64%,rgba(18,23,15,.4));pointer-events:none}
+.pnw-r>*:not(.pnw-bg){position:relative;z-index:2}
+.pnw-n{width:20px;font:900 14px Inter,sans-serif;color:#5d6857;text-align:center;flex:none}
+.pnw-po{width:54px;height:54px;border-radius:50%;flex:none;box-shadow:0 0 0 3px var(--lv,#666);overflow:hidden;background:#1a2016}.pnw-po img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block}
+.pnw-nm{display:flex;flex-direction:column;gap:6px;flex:1 1 200px;min-width:0}
+.pnw-nm>span:first-child{display:flex;align-items:center;gap:8px;min-width:0}.pnw-nm b{font:900 16px Inter,sans-serif;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pnw-bar{height:6px;border-radius:4px;background:#222b1e;overflow:hidden;max-width:200px}.pnw-bar u{display:block;height:100%;border-radius:4px}
+.pnw-r.up .pnw-bar u{background:var(--up)}.pnw-r.dn .pnw-bar u{background:var(--dn)}
+.pnw-nm small{font:600 11.5px Inter,sans-serif;color:#8a9583}
+.pnw-chs{display:flex;gap:8px;flex:none}
+.pnw-ch{position:relative;display:block}.pnw-ch .ic{display:block;width:28px;height:28px;border-radius:7px;box-shadow:0 0 0 1.5px var(--c)}
+.pnw-ch.buff{--c:var(--up)}.pnw-ch.nerf{--c:var(--dn)}.pnw-ch.adjust{--c:var(--mx)}.pnw-ch.minor{opacity:.55}
+.pnw-ch b{position:absolute;right:-5px;bottom:-5px;width:14px;height:14px;border-radius:50%;background:#0b0d0a;font:900 8px/14px Inter,sans-serif;text-align:center;color:var(--c)}
+.pnw-s{width:60px;flex:none;text-align:right;font:900 24px Inter,sans-serif}
+.pnw-r.up .pnw-s{color:var(--up)}.pnw-r.dn .pnw-s{color:var(--dn)}
+.pnw-eq{margin-top:18px;font:600 13px Inter,sans-serif;color:#7d8876}
+/* tier map: all changes */
+.pnm-h{display:flex;align-items:baseline;gap:12px;margin:22px 0 12px}.pnm-h:first-child{margin-top:4px}.pnm-h h3{margin:0;font:900 21px Inter,sans-serif;color:#fff}.pnm-h small{font:600 13px Inter,sans-serif;color:#7d8876}
+.pnm-shop{display:grid;grid-template-columns:repeat(var(--n,5),minmax(0,1fr));gap:12px;align-items:start}
+.pnm-col{display:flex;flex-direction:column;gap:10px;min-width:0}
+.pnm-ch{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--k) 16%,#0e120c);box-shadow:inset 0 -2px 0 var(--k);font:800 12px Inter,sans-serif}.pnm-ch b{font:900 15px Inter,sans-serif;color:#fff;margin-right:auto}
+.pnm-t{display:flex;flex-direction:column;gap:8px;padding:11px;border-radius:12px;border:1px solid color-mix(in srgb,var(--c) 28%,#232d1e);background:linear-gradient(180deg,color-mix(in srgb,var(--c) 9%,#12170f),#12170f 60%)}
+.pnm-t.buff,.pnm-p.buff{--c:var(--up)}.pnm-t.nerf,.pnm-p.nerf{--c:var(--dn)}.pnm-t.adjust,.pnm-p.adjust{--c:var(--mx)}.pnm-t.fix,.pnm-p.fix{--c:#9aa3ad}
+.pnm-th{display:flex;align-items:center;gap:10px}.pnm-th .ic{width:38px;height:38px;border-radius:9px;box-shadow:0 0 0 2px var(--r,#3a4a32);flex:none}
+.pnm-th b{font:800 14.5px Inter,sans-serif;color:#fff;min-width:0;overflow-wrap:anywhere}.pnm-th em{margin-left:auto;font:900 12px Inter,sans-serif;font-style:normal;color:var(--c);flex:none}
+.pnm-tl{display:flex;flex-direction:column;gap:2px;font:500 12px/1.4 Inter,sans-serif}
+.pnm-sq{display:flex;flex-wrap:wrap;gap:5px;align-items:center}.pnm-sq small{font:700 11px Inter,sans-serif;color:#7d8876}
+.pnm-s1{all:unset;cursor:pointer;width:26px;height:26px;border-radius:7px;overflow:hidden;flex:none;box-shadow:0 0 0 1.5px var(--t);background:#1a2016}.pnm-s1:hover{transform:translateY(-2px)}
+.pnm-s1 img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block}
+.pnm-pills{display:flex;flex-wrap:wrap;gap:10px}
+.pnm-p{display:flex;align-items:center;gap:10px;padding:8px 12px 8px 8px;border-radius:12px;background:#12170f;border:1px solid color-mix(in srgb,var(--c) 30%,#232d1e);max-width:100%;box-sizing:border-box}
+.pnm-p>.ic{width:34px;height:34px;border-radius:8px;flex:none}
+.pnm-pt{display:flex;flex-direction:column;gap:2px;max-width:320px;min-width:0}.pnm-pt>b{display:flex;align-items:center;gap:6px;font:800 14px Inter,sans-serif;color:#fff}.pnm-pt>b em{font-style:normal;color:var(--c);font-size:11px}
+.pnm-pt .pn-ln{font:500 11.5px/1.35 Inter,sans-serif}
+/* tier map: comp impact */
+.pnm-lg{display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px;margin:4px 0 8px;font:600 13px Inter,sans-serif;color:#9aa58f}
+.pnm-lg span{display:inline-flex;align-items:center;gap:7px}.pnm-lg i{width:13px;height:13px;border-radius:4px}.pnm-lg .r{margin-left:auto}
+.pnm-imp{display:flex;gap:26px;align-items:flex-start}
+.pnm-rows{flex:1;min-width:0}
+.pnm-row{display:flex;gap:14px;padding:14px 0;border-top:1px solid #1c2419}.pnm-row:first-child{border-top:0}
+.pnm-tier{width:62px;flex:none;border-radius:12px;display:flex;align-items:center;justify-content:center;font:900 20px Inter,sans-serif;color:#111}.pnm-tier.sm{font-size:14px}
+.pnm-tiles{display:flex;flex-wrap:wrap;gap:14px 12px;min-width:0}
+.pnm-mt{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:6px;width:100px}
+.pnm-art{position:relative;display:block;width:100px;height:100px;border-radius:14px;overflow:hidden;background:#1a2016;box-shadow:0 0 0 2px var(--c)}
+.pnm-mt.up{--c:var(--up)}.pnm-mt.dn{--c:var(--dn)}.pnm-mt.eq{--c:#9aa3ad}
+.pnm-mt[aria-pressed=true] .pnm-art{box-shadow:0 0 0 3px #fff,0 0 22px color-mix(in srgb,var(--c) 60%,transparent)}.pnm-mt:hover .pnm-art{transform:translateY(-2px)}
+.pnm-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.pnm-art i{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,color-mix(in srgb,var(--c) 55%,rgba(0,0,0,.6)))}
+.pnm-art em{position:absolute;left:6px;top:6px;width:9px;height:9px;border-radius:50%;background:var(--lv);box-shadow:0 0 0 2px rgba(0,0,0,.6)}
+.pnm-art b{position:absolute;left:0;right:0;bottom:6px;text-align:center;font:900 18px Inter,sans-serif;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.8)}
+.pnm-nm{font:700 12px/1.25 Inter,sans-serif;color:#dfe6d8;text-align:center}
+.pnm-det{width:370px;flex:none;position:sticky;top:12px;border-radius:18px;overflow:hidden;background:#12170f;border:1px solid #2a3524}
+.pnm-dh{position:relative;height:160px;display:flex;align-items:flex-end;gap:10px;padding:0 18px 14px;box-sizing:border-box}
+.pnm-dh img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+.pnm-dh::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05),rgba(18,23,15,.97))}
+.pnm-dh>div,.pnm-dh>strong{position:relative;z-index:1}
+.pnm-dt{display:flex;flex-direction:column;gap:6px;min-width:0}.pnm-dt>span{display:flex;gap:6px}.pnm-dt>b{font:900 22px Inter,sans-serif;color:#fff}
+.pnm-dt i{font-style:normal;padding:2px 8px;border-radius:5px;color:#111;font:900 11.5px Inter,sans-serif}.pnm-dt i.lv{background:none;border:1.5px solid var(--lv);color:var(--lv);text-transform:uppercase}
+.pnm-dh strong{margin-left:auto;font:900 36px/1 Inter,sans-serif}
+.pnm-ds{display:flex;gap:8px;padding:14px 18px 2px}.pnm-ds>div{flex:1;padding:10px;border-radius:10px;background:#0e120c;display:flex;flex-direction:column;gap:2px}
+.pnm-ds b{font:900 18px Inter,sans-serif;color:#fff}.pnm-ds small{font:700 10.5px Inter,sans-serif;letter-spacing:.08em;color:#7d8876;text-transform:uppercase}
+.pnm-dl{padding:14px 18px 8px;font:800 11px Inter,sans-serif;letter-spacing:.12em;color:#7d8876;text-transform:uppercase}
+.pnm-drs{display:flex;flex-direction:column;gap:9px;padding:0 18px 16px}
+.pnm-dr{display:grid;grid-template-columns:30px minmax(0,1fr) 100px 40px;align-items:center;gap:10px}
+.pnm-dr .ic{width:30px;height:30px;border-radius:7px}
+.pnm-dn{display:flex;flex-direction:column;gap:1px;min-width:0}.pnm-dn b{font:800 13.5px Inter,sans-serif;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pnm-dn small{font:700 10.5px Inter,sans-serif;letter-spacing:.06em;color:#7d8876;text-transform:uppercase}
+.pnm-db{position:relative;height:10px;background:#1c2419;border-radius:3px}.pnm-db i{position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:#3a4a32}
+.pnm-db u{position:absolute;top:0;height:100%;border-radius:3px}.pnm-db u.buff{background:var(--up)}.pnm-db u.nerf{background:var(--dn)}
+.pnm-dr em{font:800 13px Inter,sans-serif;font-style:normal;text-align:right;color:#7d8876}.pnm-dr em.buff{color:var(--up)}.pnm-dr em.nerf{color:var(--dn)}
+.pnm-go{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:calc(100% - 36px);margin:0 18px 18px;padding:11px;border-radius:10px;background:#8fd14f;color:#111;font:800 13.5px Inter,sans-serif;text-align:center}.pnm-go:hover{background:#a6e06a}
+@media (max-width:1180px){.pnl-hd,.pnl-r{grid-template-columns:42px 150px minmax(0,1fr) 210px 86px}.pnw-cols{grid-template-columns:1fr}.pnm-shop{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}.pnm-imp{flex-direction:column}.pnm-det{width:100%;max-width:520px;position:static}}
+@media (max-width:860px){.pnl{flex-direction:column;gap:14px}.pnl-nav{position:static;width:100%;flex-direction:row;flex-wrap:wrap;gap:6px}.pnl-lab{display:none}.pnl-nv{padding:8px 10px;background:#131a11;border:1px solid #2a3524}.pnl-mx{display:none}.pnl-flt{width:100%;margin:0;padding:0;border:0;background:none}
+  .pnl-hd{display:none}.pnl-r{grid-template-columns:40px minmax(0,1fr) auto;grid-template-areas:"i n d" "l l l" "h h h";gap:8px 12px}.pnl-r>.ic{grid-area:i;width:40px;height:40px}.pnl-n{grid-area:n}.pnl-l{grid-area:l}.pnl-hit,.pnl-no{grid-area:h}.pnl-no{display:none}.pnl-d{grid-area:d}
+  .pnw-chs{display:none}.pnw-r{min-height:72px}.pnw-po{width:44px;height:44px}.pnw-s{font-size:20px;width:auto}.pnvw{margin-left:0}.pn-tabs:has(.pnvw){flex-wrap:wrap}}
+@media (max-width:560px){.pnm-mt{width:84px}.pnm-art{width:84px;height:84px}.pnm-tier{width:44px;font-size:15px}.pnm-tier.sm{font-size:11px}.pnw-n{display:none}}
+.pnm{padding-bottom:12px}
+/*pnviews-end*/
 /* Esports button: always labelled; pinned at the right while the tab bar scrolls (tablets) */
 @media (min-width:641px){.rd .calt{display:inline!important}}
 @media (min-width:641px) and (max-width:1199px){.rd header .hr{position:sticky;right:0;z-index:2;margin-left:auto;padding-left:22px;background:linear-gradient(90deg,rgba(11,13,10,0),var(--bg) 18px)}}
@@ -2466,13 +2599,81 @@ const buildGp=()=>{gpBuilt=true;const G=D.gameplans||[],box=document.getElementB
   box.addEventListener('click',e=>{if(!matchMedia('(hover:none)').matches)return;const n=e.target.closest('.nm');if(n)showUnits(n,true);else{const el=e.target.closest('[data-tip]');if(el)show(el);}});
   box.addEventListener('dblclick',e=>{const n=e.target.closest('.nm');if(n)location.hash='comp-items?c='+encodeURIComponent(D.comps[+n.dataset.u].n);});};
 if((D.gameplans||[]).length){document.getElementById('gpb').hidden=false;document.body.classList.add('hasgp');}
+// ---- Patch views: Ledger + Tier map (pnviews) ----
+let pnView=(()=>{try{return localStorage.getItem('bamboo.pnview')||'ledger'}catch(e){return 'ledger'}})(),pnSel=null,pnF='';
+const PNV=[['ledger','Ledger'],['map','Tier map'],['cards','Classic']],PNLV={'Lvl 9':'#e3b94b','Lvl 8':'#9b7fe0','Lvl 7':'#4f86e0','Lvl 6':'#5fae4a','Lvl 5':'#9a9a9a'};
+const pnSw=()=>`<span class="pnvw" role="group" aria-label="Patch view">${PNV.map(([k,l])=>`<button type="button" data-pvw="${k}" aria-pressed="${pnView===k}">${l}</button>`).join('')}</span>`;
+const pnArt=n=>{const c=D.comps.find(x=>x.n===n),A=c&&c.c&&D.art&&D.art[c.c[0]];return A?A.f.replace(/^art\//,'art160/'):'';};
+const pnArtC=c=>{const A=c.c&&D.art&&D.art[c.c[0]];return A?A.f.replace(/^art\//,'art160/'):pnArt(c.n);};
+const pnImg=a=>a?`<img src="${esc(a)}" alt="" loading="lazy">`:'';
+const pnS=s=>(s>0?'+':s<0?'−':'±')+Math.abs(s);
+const pnLad=P=>{const L=(D.patches||[]).find(x=>!x.pend);if(!L||!LWS)return false;return P.ver===L.ver||P.ver===String(L.ver).replace(/[a-z]$/,'');};
+const pnSt=n=>{const v=LWS&&LWS.c[n];return v?{g:v[2],a:v[4],t4:v[5]}:null;};
+const pnLine=t=>{const m=String(t).match(/^(.*?):\s*(.*?) → (.*)$/),m2=String(t).match(/^(.*?) → (.*)$/);
+  return m?`<span class="o">${esc(m[1])}:</span> <span class="v">${esc(m[2])}</span> <span class="a">→</span> <b>${esc(m[3])}</b>`:m2?`<span class="v">${esc(m2[1])}</span> <span class="a">→</span> <b>${esc(m2[2])}</b>`:esc(t);};
+const pnTri=d=>d==='buff'?'▲':d==='nerf'?'▼':d==='adjust'?'◆':'';
+const pnTip=(n,m)=>`data-tip="${esc(n)}|${esc(m)}"`;
+const pnRing=e=>e.k==='unit'&&e.cost?CC[Math.min(e.cost,7)]||'#3a4a32':'#3a4a32';
+const pnCost=s=>[1,2,3,4,5].map(k=>[k,s.items.filter(e=>Math.min(e.cost||5,5)===k)]).filter(([,g])=>g.length);
+// ledger: all changes
+const pnLedger=P=>{
+  const row=e=>{const cs=e.c||[];
+    const hit=cs.length?`<div class="pnl-hit"><span class="pnl-avs">${cs.slice(0,5).map(c=>`<button type="button" class="pnl-av" data-cn="${esc(c.n)}" style="--t:${TB[c.t]||'#999'}" title="${esc(c.n)}${c.r?' · '+esc(c.r):''}" aria-label="${esc(c.n)}">${pnImg(pnArt(c.n))}</button>`).join('')}</span><button type="button" class="pnl-hn" data-cn="${esc(cs[0].n)}">${esc(cs[0].n)}${cs.length>1?` <small>+${cs.length-1}</small>`:''}</button></div>`:'<span class="pnl-no">—</span>';
+    return `<div class="pnl-r ${e.d}" data-d="${e.d}" data-h="${cs.length?1:0}"><span class="ic" style="${e.p!=null?pos(e.p):''};--r:${pnRing(e)}" ${pnTip(e.n,PNW[e.d])}></span><div class="pnl-n"><b>${esc(e.n)}</b><small>${e.k==='unit'&&e.cost?e.cost+'-cost':esc(e.tag||({trait:'Trait',item:'Item',augment:'Augment'}[e.k]||'System'))}</small></div><div class="pnl-l">${e.l.map(l=>`<div class="pn-ln">${pnLine(l)}</div>`).join('')}</div>${hit}<span class="pnl-d ${e.d}">${pnTri(e.d)} ${PNW[e.d]}</span></div>`;};
+  const nav=P.sections.map((s,i)=>{const t=Math.max(1,s.items.length),nb=s.items.filter(e=>e.d==='buff').length,nn=s.items.filter(e=>e.d==='nerf').length;
+    return `<button type="button" class="pnl-nv" data-pls="${i}"><span><span>${esc(s.n)}</span><i>${s.items.length}</i></span><span class="pnl-mx"><u style="width:${nb/t*100}%;background:#7cc95a"></u><u style="width:${(t-nb-nn)/t*100}%;background:#e3b94b"></u><u style="width:${nn/t*100}%;background:#ef6f6f"></u></span></button>`;}).join('');
+  const flt=`<div class="pnl-flt" role="group" aria-label="Filter changes">${[['','All'],['buff','▲ Buffs'],['nerf','▼ Nerfs'],['hit','Hits a comp']].map(([k,l])=>`<button type="button" class="chip" data-plf="${k}" aria-pressed="${pnF===k}">${l}</button>`).join('')}</div>`;
+  const body=P.sections.map((s,i)=>{const rows=s.n==='Champions'?pnCost(s).map(([k,g])=>`<div class="pnl-gh" style="--k:${CC[k]}"><i></i>${k===5?'5+':k} cost<small>${g.length} champion${g.length>1?'s':''}</small></div>`+g.map(row).join('')).join(''):s.items.map(row).join('');
+    return `<section class="pnl-sec"><h3 id="pnl-s${i}">${esc(s.n)}<small>${s.items.length} change${s.items.length>1?'s':''}</small></h3><div class="pnl-hd"><span></span><span>${s.n==='Champions'?'Champion':s.n==='Bug fixes'?'Fix':esc(s.n.replace(/s$/,''))}</span><span>Change</span><span>Comps hit</span><span>Type</span></div><div class="pnl-tb">${rows}</div></section>`;}).join('');
+  return `<div class="pnl"><nav class="pnl-nav" aria-label="Patch sections"><div class="pnl-lab">Sections</div>${nav}${flt}</nav><div class="pnl-main">${body}</div></div>`;};
+// ledger: comp impact = winners and losers
+const pnWL=P=>{const L=pnLad(P),cs=P.comps,mx=Math.max(1,...cs.map(c=>Math.abs(c.s)));
+  const win=cs.filter(c=>c.s>0).sort((a,b)=>b.s-a.s),los=cs.filter(c=>c.s<0).sort((a,b)=>a.s-b.s),eq=cs.filter(c=>!c.s);
+  const sub=c=>{const st=L&&pnSt(c.n);return st?`${st.a.toFixed(2)} avg · ${st.g.toLocaleString('en')} games`:L?'No ladder games yet':esc(c.l);};
+  const row=(c,i)=>{const a=pnArtC(c);
+    return `<button type="button" class="pnw-r ${c.s>0?'up':'dn'}" data-cn="${esc(c.n)}" style="--lv:${PNLV[c.l]||'#888'}">${a?`<img class="pnw-bg" src="${esc(a)}" alt="" loading="lazy">`:''}<span class="pnw-n">${i+1}</span><span class="pnw-po">${pnImg(a)}</span><span class="pnw-nm"><span><i class="pnw-tb" style="background:${TB[c.t]||'#999'}">${esc(c.t)}</i><b>${esc(c.n)}</b></span><span class="pnw-bar"><u style="width:${Math.abs(c.s)/mx*100}%"></u></span><small>${sub(c)}</small></span><span class="pnw-chs">${c.ch.slice(0,5).map(x=>`<span class="pnw-ch ${x.d}${x.w===0?' minor':''}" ${pnTip(x.n,x.r+' · '+PNW[x.d])}><span class="ic" style="${x.p!=null?pos(x.p):''}"></span><b>${pnTri(x.d)}</b></span>`).join('')}</span><span class="pnw-s">${pnS(c.s)}</span></button>`;};
+  const k1=(lab,c)=>c?`<button type="button" class="pnw-k1" data-cn="${esc(c.n)}"><span class="pnw-po" style="--lv:${PNLV[c.l]||'#888'}">${pnImg(pnArtC(c))}</span><span class="t"><small>${lab}</small><b>${esc(c.n)}</b></span><strong class="${c.s>0?'up':'dn'}">${pnS(c.s)}</strong></button>`:'';
+  const tiers=['S','A','B','C','H','X'].filter(t=>cs.some(c=>c.t===t)).map(t=>`<span><i class="pnw-tb" style="background:${TB[t]}">${t}</i>${cs.filter(c=>c.t===t&&c.s>0).length}<span class="up">▲</span> ${cs.filter(c=>c.t===t&&c.s<0).length}<span class="dn">▼</span></span>`).join('');
+  return `<div class="pnw"><div class="pnw-kp">${k1('Biggest winner',win[0])}${k1('Biggest loser',los[0])}<div class="pnw-tiers"><small>By tier · ${cs.length} comps touched</small><div>${tiers}</div></div></div>
+    <div class="pnw-cols"><div class="pnw-col"><h3><span class="up">▲</span>Winners<small>${win.length} comps buffed</small></h3>${win.map(row).join('')||'<p class="pnw-eq">No comp is buffed overall.</p>'}</div>
+    <div class="pnw-col"><h3><span class="dn">▼</span>Losers<small>${los.length} comps nerfed</small></h3>${los.map(row).join('')||'<p class="pnw-eq">No comp is nerfed overall.</p>'}</div></div>
+    ${eq.length?`<p class="pnw-eq">Even (buffs and nerfs cancel out): ${eq.map(c=>esc(c.n)).join(', ')}</p>`:''}</div>`;};
+// tier map: all changes = shop board
+const pnShop=P=>{const sq=c=>`<button type="button" class="pnm-s1" data-cn="${esc(c.n)}" style="--t:${TB[c.t]||'#999'}" title="${esc(c.n)}${c.r?' · '+esc(c.r):''}" aria-label="${esc(c.n)}">${pnImg(pnArt(c.n))}</button>`;
+  const sqs=(cs,n)=>cs.length?`<div class="pnm-sq">${cs.slice(0,n).map(sq).join('')}${cs.length>n?`<small>+${cs.length-n}</small>`:''}</div>`:'';
+  const tile=e=>`<div class="pnm-t ${e.d}"><div class="pnm-th"><span class="ic" style="${e.p!=null?pos(e.p):''};--r:${pnRing(e)}" ${pnTip(e.n,PNW[e.d])}></span><b>${esc(e.n)}</b><em>${pnTri(e.d)}</em></div><div class="pnm-tl">${e.l.map(l=>`<div class="pn-ln">${pnLine(l)}</div>`).join('')}</div>${sqs(e.c||[],6)}</div>`;
+  const pill=e=>`<div class="pnm-p ${e.d}">${e.p!=null?`<span class="ic" style="${pos(e.p)}" ${pnTip(e.n,PNW[e.d])}></span>`:''}<div class="pnm-pt"><b>${esc(e.n)}<em>${pnTri(e.d)}</em></b>${e.l.map(l=>`<span class="pn-ln">${pnLine(l)}</span>`).join('')}</div>${sqs(e.c||[],4)}</div>`;
+  return '<div class="pnm">'+P.sections.map(s=>{if(s.n==='Champions'){const G=pnCost(s);return `<div class="pnm-h"><h3>Champions</h3><small>One column per cost, like the shop · the small squares are the comps each change hits</small></div><div class="pnm-shop" style="--n:${Math.max(G.length,4)}">`+G.map(([k,g])=>`<div class="pnm-col"><div class="pnm-ch" style="--k:${CC[k]}"><b>${k===5?'5+':k} cost</b>${g.some(e=>e.d==='buff')?`<span class="up">▲${g.filter(e=>e.d==='buff').length}</span>`:''}${g.some(e=>e.d==='nerf')?`<span class="dn">▼${g.filter(e=>e.d==='nerf').length}</span>`:''}</div>${g.map(tile).join('')}</div>`).join('')+'</div>';}
+    return `<div class="pnm-h"><h3>${esc(s.n)}</h3><small>${s.items.length}</small></div><div class="pnm-pills">${s.items.map(pill).join('')}</div>`;}).join('')+'</div>';};
+// tier map: comp impact = tier rows + breakdown panel
+const pnDet=(c,L)=>{if(!c)return '';const a=pnArtC(c),st=L&&pnSt(c.n);
+  const rows=c.ch.map(x=>{const sg=x.d==='buff'?1:x.d==='nerf'?-1:0,w=Math.min(50,x.w/3*50);
+    return `<div class="pnm-dr" ${pnTip(x.n,x.r+' · '+PNW[x.d])}><span class="ic" style="${x.p!=null?pos(x.p):''}"></span><span class="pnm-dn"><b>${esc(x.n)}</b><small>${esc(x.r)}</small></span><span class="pnm-db"><i></i>${sg&&x.w?`<u class="${x.d}" style="${sg<0?'right':'left'}:50%;width:${w}%"></u>`:''}</span><em class="${x.d}">${sg&&x.w?pnS(sg*x.w):'0'}</em></div>`;}).join('');
+  return `<div class="pnm-dh">${a?`<img src="${esc(a.replace(/^art160\//,'art/'))}" alt="">`:''}<div class="pnm-dt"><span><i style="background:${TB[c.t]||'#999'}">${esc(c.t)}</i><i class="lv" style="--lv:${PNLV[c.l]||'#888'}">${esc(c.l)}</i></span><b>${esc(c.n)}</b></div><strong class="${c.s>0?'up':c.s<0?'dn':''}">${pnS(c.s)}</strong></div>`+
+    (st?`<div class="pnm-ds"><div><b>${st.a.toFixed(2)}</b><small>Avg place</small></div><div><b>${Math.round(st.t4)}%</b><small>Top 4</small></div><div><b>${st.g.toLocaleString('en')}</b><small>Games</small></div></div>`:'')+
+    `<div class="pnm-dl">What moved the score</div><div class="pnm-drs">${rows}</div><button type="button" class="pnm-go" data-cn="${esc(c.n)}">Open in tier list</button>`;};
+const pnMap=P=>{const L=pnLad(P),cs=P.comps;if(!pnSel||!cs.some(c=>c.n===pnSel))pnSel=(cs.slice().sort((a,b)=>Math.abs(b.s)-Math.abs(a.s))[0]||{}).n;
+  const TN={S:'OP',H:'Hero',X:'Exp.'};
+  const rows=['S','A','B','C','H','X'].map(t=>{const g=cs.filter(c=>c.t===t).sort((a,b)=>b.s-a.s);return g.length?`<div class="pnm-row"><div class="pnm-tier${(TN[t]||t).length>2?' sm':''}" style="background:${TB[t]||'#999'}">${TN[t]||t}</div><div class="pnm-tiles">${g.map(c=>`<button type="button" class="pnm-mt ${c.s>0?'up':c.s<0?'dn':'eq'}" data-pmk="${esc(c.n)}" aria-pressed="${c.n===pnSel}" style="--lv:${PNLV[c.l]||'#888'}"><span class="pnm-art">${pnImg(pnArtC(c))}<i></i><em></em><b>${pnS(c.s)}</b></span><span class="pnm-nm">${esc(c.n)}</span></button>`).join('')}</div></div>`:'';}).join('');
+  return `<div class="pnm"><div class="pnm-lg"><span><i style="box-shadow:0 0 0 2px #7cc95a"></i>Buffed overall</span><span><i style="box-shadow:0 0 0 2px #ef6f6f"></i>Nerfed overall</span><span><i style="border-radius:50%;width:9px;height:9px;background:#9b7fe0"></i>Dot = comp level</span><span class="r">Same rows as the tier list · strongest buff first · pick a comp for its breakdown</span></div>
+    <div class="pnm-imp"><div class="pnm-rows">${rows}</div><aside class="pnm-det" aria-live="polite">${pnDet(cs.find(c=>c.n===pnSel),L)}</aside></div></div>`;};
+const pnRender=(P,hasC)=>{const tab=hasC&&pnTab==='comps'?'comps':'changes';
+  const tabs=`<div class="pn-tabs" role="tablist"><button type="button" role="tab" class="pn-tab" data-tab="changes" aria-selected="${tab==='changes'}">All changes <small>${P.sections.reduce((a,x)=>a+x.items.length,0)}</small></button>${hasC?`<button type="button" role="tab" class="pn-tab" data-tab="comps" aria-selected="${tab==='comps'}">Comp impact <small>${P.comps.length}</small></button>`:''}${pnSw()}</div>`;
+  return tabs+(tab==='comps'?(pnView==='map'?pnMap(P):pnWL(P)):(pnView==='map'?pnShop(P):pnLedger(P)));};
+const pnFilt=box=>box.querySelectorAll('.pnl-r').forEach(r=>{r.hidden=pnF==='hit'?r.dataset.h!=='1':pnF?r.dataset.d!==pnF:false;});
+document.getElementById('pnv').addEventListener('click',e=>{const box=e.currentTarget;
+  const v=e.target.closest('[data-pvw]');if(v){pnView=v.dataset.pvw;try{localStorage.setItem('bamboo.pnview',pnView)}catch(_){}hide();buildPatch();return;}
+  const k=e.target.closest('[data-pmk]');if(k){pnSel=k.dataset.pmk;box.querySelectorAll('[data-pmk]').forEach(b=>b.setAttribute('aria-pressed',b===k));const P=D.patch,d=box.querySelector('.pnm-det');if(d)d.innerHTML=pnDet(P.comps.find(c=>c.n===pnSel),pnLad(P));if(d&&d.getBoundingClientRect().top>innerHeight)d.scrollIntoView({behavior:'smooth',block:'start'});return;}
+  const f=e.target.closest('[data-plf]');if(f){pnF=f.dataset.plf;box.querySelectorAll('[data-plf]').forEach(b=>b.setAttribute('aria-pressed',b===f));pnFilt(box);return;}
+  const s=e.target.closest('[data-pls]');if(s){const h=document.getElementById('pnl-s'+s.dataset.pls);if(h)h.scrollIntoView({behavior:'smooth',block:'start'});}});
+// ---- end patch views ----
 // ---- Patch changes (#patch) ----
 let pnBuilt=false;
 const PNC={buff:'#6aa84f',nerf:'#e06666',adjust:'#f6b26b',fix:'#9aa3ad'},PNW={buff:'BUFF',nerf:'NERF',adjust:'ADJUSTED',fix:'FIX'};
 const arrowLine=t=>esc(t).replace(/^(.*?):\s*(.*?) → (.*)$/,'$1: $2 → <b>$3</b>');
 let pnBound=false;
 let pnTab='changes';
-const pnTabs=P=>`<div class="pn-tabs" role="tablist"><button type="button" role="tab" class="pn-tab" data-tab="changes" aria-selected="${pnTab!=='comps'}">All changes <small>${P.sections.reduce((a,x)=>a+x.items.length,0)}</small></button><button type="button" role="tab" class="pn-tab" data-tab="comps" aria-selected="${pnTab==='comps'}">Comp impact <small>${P.comps.length}</small></button></div>`;
+const pnTabs=P=>`<div class="pn-tabs" role="tablist"><button type="button" role="tab" class="pn-tab" data-tab="changes" aria-selected="${pnTab!=='comps'}">All changes <small>${P.sections.reduce((a,x)=>a+x.items.length,0)}</small></button><button type="button" role="tab" class="pn-tab" data-tab="comps" aria-selected="${pnTab==='comps'}">Comp impact <small>${P.comps.length}</small></button>${pnSw()}</div>`;
 const colM=root=>(root||document).querySelectorAll('.pn-comps,.pn-grid').forEach(g=>{const mw=g.classList.contains('pn-comps')?430:340,k=Math.max(1,Math.min(3,Math.floor((g.clientWidth+8)/mw)))||1,n=[...g.children].filter(c=>c.style.display!=='none').length;
   g.style.gridTemplateColumns=`repeat(${k},minmax(0,1fr))`;g.style.gridTemplateRows=`repeat(${Math.max(1,Math.ceil(n/k))},auto)`;g.style.gridAutoFlow='column';});
 addEventListener('resize',()=>{clearTimeout(colM.t);colM.t=setTimeout(()=>colM(document.getElementById('pnv')),120)});
@@ -2494,7 +2695,7 @@ const buildPatch=()=>{pnBuilt=true;const P=D.patch,box=document.getElementById('
   const DO={nerf:0,buff:1,adjust:2,fix:3},ord=g=>g.map((e,i)=>[e,i]).sort((a,b)=>DO[a[0].d]-DO[b[0].d]||a[1]-b[1]).map(x=>x[0]);
   const SA={Champions:['#f1c232','★'],Traits:['#76a5af','◆'],Augments:['#c27ba0','✦'],Items:['#e69138','⬢'],'Bug fixes':['#9aa3ad','✔']};
   if(!P.comps.length)hc='';
-  if(hc&&pnTab==='comps'){h+=pnTabs(P)+hc;box.innerHTML=h;}else{h+=hc?pnTabs(P):'';
+  if(pnView!=='cards'){h+=pnRender(P,!!hc);box.innerHTML=h;pnFilt(box);}else if(hc&&pnTab==='comps'){h+=pnTabs(P)+hc;box.innerHTML=h;}else{h+=hc?pnTabs(P):'<div class="pn-tabs" role="tablist">'+pnSw()+'</div>';
   P.sections.forEach((sec,i)=>{const [ac,sy]=SA[sec.n]||['#999','•'],nb=sec.items.filter(e=>e.d==='buff').length,nn=sec.items.filter(e=>e.d==='nerf').length;
     h+=`<div class="pn-sec" style="--a:${ac}"><div class="pn-h"><span class="ico">${sy}</span>${esc(sec.n)}<span class="ct">${nb?`<b class="up">▲ ${nb}</b>`:''}${nn?`<b class="dn">▼ ${nn}</b>`:''}</span></div>`+(sec.n==='Champions'?[1,2,3,4,5].map(k=>{const g=sec.items.filter(e=>Math.min(e.cost||5,5)===k);return g.length?`<div class="pn-cost" style="--k:${CC[k]}"><span>${k===5?'5+':k} Cost</span></div><div class="pn-grid">`+ord(g).map(card).join('')+'</div>':'';}).join(''):`<div class="pn-grid">`+ord(sec.items).map(card).join('')+'</div>')+'</div>';});
   box.innerHTML=h;}
