@@ -102,6 +102,7 @@ body.kdx-embed #kdx>div{padding:4px 0 8px !important;max-width:none !important}
 <div style="display:flex;flex-direction:column;gap:2px;min-width:0"><span style="font-size:10px;font-weight:800;letter-spacing:.12em;color:#8b947f;text-transform:uppercase">{{k.k}}</span><span style="font-size:16px;font-weight:900;color:#fff;line-height:1.15">{{k.v}}</span><span style="font-size:11px;color:#a9b59c">{{k.s}}</span></div>
 </div></sc-for>
 </div>
+<div class="kdt1" style="display:flex;flex-direction:column;gap:16px">
 <div role="tablist" aria-label="Standings view" style="display:flex;align-items:center;gap:4px;padding:4px;border-radius:12px;background:#11160e;border:1px solid #1f2a19;align-self:flex-start"><sc-for list="{{vw}}" as="v" hint-placeholder-count="2"><button type="button" role="tab" aria-selected="{{v.on}}" onClick="{{v.pick}}" style="height:34px;padding:0 16px;border-radius:9px;border:0;cursor:pointer;font:800 13px Inter,sans-serif;background:{{v.bg}};color:{{v.fg}}">{{v.t}}</button></sc-for></div>
 <sc-if value="{{isStand}}" hint-placeholder-val="{{true}}">
 <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start">
@@ -176,6 +177,7 @@ body.kdx-embed #kdx>div{padding:4px 0 8px !important;max-width:none !important}
 </sc-if>
 </sc-if>
 <p style="margin:0;font-size:11.5px;color:#6d7566">K/DA Cup boards. Comps sorted with the Bamboo ladder filters; boards no filter caught are sorted by unit proximity and tagged for review. Career: <a href="https://ganglystats.com/stats" style="color:#a9b59c">GanglyStats</a>.</p>
+</div>
 </div>
 </template>
 <template id="kdT2">
@@ -598,6 +600,7 @@ let q=0;new MutationObserver(()=>{if(q)return;q=setTimeout(()=>{q=0;check()},300
 setInterval(()=>{if(!document.hidden)check()},TTL);setTimeout(check,800);})();
 </script>
 <style>.kdg-dot{cursor:pointer;transition:fill-opacity .12s,stroke-width .12s}.kdg-dot.on{fill-opacity:.6;stroke-width:2.6}#kdgtip{position:fixed;z-index:60;pointer-events:none;min-width:190px;padding:10px 12px;border-radius:10px;background:#141a10;border:1px solid #2c3a22;box-shadow:0 8px 24px rgba(0,0,0,.5);font:500 12px Inter,sans-serif;color:#c9d2bf;display:none}#kdgtip b{display:block;font:700 14px 'Space Grotesk',Inter,sans-serif;color:#fff;margin-bottom:6px}#kdgtip .r{display:grid;grid-template-columns:auto auto;gap:3px 14px}#kdgtip .r span:nth-child(even){text-align:right;font-weight:700;color:#e9eedf}</style>
+<style>/*kdt1zoom*/@media (min-width:1400px){.kdt1{zoom:1.1}}@media (min-width:1700px){.kdt1{zoom:1.18}}</style>
 <style>/*kdt2zoom*/@media (min-width:1400px){.kdt2{zoom:1.1}}@media (min-width:1700px){.kdt2{zoom:1.18}}</style>
 <style>/*kdt3zoom*/@media (min-width:1000px){.kdt3{zoom:1.2}}</style>
 <script>/* kdgtip: Tournament Meta Map bubble hover card */
