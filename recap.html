@@ -15,6 +15,19 @@ a{color:#c9d2bf}a:hover{color:#fff}
 .kda-pick{cursor:pointer}.kda-pick:hover{background:#1a2414 !important}
 .kdx-comp[data-link=y]{cursor:pointer}
 @media (max-width:1180px){.kdx-cu{display:none!important}}
+.kda-inline{margin:6px 8px 10px;box-shadow:0 0 0 1px #3d5a26;flex:none!important}
+@media (max-width:640px){
+.kdx-ctw,.kda-stw{min-width:0!important}
+.kdx-ch,.kdx-comp{grid-template-columns:minmax(0,1fr) 38px 38px 40px 38px!important;gap:6px!important;padding-left:10px!important;padding-right:10px!important}
+.kdx-ch>:nth-child(5),.kdx-ch>:nth-child(6),.kdx-ch>:nth-child(8),.kdx-comp>:nth-child(5),.kdx-comp>:nth-child(6),.kdx-comp>:nth-child(8){display:none!important}
+.kdx-comp>:first-child{gap:8px!important}.kdx-comp>:first-child>span:nth-child(2){font-size:13.5px!important}
+.kdx-comp>:first-child>span[role=img]{zoom:.75}
+.kdx-ch{font-size:9px!important;letter-spacing:.04em!important}
+.kda-sh,.kda-row{grid-template-columns:18px minmax(0,1fr) 26px 34px 104px 24px!important;gap:5px!important;padding-left:8px!important;padding-right:8px!important}
+.kda-sh>:nth-child(5),.kda-sh>:nth-child(7),.kda-row>:nth-child(5),.kda-row>:nth-child(7){display:none!important}
+.kda-row>:nth-child(6){gap:2px!important}.kda-row>:nth-child(6)>span{width:15px!important;height:17px!important;font-size:9.5px!important}
+.kda-sh{font-size:9px!important;letter-spacing:.04em!important}
+}
 .kdx-cv{flex:none;height:24px;padding:0 9px;border-radius:6px;border:1px solid #3d5a26;background:#131a11;color:#cfe8b8;font:800 11px Inter,sans-serif;cursor:pointer}.kdx-cv:hover{background:#8fd14f;color:#0b0d0a}.kdx-comp[data-link=y]:hover{filter:brightness(1.25)}.kdx-comp[data-link=y]:hover span[style*='font-size:16px']{text-decoration:underline}
 @media (max-width:600px){.kdx-nav>span{flex:1;text-align:center;white-space:nowrap;padding:10px 4px!important;font-size:13px!important}}.kdx-nav span{cursor:pointer}.kdx-nav span:hover{color:#fff !important}
 .kdx-back{display:inline-block;margin:16px 28px 0;font:700 13px Inter,sans-serif;color:#a9b59c;text-decoration:none}
@@ -78,8 +91,8 @@ body.kdx-embed #kdx>div{padding:4px 0 8px !important;max-width:none !important}
 <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start">
 <section aria-label="Standings" style="flex:1 1 640px;min-width:0;border-radius:14px;background:#0f130d;border:1px solid #1f2a19;overflow:hidden">
 <div style="display:flex;align-items:baseline;gap:10px;padding:13px 16px;border-bottom:1px solid #1f2a19;flex-wrap:wrap"><h2 style="margin:0;font-size:16px;font-weight:900">Standings</h2><span style="font-size:12px;color:#8b947f">click a player to see their boards · career = Tier 1 avg since Set 11</span></div>
-<div style="overflow-x:auto"><div style="min-width:640px">
-<div style="display:grid;grid-template-columns:24px 1fr 34px 40px 46px 150px 44px 30px;gap:7px;padding:7px 14px;font-size:10px;font-weight:800;letter-spacing:.08em;color:#6d7566;text-transform:uppercase"><span>#</span><span>Player</span><span>Pts</span><span>Avg</span><span>Top4%</span><span>{{gh}}</span><span>Career</span><span></span></div>
+<div style="overflow-x:auto"><div class="kda-stw" style="min-width:640px">
+<div class="kda-sh" style="display:grid;grid-template-columns:24px 1fr 34px 40px 46px 150px 44px 30px;gap:7px;padding:7px 14px;font-size:10px;font-weight:800;letter-spacing:.08em;color:#6d7566;text-transform:uppercase"><span>#</span><span>Player</span><span>Pts</span><span>Avg</span><span>Top4%</span><span>{{gh}}</span><span>Career</span><span></span></div>
 <sc-for list="{{rows}}" as="s" hint-placeholder-count="32">
 <sc-if value="{{s.cut}}" hint-placeholder-val="{{false}}"><div style="display:flex;align-items:center;gap:10px;padding:5px 14px;font-size:10px;font-weight:900;letter-spacing:.12em;color:#ff8f6b;text-transform:uppercase"><span style="flex:1;height:1px;background:#4a2a1f"></span>{{s.cut}}<span style="flex:1;height:1px;background:#4a2a1f"></span></div></sc-if>
 <div class="kda-row" role="button" tabindex="0" aria-pressed="{{s.on}}" onClick="{{s.pick}}" style="display:grid;grid-template-columns:24px 1fr 34px 40px 46px 150px 44px 30px;gap:7px;align-items:center;height:32px;padding:0 14px;border-top:1px solid #161c13;background:{{s.bg}};box-shadow:{{s.sh}};opacity:{{s.op}}">
@@ -156,8 +169,8 @@ body.kdx-embed #kdx>div{padding:4px 0 8px !important;max-width:none !important}
 </div>
 <section aria-label="Comps" style="border-radius:14px;background:#0f130d;border:1px solid #1f2a19;overflow:hidden">
 <div style="display:flex;align-items:baseline;gap:10px;padding:13px 16px;border-bottom:1px solid #1f2a19;flex-wrap:wrap"><h2 style="margin:0;font-size:16px;font-weight:900">K/DA Cup Comp Stats</h2><span style="font-size:12px;color:#8b947f">pick rate = players on it per lobby of 8 · click a comp to see every board</span></div>
-<div style="overflow-x:auto"><div style="min-width:980px">
-<div style="display:grid;grid-template-columns:330px 60px 54px 60px 60px 130px 74px 1fr;gap:10px;padding:8px 16px;font-size:10px;font-weight:800;letter-spacing:.08em;color:#6d7566;text-transform:uppercase"><span>Comp</span><span>Games</span><span>Avg</span><span>Top 4%</span><span>Win %</span><span>Placements 1→8</span><span>Pick rate</span><span style="display:flex;gap:10px"><span style="min-width:150px">Best player on it</span><span class="kdx-cu">Core units · % of boards</span></span></div>
+<div style="overflow-x:auto"><div class="kdx-ctw" style="min-width:980px">
+<div class="kdx-ch" style="display:grid;grid-template-columns:330px 60px 54px 60px 60px 130px 74px 1fr;gap:10px;padding:8px 16px;font-size:10px;font-weight:800;letter-spacing:.08em;color:#6d7566;text-transform:uppercase"><span>Comp</span><span>Games</span><span>Avg</span><span>Top 4%</span><span>Win %</span><span>Placements 1→8</span><span>Pick rate</span><span style="display:flex;gap:10px"><span style="min-width:150px">Best player on it</span><span class="kdx-cu">Core units · % of boards</span></span></div>
 <sc-for list="{{d.comps}}" as="c" hint-placeholder-count="20"><div class="kdx-comp" data-link="{{c.lk}}" data-comp="{{c.n}}" role="button" tabindex="0" aria-expanded="{{c.open}}" onClick="{{c.tog}}" style="display:grid;grid-template-columns:330px 60px 54px 60px 60px 130px 74px 1fr;gap:10px;align-items:center;padding:8px 16px;border-top:1px solid #161c13;background:linear-gradient(90deg,color-mix(in srgb,{{c.col}} 22%,transparent),transparent 340px)">
 <span style="display:flex;align-items:center;gap:12px;min-width:0"><span role="img" aria-label="{{c.n}}" style="flex:none;border-radius:10px;{{c.ico}}"></span><span style="font-size:16px;font-weight:800;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{c.n}}</span><span style="color:#8fd14f;font-size:12px;margin-left:auto;padding-right:6px">{{c.chev}}</span><sc-if value="{{c.auto}}" hint-placeholder-val="{{false}}"><span title="boards sorted by unit proximity" style="font-size:10px;font-weight:800;color:#ffb35c">+{{c.auto}} auto</span></sc-if></span>
 <span style="font-size:13px;font-weight:800">{{c.g}}</span>
@@ -362,7 +375,7 @@ class Component extends DCLogic {
     const d = DATA[reg];
     if (!d) return { tabs, mt, reg, showReg: true, none: true, amer: amerMsg('Standings and boards'), has: false, d: { spot: { chips: [], best: {} }, kpi: [] }, rows: [], dd: [], boards: [], p: {}, spotUnits: [], open: false, toggle: () => {} };
     const selN = st.sel || d.stand[0].n;
-    const pick = n => () => this.setState({ sel: n, open: false });
+    const pick = n => () => this.setState(st.sel === n ? { mclosed: !st.mclosed, open: false } : { sel: n, open: false, mclosed: false });
     const rows = d.stand.map(s => ({ ...s, on: s.n === selN ? 'true' : 'false', bg: s.n === selN ? '#172312' : 'transparent', sh: s.n === selN ? 'inset 3px 0 0 #8fd14f' : 'none', pick: pick(s.n), fimg: s.fav[0].img, fn: s.fav.map(f => f.n + ' ×' + f.k).join(', ') }));
     const half = Math.ceil(d.stand.length / 2), L = d.stand.slice(0, half), R = d.stand.slice(half), dd = [];
     for (let i = 0; i < half; i++) for (const s of [L[i], R[i]]) if (s) dd.push({ r: s.r, n: s.n, flag: s.flag, pts: s.pts, on: s.n === selN ? 'true' : 'false', bg: s.n === selN ? '#1f2c17' : 'transparent', pick: pick(s.n) });
@@ -447,6 +460,14 @@ function paint() {
   const vals = comp.renderVals(); const f = document.createDocumentFragment();
   build(document.getElementById('kdT' + (tab + 1)).content, vals, f);
   root.replaceChildren(f);
+  if (tab === 0) {   // narrow screens: the player's comps open right under their row (tap the row again to close)
+    const pp = root.querySelector('section[aria-label="Player comps"]');
+    if (pp && matchMedia('(max-width:1199px)').matches) {
+      const row = root.querySelector('.kda-row[aria-pressed="true"]');
+      if (!comp.state.sel || comp.state.mclosed || !row) pp.style.display = 'none';
+      else { pp.classList.add('kda-inline'); row.after(pp); }
+    }
+  }
   root.querySelectorAll('nav[aria-label="Tournament sections"]').forEach(nv => { nv.classList.add('kdx-nav'); nv.setAttribute('role', 'tablist');
     [...nv.children].forEach((s, i) => { if (matchMedia('(max-width:600px)').matches) s.textContent = s.textContent.replace(' + player comps', '').replace('K/DA Cup stats', 'Cup stats'); s.setAttribute('role', 'tab'); s.tabIndex = 0; s.setAttribute('aria-selected', NAV[i] === tab);
       const ci = NAV[i]; const go = () => { const r = comp.state.reg || comp.props.region; show(ci, r); if (!EMBED) history.replaceState(null, '', '#' + HASH[ci]); };
