@@ -165,7 +165,7 @@ body.kdx-embed #kdx>div{padding:4px 0 8px !important;max-width:none !important}
 <sc-if value="{{none}}" hint-placeholder-val="{{false}}"><div style="padding:60px 20px;text-align:center;border:1px dashed #2a3522;border-radius:14px;color:#a9b59c;font-size:15px">{{amer}}</div></sc-if>
 <sc-if value="{{has}}" hint-placeholder-val="{{true}}">
 <div style="display:flex;flex-wrap:wrap;gap:12px">
-<sc-for list="{{kpi}}" as="k" hint-placeholder-count="4"><div style="flex:1 1 200px;display:flex;flex-direction:column;gap:1px;padding:7px 12px;border-radius:10px;background:{{k.bg}};border:1px solid {{k.bc}}"><span style="font-size:9.5px;font-weight:800;letter-spacing:.12em;color:{{k.lc}};text-transform:uppercase">{{k.k}}</span><span style="display:flex;align-items:baseline;gap:8px;min-width:0"><span style="font-size:16px;font-weight:900;color:#fff;flex:none">{{k.v}}</span><span style="font-size:11px;font-weight:600;color:{{k.sc}};white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{k.s}}</span></span></div></sc-for>
+<sc-for list="{{kpi}}" as="k" hint-placeholder-count="4"><div class="kdx-kpi" role="{{k.role}}" aria-pressed="{{k.on}}" title="{{k.tt}}" onClick="{{k.tog}}" style="flex:1 1 200px;display:flex;flex-direction:column;gap:1px;padding:7px 12px;border-radius:10px;background:{{k.bg}};border:1px solid {{k.bc}};cursor:{{k.cur}}"><span style="display:flex;align-items:center;justify-content:space-between;gap:8px"><span style="font-size:9.5px;font-weight:800;letter-spacing:.12em;color:{{k.lc}};text-transform:uppercase">{{k.k}}</span><span style="font-size:9px;font-weight:800;letter-spacing:.08em;color:{{k.tc}};text-transform:uppercase;white-space:nowrap">{{k.tag}}</span></span><span style="display:flex;align-items:baseline;gap:8px;min-width:0"><span style="font-size:16px;font-weight:900;color:#fff;flex:none">{{k.v}}</span><span style="font-size:11px;font-weight:600;color:{{k.sc}};white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{k.s}}</span></span></div></sc-for>
 </div>
 <section aria-label="Comps" style="border-radius:14px;background:#0f130d;border:1px solid #1f2a19;overflow:hidden">
 <div style="display:flex;align-items:baseline;gap:10px;padding:13px 16px;border-bottom:1px solid #1f2a19;flex-wrap:wrap"><h2 style="margin:0;font-size:16px;font-weight:900">K/DA Cup Comp Stats</h2><span style="font-size:12px;color:#8b947f">pick rate = players on it per lobby of 8 · click a comp to see every board</span></div>
@@ -402,20 +402,26 @@ function openComp(n) { if (typeof window === 'undefined') return; if (window.par
 class Component extends DCLogic {
   renderVals() {
     const st = this.state || {};
-    const reg = st.reg || this.props.filter || 'ALL';
-    const tabs = ['ALL','APAC','EMEA','AMER'].map(r => ({ r: r === 'ALL' ? 'All' : r, on: r === reg ? 'true' : 'false', bg: r === reg ? '#8fd14f' : 'transparent', fg: r === reg ? '#0b0d0a' : '#a9b59c', pick: () => this.setState({ reg: r, open: null }) }));
+    const reg = st.reg || this.props.filter || 'ALL'; const sty0 = st.sty || null;
+    const tabs = ['ALL','APAC','EMEA','AMER'].map(r => ({ r: r === 'ALL' ? 'All' : r, on: r === reg ? 'true' : 'false', bg: r === reg ? '#8fd14f' : 'transparent', fg: r === reg ? '#0b0d0a' : '#a9b59c', pick: () => this.setState({ reg: r, open: null, sty: sty0 }) }));
     const mt = ['K/DA Cup stats','Standings + player comps','TPC season'].map((t, i) => ({ t, fg: i === 0 ? '#fff' : '#8b947f', bc: i === 0 ? '#8fd14f' : 'transparent' }));
-    const d0 = DATA[reg]; const op = st.open || null;
+    const sty = st.sty || null; const dA = DATA[reg]; const dF = sty && DATA[reg + '|' + sty]; const d0 = dA && (dF ? { ...dA, ...dF } : dA); const op = st.open || null;
     const d = d0 && { ...d0, comps: d0.comps.map(c => { const isOpen = op === c.n;
       return { ...c, lk: 'y', isOpen, open: isOpen ? 'true' : 'false', chev: isOpen ? '▴' : '▾', tog: () => this.setState({ open: isOpen ? null : c.n }),
         go: c.link ? e => { e.stopPropagation(); openComp(c.n); } : null,
         boards: isOpen ? c.bk.map(k => DATA._bd[k]).filter(Boolean).map(b => ({ ...b, units: b.units.map(u => ({ ...u, items: u.items.map(i => itm(i, 11)) })) })) : [] }; }) };
     if (!d) return { tabs, mt, showReg: true, none: true, amer: amerMsg('Stats'), has: false, d: { comps: [], itemized: [], units: [], three: [], lvl: [] }, kpi: [], lists: [], rev: [] };
+    const plain = { bc: '#1f2a19', bg: '#11160e', lc: '#8b947f', sc: '#a9b59c', role: 'none', on: 'false', cur: 'default', tag: '', tc: '#8b947f', tt: '', tog: () => {} };
+    const sk = (id, k, rgb, lc, g) => { const on = sty === id;
+      return { k, v: d.style[id].pct, s: `${d.style[id].n} boards · avg ${d.style[id].a}`, role: 'button', on: on ? 'true' : 'false', cur: 'pointer',
+        bc: on ? `rgba(${rgb},.55)` : '#1f2a19', bg: `linear-gradient(90deg,${g.map(([c, p]) => `rgba(${c},${on ? .2 : .09}) ${p}%`).join(',')}),#11160e`,
+        lc, sc: '#a9b59c', tag: on ? '✓ filtered · clear' : 'filter', tc: on ? lc : '#5f6a56', tt: on ? 'Show all comps again' : `Show only ${k.toLowerCase()} comps in the comp table`,
+        tog: () => this.setState({ sty: on ? null : id, open: null }) }; };
     const kpi = [
-      { k: 'Boards', v: d.n, s: `${d.ng} lobbies · ${d.lab}`, bc: '#1f2a19', bg: '#11160e', lc: '#8b947f', sc: '#a9b59c' },
-      { k: 'Unique comps', v: d.nc, s: `top: ${d.comps[0].n} (${d.comps[0].g})`, bc: '#1f2a19', bg: '#11160e', lc: '#8b947f', sc: '#a9b59c' },
-      { k: 'Reroll', v: d.style.rr.pct, s: `${d.style.rr.n} boards · avg ${d.style.rr.a}`, bc: '#2f80ed55', bg: 'linear-gradient(90deg,rgba(120,130,140,.24) 0%,rgba(47,179,90,.26) 28%,rgba(47,128,237,.30) 100%),#11160e', lc: '#b9e3c4', sc: '#d5ddd0' },
-      { k: 'Fast 8 / 9', v: d.style.f8.pct, s: `${d.style.f8.n} boards · avg ${d.style.f8.a}`, bc: '#e3a92b55', bg: 'linear-gradient(90deg,rgba(150,70,220,.32) 0%,rgba(180,79,216,.26) 28%,rgba(227,169,43,.28) 100%),#11160e', lc: '#e2c6f2', sc: '#ddd6cf' } ];
+      { ...plain, k: 'Boards', v: d.n, s: `${d.ng} lobbies · ${d.lab}` },
+      { ...plain, k: 'Unique comps', v: d.nc, s: `top: ${d.comps[0].n} (${d.comps[0].g})` },
+      sk('rr', 'Reroll', '70,160,150', '#9fcfae', [['120,130,140', 0], ['47,179,90', 35], ['47,128,237', 100]]),
+      sk('f8', 'Fast 8 / 9', '190,130,170', '#d4bfa0', [['150,70,220', 0], ['180,79,216', 35], ['227,169,43', 100]]) ];
     const lists = [
       { t: 'Best items', s: 'avg placement of the holder\u2019s board · completed items', rows: d.items },
       { t: 'Most built items', s: 'how many times it was on a final board', rows: d.popular },
