@@ -1,103 +1,166 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How to compete in TFT Set 19 · Bamboo</title>
+<meta name="description" content="How to qualify for TFT Set 19: CompeteTFT, Tactician's Trials registration, rank lock days, ladder snapshots, Regional Finals and the Tactician's Crown.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 <link rel="icon" href="favicon.svg">
 <style>
-:root{--bg:#0b0d0a;--pan:#121410;--ln:#2b2f26;--mut:#9d998b;--txt:#d3cfc0;--bam:#8fd14f;--tri:#7e5fd6;--reg:#e69138;--crown:#c27ba0;--tpc:#e0b020}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:600 15px/1.55 Inter,sans-serif}
-a{color:inherit}main{max-width:1180px;margin:0 auto;padding:28px 20px 60px}
-.top{display:flex;align-items:center;gap:14px;margin-bottom:26px}.top img{width:58px;height:58px;border-radius:50%}
-.top h1{margin:0;font-family:'Space Grotesk',Inter,sans-serif;font-size:36px;line-height:1.05;color:#fff;letter-spacing:-.01em}.top p{margin:4px 0 0;color:var(--mut);font-size:14px}
-.back{margin-left:auto;align-self:flex-start;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:var(--bam);border:2px solid #2f4a1d;padding:8px 12px}.back:hover{background:#1a2a10}
-/* road map */
-.road{display:grid;grid-template-columns:1fr 40px 1fr 40px 1fr 40px 1fr;align-items:center;margin:0 0 30px;padding:20px;background:var(--pan);border:2px solid var(--ln)}
-.node{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:12px 8px;border:2px solid var(--c);background:color-mix(in srgb,var(--c) 10%,#121410);min-height:132px;justify-content:center}
-.node img{width:46px;height:46px;object-fit:contain;filter:drop-shadow(0 0 8px color-mix(in srgb,var(--c) 60%,transparent))}.node b{font-family:'Space Grotesk',Inter,sans-serif;font-size:16px;color:#fff;line-height:1.1}.node span{font-size:12px;color:var(--mut);line-height:1.3}
-.arr{height:4px;background:linear-gradient(90deg,var(--bam),#e69138);position:relative}.arr::after{content:'';position:absolute;right:-2px;top:-6px;border:8px solid transparent;border-left:11px solid #e69138;border-right:0}
-.side{grid-column:1/-1;margin-top:14px;display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mut)}.side b{color:#fff}.side i{flex:1;height:0;border-top:3px dashed #3b5a26}
-/* steps */
-.steps{display:grid;gap:18px;counter-reset:s}
-.step{display:grid;grid-template-columns:64px 1fr;gap:18px;padding:20px 22px;background:var(--pan);border:2px solid var(--ln);border-left:4px solid var(--c)}
-.num{width:64px;height:64px;display:grid;place-items:center;border-radius:50%;background:color-mix(in srgb,var(--c) 18%,#0e100c);border:2px solid var(--c);font-family:'Space Grotesk',Inter,sans-serif;font-size:28px;font-weight:700;color:#fff}
-.step h2{margin:2px 0 6px;font-family:'Space Grotesk',Inter,sans-serif;font-size:23px;color:#fff;line-height:1.15}.step h2 small{display:block;font-family:Inter,sans-serif;font-size:11px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;color:color-mix(in srgb,var(--c) 75%,#fff);margin-bottom:3px}
-.step p{margin:0 0 10px;max-width:780px}.step p b{color:#fff}
-.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin:12px 0 4px}
-.fact{padding:10px 12px;background:#0f110d;border:1px solid var(--ln)}.fact big{display:block;font-family:'Space Grotesk',Inter,sans-serif;font-size:24px;font-weight:700;color:#fff;line-height:1.1}.fact span{font-size:12.5px;color:var(--mut);line-height:1.35;display:block;margin-top:3px}
-.cta{display:inline-flex;align-items:center;gap:10px;margin-top:6px;padding:8px 16px 8px 10px;text-decoration:none;font-weight:900;color:#fff;background:#1d1a0d;border:2px solid #f2b51c}.cta img{width:26px;height:26px}.cta:hover{background:#2c2610}
-.tr{display:grid;grid-template-columns:1.2fr 1fr auto;gap:12px;align-items:center;padding:10px 12px;border-top:1px solid var(--ln);background:#0f110d}.tr:first-child{border-top:0}
-.tbl{border:1px solid var(--ln);margin-top:10px}
-.tn b{display:block;color:#fff;font-size:15px}.tn span{font-size:12.5px;color:var(--mut)}
-.ro small{display:block;font-size:10px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}.ro b{color:#fff;font-size:14px}.ro span{display:block;font-size:12px;color:var(--mut)}
-.ro.open small{color:var(--bam)}.ro.open b{display:inline-flex;align-items:center;gap:7px;color:#111;background:var(--bam);padding:1px 9px;font-size:13px;font-weight:900;letter-spacing:.08em;text-transform:uppercase}.ro.open b::before{content:'';width:7px;height:7px;border-radius:50%;background:#111;animation:pulse 1.4s infinite}
-@keyframes pulse{50%{opacity:.25}}
-.ro.closed b{color:#6d6a5f}.tr.closed .rbs{opacity:.45}
-.rbs{display:flex;gap:5px}.rb{display:inline-grid;place-items:center;min-width:56px;height:32px;padding:0 8px;font-size:11px;font-weight:900;letter-spacing:.08em;text-decoration:none;color:#fff;border:1px solid var(--c);background:color-mix(in srgb,var(--c) 28%,#0d0e0c)}.rb:hover{background:var(--c);color:#111}
-.locks{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin:12px 0}
-.lk{padding:12px;background:#0f110d;border:1px solid var(--ln);display:flex;flex-direction:column;gap:2px}.lk b{color:#fff}.lk .ld{font-size:12px;color:var(--mut)}.lk .ld em{display:block;font-style:normal;font-family:'Space Grotesk',Inter,sans-serif;font-size:20px;color:#ff8a7a}.lk .tdate{font-size:12px;color:var(--mut)}
-.snaps{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.sn{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;background:#0f110d;border:1px solid var(--ln);font-size:13px;font-weight:800;color:#fff}.sn i{font-style:normal;color:var(--c);font-size:11px}.sn.past{opacity:.45}
-.final{margin-top:18px;padding:22px;border:2px solid var(--crown);background:linear-gradient(120deg,color-mix(in srgb,var(--reg) 14%,#121410),color-mix(in srgb,var(--crown) 16%,#121410));display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center}
-.final img{width:64px;height:64px}.final h2{margin:0 0 4px;font-family:'Space Grotesk',Inter,sans-serif;font-size:24px;color:#fff}.final p{margin:0}.final p b{color:#fff}
-.note{margin-top:22px;font-size:12px;color:#6d6a5f}
-@media (max-width:820px){.road{grid-template-columns:1fr;gap:6px}.arr{width:4px;height:22px;margin:0 auto;background:linear-gradient(180deg,var(--bam),#e69138)}.arr::after{right:-6px;top:auto;bottom:-10px;border:8px solid transparent;border-top:11px solid #e69138;border-bottom:0}.node{min-height:0;flex-direction:row;text-align:left;justify-content:flex-start}
- .step{grid-template-columns:1fr;padding:16px}.num{width:46px;height:46px;font-size:21px}.tr{grid-template-columns:1fr}.final{grid-template-columns:1fr}.top h1{font-size:27px}.back{display:none}}
-</style></head><body><main>
-<div class="top"><img src="tour/pengu_q.webp" alt=""><div><h1>How to compete in Set 19</h1><p>From ranked ladder to the Tactician's Crown: the path, the dates and the links.</p></div><a class="back" href="index.html#esports">← Back to the calendar</a></div>
+:root{--bg:#0b0d0a;--pan:#0f110d;--ln:#1f231b;--ln2:#2b2f26;--mut:#8d8a7d;--txt:#cfcbbd;--sub:#a29e90;--bam:#8fd14f;--tri:#a48cf0;--reg:#e69138;--crown:#d58fb4;--gold:#f2b51c;--lock:#ff7a66}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--txt);font:500 15px/1.55 Inter,sans-serif}
+a{color:inherit}b{color:#fff}.cp{max-width:1200px;margin:0 auto;padding:28px 24px 72px}
+.cp-top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:28px}.cp-top img{width:52px;height:52px;border-radius:50%;box-shadow:0 0 0 2px var(--ln)}
+.cp-top h1{margin:0;font:700 32px/1.1 'Space Grotesk',Inter,sans-serif;color:#fff;letter-spacing:-.02em}.cp-top p{margin:0;font-size:14px;color:var(--mut)}
+.cp-back{margin-left:auto;padding:10px 16px;border-radius:999px;border:1px solid var(--ln2);font-size:13px;font-weight:700;text-decoration:none}.cp-back:hover{border-color:var(--bam);color:#fff}
+.cp-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-bottom:12px}
+.cp-kpi{padding:22px;border-radius:20px;background:color-mix(in srgb,var(--c) 7%,#0d0f0b);border:1px solid color-mix(in srgb,var(--c) 30%,#1f231b);display:flex;flex-direction:column}
+.cp-kpi small{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--c)}
+.cp-big{display:flex;align-items:baseline;gap:10px;margin-top:8px}.cp-big b{font:700 56px/1 'Space Grotesk',Inter,sans-serif;font-variant-numeric:tabular-nums}.cp-big span{font-size:14px;color:var(--sub)}
+.cp-kpi strong{display:block;margin-top:6px;color:#fff;font-weight:700}.cp-kpi .cp-d{font-size:13px;color:var(--mut)}
+.cp-bar{height:6px;border-radius:3px;background:#22301a;margin-top:14px}.cp-bar i{display:block;height:6px;border-radius:3px;background:var(--bam);width:0}
+.cp-reg{position:relative;margin-top:16px}.cp-reg summary{list-style:none;display:flex;align-items:center;justify-content:center;gap:8px;padding:12px;border-radius:12px;background:var(--bam);color:#0b0d0a;font-weight:800;cursor:pointer;user-select:none}
+.cp-reg summary::-webkit-details-marker{display:none}.cp-reg summary:hover{background:#a6e06a}.cp-reg summary::after{content:'';border:5px solid transparent;border-top:6px solid #0b0d0a;border-bottom:0;transition:transform .15s}.cp-reg[open] summary::after{transform:rotate(180deg)}
+.cp-reg div{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}.cp-reg div a{padding:10px 0;text-align:center;border-radius:10px;border:1px solid #3b5a26;background:#121a0d;font-size:12px;font-weight:800;letter-spacing:.06em;text-decoration:none;color:#fff}.cp-reg div a:hover{background:var(--bam);color:#0b0d0a}
+.cp-routes{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:40px}
+.cp-route{padding:26px;border-radius:20px}.cp-route h2{margin:0;font:700 20px 'Space Grotesk',Inter,sans-serif;color:#fff}.cp-rh{display:flex;align-items:center;gap:10px}.cp-rh img{width:30px;height:30px}.cp-rh em{margin-left:auto;font-style:normal;font-size:12px;color:var(--mut)}
+.cp-flow{display:flex;align-items:center;gap:6px;margin-top:20px}.cp-flow>span{color:#4a4f42;font-size:20px}
+.cp-node{flex:1 1 0;min-width:0;padding:14px 8px;border-radius:14px;text-align:center;background:color-mix(in srgb,var(--c) 10%,#0d0e0c);border:1px solid color-mix(in srgb,var(--c) 40%,#1f231b)}.cp-node img{width:30px;height:30px}.cp-node b{display:block;font-size:14px;font-weight:800}.cp-node span{font-size:12px;color:var(--mut)}
+.cp-ico{width:30px;height:30px;border-radius:8px;background:var(--reg);display:grid;place-items:center;color:#1d1004;font-weight:900}
+.cp-route p{margin:18px 0 0;font-size:14px;color:var(--sub)}.cp-route a.cp-more{display:inline-block;margin-top:14px;font-size:13px;font-weight:800;color:var(--reg);text-decoration:none}
+.cp-body{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start}
+.cp-nav{flex:1 1 220px;max-width:260px;padding:10px;border-radius:18px;background:var(--pan);border:1px solid var(--ln);position:sticky;top:16px}
+.cp-nav>div{padding:8px 12px 10px;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#6f6c61}
+.cp-nav a{display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:12px;text-decoration:none;color:#fff;font-size:14px;font-weight:700}.cp-nav a:hover{background:#151a11}
+.cp-nav a i{width:24px;height:24px;border-radius:50%;border:2px solid var(--c);display:grid;place-items:center;font-size:11px;font-style:normal;color:var(--c);flex:none}
+.cp-steps{flex:999 1 600px;min-width:0;display:flex;flex-direction:column;gap:14px}
+.cp-step{padding:24px 26px;border-radius:20px;background:var(--pan);border:1px solid var(--ln);scroll-margin-top:16px}
+.cp-step>small,.cp-s1 small{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--c)}
+.cp-step h2{margin:4px 0 6px;font:600 22px 'Space Grotesk',Inter,sans-serif;color:#fff}.cp-step p{margin:0 0 18px;font-size:14px;color:var(--sub)}
+.cp-s1{display:flex;flex-wrap:wrap;gap:16px;align-items:center}.cp-s1>div{flex:999 1 360px}.cp-s1 p{margin:0}
+.cp-ct{display:inline-flex;align-items:center;gap:10px;padding:11px 18px 11px 12px;border-radius:999px;background:#1d1a0d;border:1px solid var(--gold);color:#fff;font-weight:800;text-decoration:none}.cp-ct:hover{background:#2c2610}.cp-ct img{width:22px;height:22px}
+.cp-tw{overflow-x:auto}.cp-t{width:100%;min-width:560px;border-collapse:collapse;font-size:14px}
+.cp-t th{padding:0 0 10px;text-align:left;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#6f6c61}.cp-t th:last-child{text-align:right}
+.cp-t td{padding:14px 0;border-top:1px solid var(--ln)}.cp-t td>span{display:block;font-size:12px;color:var(--mut)}.cp-t td.cp-st span{display:inline;font-size:13px;color:var(--sub)}
+.cp-regs{text-align:right;white-space:nowrap}
+.cp-pill{display:inline-block;margin-left:4px;padding:7px 12px;border-radius:99px;border:1px solid var(--ln2);color:var(--txt);font-size:12px;font-weight:800;text-decoration:none}.cp-pill:hover{background:var(--bam);border-color:var(--bam);color:#0b0d0a}
+.cp-row.open .cp-pill{border-color:#3b5a26;color:#fff}.cp-row.closed{opacity:.45}
+.cp-t td.cp-st span.cp-tag{display:inline-flex;align-items:center;gap:6px;padding:2px 9px;margin-right:6px;border-radius:99px;background:var(--bam);color:#0b0d0a;font-size:11px;font-weight:900;letter-spacing:.08em}.cp-tag::before{content:'';width:6px;height:6px;border-radius:50%;background:#0b0d0a;animation:cpP 1.4s infinite}
+@keyframes cpP{50%{opacity:.25}}
+.cp-bars{display:flex;flex-direction:column;gap:8px}.cp-bars>div{display:flex;align-items:center;gap:14px}
+.cp-bars>div>b{width:70px;flex:none;text-align:right;font:700 26px 'Space Grotesk',Inter,sans-serif}
+.cp-bars>div>span{min-height:38px;border-radius:10px;display:flex;align-items:center;padding:6px 14px;font-weight:800;font-size:13px}
+.cp-grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.cp-q{padding:16px;border-radius:14px;background:#191530}.cp-q.dim{background:#14131a;border:1px solid #2a2445}.cp-q div{font-size:12px;color:var(--sub)}.cp-q b{display:block;margin-top:4px;font:600 18px 'Space Grotesk',Inter,sans-serif}
+.cp-snaps{display:grid;grid-template-columns:repeat(8,minmax(64px,1fr));gap:6px;overflow-x:auto}
+.cp-snap{padding:10px 6px;border-radius:12px;background:#17150c;text-align:center}.cp-snap i{display:block;font-style:normal;font-size:11px;font-weight:900;color:var(--gold)}.cp-snap b{font-size:13px}
+.cp-snap.past{opacity:.4}.cp-snap.next{background:var(--gold)}.cp-snap.next i,.cp-snap.next b{color:#1a1405}
+.cp-final{padding:26px;border-radius:20px;background:#170f14;border:1px solid #5a3550;display:flex;gap:20px;align-items:center;flex-wrap:wrap}.cp-final img{width:64px;height:64px}.cp-final>div{flex:999 1 360px}.cp-final small{font-size:11px;font-weight:800;letter-spacing:.16em;color:var(--crown)}.cp-final p{margin:4px 0 0}
+.cp-note{margin:6px 0 0;font-size:12px;color:#77746a}
+@media (max-width:900px){.cp-nav{position:static;max-width:none;flex-basis:100%;display:flex;overflow-x:auto;gap:4px;padding:6px}.cp-nav>div{display:none}.cp-nav a{white-space:nowrap;flex:none}}
+@media (max-width:640px){.cp{padding:20px 14px 56px}.cp-top h1{font-size:25px}.cp-back{display:none}.cp-flow{flex-wrap:wrap}.cp-flow>span{display:none}.cp-node{flex:1 1 40%}
+ .cp-step,.cp-route{padding:20px 18px}.cp-big b{font-size:46px}.cp-bars>div>b{width:52px;font-size:21px}.cp-snaps{grid-template-columns:repeat(4,1fr)}
+ .cp-t{min-width:0}.cp-t thead{display:none}.cp-t tr{display:block;border-top:1px solid var(--ln);padding:12px 0}.cp-t td{display:block;border:0;padding:3px 0}.cp-regs{text-align:left}.cp-pill{margin:4px 4px 0 0}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cp-tag::before{animation:none}}
+</style></head><body><div class="cp">
 
-<div class="road">
- <div class="node" style="--c:#f2b51c"><img src="tour/competetft.webp" alt=""><b>CompeteTFT</b><span>Player card + registration</span></div><div class="arr"></div>
- <div class="node" style="--c:var(--tri)"><img src="tour/trials.webp" alt=""><b>Tactician's Trials</b><span>3 tournaments · 9 Jan – 7 Mar</span></div><div class="arr"></div>
- <div class="node" style="--c:var(--reg)"><img src="tour/regionals.webp" alt=""><b>Regional Finals</b><span>12 Mar – 21 Mar</span></div><div class="arr"></div>
- <div class="node" style="--c:var(--crown)"><img src="tour/crown.webp" alt=""><b>Tactician's Crown</b><span>2 Apr – 4 Apr</span></div>
- <div class="side"><b>Ladder route</b><i></i><span>Top ranked players qualify to Regional Finals straight from ranked snapshots</span></div>
+<header class="cp-top"><img src="tour/pengu_q.webp" alt=""><div><h1>How to compete in Set 19</h1><p>Your path from ranked ladder to the Tactician's Crown</p></div><a class="cp-back" href="index.html#esports">← Esports calendar</a></header>
+
+<div class="cp-kpis">
+ <div class="cp-kpi" id="kDead" style="--c:var(--bam)"><small>Next deadline</small><div class="cp-big"><b>–</b><span>days</span></div><strong></strong><span class="cp-d"></span><div class="cp-bar"><i></i></div>
+  <details class="cp-reg"><summary>Register now</summary><div></div></details></div>
+ <div class="cp-kpi" id="kLock" style="--c:var(--lock)"><small>Next rank lock</small><div class="cp-big"><b>–</b><span>days</span></div><strong></strong><span class="cp-d"></span></div>
+ <div class="cp-kpi" id="kSnap" style="--c:var(--gold)"><small>Next ladder snapshot</small><div class="cp-big"><b>–</b><span>days</span></div><strong></strong><span class="cp-d"></span></div>
 </div>
 
-<div class="steps">
- <section class="step" style="--c:#f2b51c"><div class="num">1</div><div><h2><small>Before anything</small>Make your CompeteTFT player card</h2>
-  <p>Register on <b>CompeteTFT</b> and create your player card. Every official tournament registration goes through it.</p>
-  <a class="cta" href="https://competetft.com/en-GB/" target="_blank" rel="noopener"><img src="tour/competetft.webp" alt="">Open CompeteTFT</a></div></section>
-
- <section class="step" style="--c:var(--tri)"><div class="num">2</div><div><h2><small>Registration</small>Sign up for the Trials when registration opens</h2>
-  <p>Each Trials tournament has its own registration per region. Sign up as soon as it opens.</p>
-  <div class="tbl"><div class="tr">
-  <div class="tn"><b>Trials #1</b><span>Tournament 9 Jan – 17 Jan</span></div>
-  <div class="ro" data-open="2026-12-07" data-close="2027-01-04" data-o="Mon 7 Dec" data-c="Mon 4 Jan"><small>Registration</small><b>Opens Mon 7 Dec</b><span>Closes Mon 4 Jan</span></div>
-  <div class="rbs"><a class="rb " href="https://competetft.com/en-GB/tournament/117507807342664474/overview" target="_blank" rel="noopener">EMEA</a><a class="rb " href="https://competetft.com/en-GB/tournament/117507791433341354/overview" target="_blank" rel="noopener">AMER</a><a class="rb " href="https://competetft.com/en-GB/tournament/117507796871869344/overview" target="_blank" rel="noopener">APAC</a></div></div><div class="tr">
-  <div class="tn"><b>Trials #2</b><span>Tournament 30 Jan – 14 Feb</span></div>
-  <div class="ro" data-open="2027-01-11" data-close="2027-01-25" data-o="Mon 11 Jan" data-c="Mon 25 Jan"><small>Registration</small><b>Opens Mon 11 Jan</b><span>Closes Mon 25 Jan</span></div>
-  <div class="rbs"><a class="rb " href="https://competetft.com/en-GB/tournament/117507928507088100/overview" target="_blank" rel="noopener">EMEA</a><a class="rb " href="https://competetft.com/en-GB/tournament/117507814261258221/overview" target="_blank" rel="noopener">AMER</a><a class="rb " href="https://competetft.com/en-GB/tournament/117507915536703731/overview" target="_blank" rel="noopener">APAC</a></div></div><div class="tr">
-  <div class="tn"><b>Trials #3</b><span>Tournament 27 Feb – 7 Mar</span></div>
-  <div class="ro" data-open="2027-02-01" data-close="2027-02-22" data-o="Mon 1 Feb" data-c="Mon 22 Feb"><small>Registration</small><b>Opens Mon 1 Feb</b><span>Closes Mon 22 Feb</span></div>
-  <div class="rbs"><a class="rb " href="https://competetft.com/en-GB/tournament/117507958020177167/overview" target="_blank" rel="noopener">EMEA</a><a class="rb " href="https://competetft.com/en-GB/tournament/117507947107623237/overview" target="_blank" rel="noopener">AMER</a><a class="rb " href="https://competetft.com/en-GB/tournament/117507952900088202/overview" target="_blank" rel="noopener">APAC</a></div></div></div></div></section>
-
- <section class="step" style="--c:#ff7a66"><div class="num">3</div><div><h2><small>Ranked ladder</small>Climb above the cutoff on rank lock day</h2>
-  <p>Your ladder position on <b>rank lock day</b> decides where you start in that Trials tournament.</p>
-  <div class="locks"><div class="lk"><b>Trials #1</b><span class="ld">Rank lock<em>Tue 5 Jan</em></span><span class="tdate">Tournament 9 Jan – 17 Jan</span></div><div class="lk"><b>Trials #2</b><span class="ld">Rank lock<em>Mon 25 Jan</em></span><span class="tdate">Tournament 30 Jan – 14 Feb</span></div><div class="lk"><b>Trials #3</b><span class="ld">Rank lock<em>Tue 23 Feb</em></span><span class="tdate">Tournament 27 Feb – 7 Mar</span></div></div>
-  <div class="facts"><div class="fact"><big>~60</big><span>best players across each region's servers qualify straight to <b>Week 2</b>, skipping Days 1 and 2.</span></div>
-  <div class="fact"><big>256</big><span>next best players in the region start the tournament on <b>Day 1</b>.</span></div>
-  <div class="fact"><big>~20</big><span>players usually get in from the <b>waitlist</b>. Missed the snapshot by a few spots? Check in on Day 1 anyway.</span></div></div></div></section>
-
- <section class="step" style="--c:var(--tri)"><div class="num">4</div><div><h2><small>Trials tournaments</small>Outplace the lobby and earn qualifier points</h2>
-  <p>Your placements at every Trials will earn you <b>qualifier points</b>, with your <b>best two out of three</b> results counting towards your Qualifier Point total. Consistently make it to the <b>final day</b> of competition to have a chance at making it to Regional Finals.</p>
-  <div class="facts"><div class="fact"><big>Top 4</big><span>in a single Trials go straight to <b>Regionals Week 1 (Day 1)</b>.</span></div>
-  <div class="fact"><big>~4</big><span>best on qualifier points also make <b>Regionals Week 1 (Day 1)</b>.</span></div>
-  <div class="fact"><big>5–8</big><span>on qualifier points make the <b>Play-In (Day 0)</b>.</span></div></div></div></section>
-
- <section class="step" style="--c:var(--reg)"><div class="num">5</div><div><h2><small>Ladder route</small>Qualify straight from ranked</h2>
-  <p>If you can hold a top spot on your server, you can qualify to the Regional Finals without the Trials. Each <b>regional snapshot</b> gives points by ladder position: <b>1st = 100, 2nd = 99</b> and so on down to 100th. Your <b>five best</b> snapshots are added up, and roughly the <b>top 12</b> per server (depending on the server) get through.</p>
-  <div class="snaps"><span class="sn"><i>#1</i>22 Dec</span><span class="sn"><i>#2</i>5 Jan</span><span class="sn"><i>#3</i>12 Jan</span><span class="sn"><i>#4</i>26 Jan</span><span class="sn"><i>#5</i>2 Feb</span><span class="sn"><i>#6</i>9 Feb</span><span class="sn"><i>#7</i>23 Feb</span><span class="sn"><i>#8</i>2 Mar</span></div></div></section>
+<div class="cp-routes">
+ <section class="cp-route" style="flex:3 1 520px;background:#100f17;border:1px solid #2a2445">
+  <div class="cp-rh"><img src="tour/trials.webp" alt=""><h2>Trials route</h2><em>Most players</em></div>
+  <div class="cp-flow">
+   <div class="cp-node" style="--c:var(--gold)"><img src="tour/competetft.webp" alt=""><b>CompeteTFT</b><span>Player card</span></div><span>›</span>
+   <div class="cp-node" style="--c:#7e5fd6"><img src="tour/trials.webp" alt=""><b>3 Trials</b><span>9 Jan – 7 Mar</span></div><span>›</span>
+   <div class="cp-node" style="--c:var(--reg)"><img src="tour/regionals.webp" alt=""><b>Regionals</b><span>12 Mar – 21 Mar</span></div><span>›</span>
+   <div class="cp-node" style="--c:var(--crown)"><img src="tour/crown.webp" alt=""><b>Crown</b><span>2 Apr – 4 Apr</span></div>
+  </div>
+ </section>
+ <section class="cp-route" style="flex:2 1 320px;background:#15110a;border:1px solid #4a3612">
+  <div class="cp-rh"><span class="cp-ico">↑</span><h2>Ladder route</h2><em>Top of ranked</em></div>
+  <p>Skip the Trials: your <b>five best</b> of 8 ranked snapshots decide it. Roughly the <b>top 12</b> per server go straight to <b>Regional Finals</b>.</p>
+  <a class="cp-more" href="#s5">How snapshots score →</a>
+ </section>
 </div>
 
-<div class="final"><img src="tour/crown.webp" alt=""><div><h2>The reward</h2>
- <p>Reaching <b>Regionals Week 2</b> earns a spot in <b>Tier 1</b>: next set's Pro Circuit, among the top 32 players. Finish even higher at Regionals and you can qualify for the <b>Tactician's Crown</b>, TFT's international championship.</p></div>
- <img src="tour/regionals.webp" alt=""></div>
-<p class="note">Numbers marked ~ are approximate and can vary by region and server. Check CompeteTFT for the official rules of each event.</p>
-</main>
-<script>/* registration status is worked out in the visitor's browser, so it flips to OPEN / CLOSED on the right day */
-(function(){var t=new Date();t=new Date(t.getFullYear(),t.getMonth(),t.getDate());
-document.querySelectorAll('.ro[data-open]').forEach(function(el){var p=function(s){var a=s.split('-');return new Date(+a[0],+a[1]-1,+a[2]);},o=p(el.dataset.open),c=p(el.dataset.close),b=el.querySelector('b'),sp=el.querySelector('span');
- if(t<o){b.textContent='Opens '+el.dataset.o;sp.textContent='Closes '+el.dataset.c;}
- else if(t<=c){el.classList.add('open');b.textContent='Open';var n=Math.round((c-t)/864e5);sp.textContent=n===0?'Closes today':'Closes '+el.dataset.c+' · '+n+' day'+(n===1?'':'s')+' left';}
- else{el.classList.add('closed');el.closest('.tr').classList.add('closed');b.textContent='Closed';sp.textContent='Closed '+el.dataset.c;}});})();
+<div class="cp-body">
+ <nav class="cp-nav" aria-label="Steps"><div>Your checklist</div>
+  <a href="#s1" style="--c:var(--gold)"><i>1</i>Player card</a>
+  <a href="#s2" style="--c:var(--tri)"><i>2</i>Register for Trials</a>
+  <a href="#s3" style="--c:var(--lock)"><i>3</i>Rank lock day</a>
+  <a href="#s4" style="--c:var(--tri)"><i>4</i>Qualifier points</a>
+  <a href="#s5" style="--c:var(--reg)"><i>5</i>Ladder route</a>
+ </nav>
+ <div class="cp-steps">
+  <section class="cp-step cp-s1" id="s1" style="--c:var(--gold)"><div><small>Step 1 · Before anything</small><h2>Make your CompeteTFT player card</h2><p>Every official tournament registration goes through it.</p></div>
+   <a class="cp-ct" href="https://competetft.com/en-GB/" target="_blank" rel="noopener"><img src="tour/competetft.webp" alt="">Open CompeteTFT</a></section>
+
+  <section class="cp-step" id="s2" style="--c:var(--tri)"><small>Step 2 · Registration</small><h2>Sign up for each Trials when registration opens</h2><p>One registration per tournament, per region. Sign up as soon as it opens.</p>
+   <div class="cp-tw"><table class="cp-t"><thead><tr><th>Tournament</th><th>Registration</th><th>Region</th></tr></thead><tbody><tr class="cp-row" data-open="2026-12-07" data-close="2027-01-04" data-o="Mon 7 Dec" data-c="Mon 4 Jan">
+ <td><b>Trials #1</b><span>9 Jan – 17 Jan</span></td>
+ <td class="cp-st"><span>Mon 7 Dec → Mon 4 Jan</span></td>
+ <td class="cp-regs"><a class="cp-pill" href="https://competetft.com/en-GB/tournament/117507807342664474/overview" target="_blank" rel="noopener">EMEA</a><a class="cp-pill" href="https://competetft.com/en-GB/tournament/117507791433341354/overview" target="_blank" rel="noopener">AMER</a><a class="cp-pill" href="https://competetft.com/en-GB/tournament/117507796871869344/overview" target="_blank" rel="noopener">APAC</a></td></tr><tr class="cp-row" data-open="2027-01-11" data-close="2027-01-25" data-o="Mon 11 Jan" data-c="Mon 25 Jan">
+ <td><b>Trials #2</b><span>30 Jan – 14 Feb</span></td>
+ <td class="cp-st"><span>Mon 11 Jan → Mon 25 Jan</span></td>
+ <td class="cp-regs"><a class="cp-pill" href="https://competetft.com/en-GB/tournament/117507928507088100/overview" target="_blank" rel="noopener">EMEA</a><a class="cp-pill" href="https://competetft.com/en-GB/tournament/117507814261258221/overview" target="_blank" rel="noopener">AMER</a><a class="cp-pill" href="https://competetft.com/en-GB/tournament/117507915536703731/overview" target="_blank" rel="noopener">APAC</a></td></tr><tr class="cp-row" data-open="2027-02-01" data-close="2027-02-22" data-o="Mon 1 Feb" data-c="Mon 22 Feb">
+ <td><b>Trials #3</b><span>27 Feb – 7 Mar</span></td>
+ <td class="cp-st"><span>Mon 1 Feb → Mon 22 Feb</span></td>
+ <td class="cp-regs"><a class="cp-pill" href="https://competetft.com/en-GB/tournament/117507958020177167/overview" target="_blank" rel="noopener">EMEA</a><a class="cp-pill" href="https://competetft.com/en-GB/tournament/117507947107623237/overview" target="_blank" rel="noopener">AMER</a><a class="cp-pill" href="https://competetft.com/en-GB/tournament/117507952900088202/overview" target="_blank" rel="noopener">APAC</a></td></tr></tbody></table></div></section>
+
+  <section class="cp-step" id="s3" style="--c:#ff9a8a"><small>Step 3 · Ranked ladder</small><h2>Be above the cutoff on rank lock day</h2><p>Your ladder position that day sets where you start in that Trials. Rank locks: <b>Tue 5 Jan</b>, <b>Mon 25 Jan</b> and <b>Tue 23 Feb</b>.</p>
+   <div class="cp-bars">
+    <div><b>~60</b><span style="background:var(--lock);color:#200a06;width:30%;min-width:170px">Straight to Week 2</span></div>
+    <div><b>256</b><span style="background:#3a2420;color:#fff;flex:1">Start on Day 1</span></div>
+    <div><b>~20</b><span style="border:1px dashed #5a3a33;color:var(--txt);font-weight:700;width:22%;min-width:220px">From the waitlist · check in anyway</span></div>
+   </div></section>
+
+  <section class="cp-step" id="s4" style="--c:var(--tri)"><small>Step 4 · Trials tournaments</small><h2>Earn qualifier points</h2><p>Your <b>best two of three</b> Trials count towards your qualifier points. Reaching the <b>final day</b> consistently is what gets you to Regionals.</p>
+   <div class="cp-grid3">
+    <div class="cp-q"><div>Top 4 in a single Trials</div><b>Regionals Week 1 · Day 1</b></div>
+    <div class="cp-q"><div>~4 best on qualifier points</div><b>Regionals Week 1 · Day 1</b></div>
+    <div class="cp-q dim"><div>5th – 8th on qualifier points</div><b>Play-In · Day 0</b></div>
+   </div></section>
+
+  <section class="cp-step" id="s5" style="--c:var(--reg)"><small>Step 5 · Ladder route</small><h2>Qualify straight from ranked</h2><p>Each regional snapshot scores your server rank: <b>1st = 100, 2nd = 99</b>, down to 100th. Your <b>five best</b> add up, and roughly the <b>top 12</b> per server (depending on the server) qualify.</p>
+   <div class="cp-snaps"><div class="cp-snap" data-d="2026-12-22"><i>#1</i><b>22 Dec</b></div><div class="cp-snap" data-d="2027-01-05"><i>#2</i><b>5 Jan</b></div><div class="cp-snap" data-d="2027-01-12"><i>#3</i><b>12 Jan</b></div><div class="cp-snap" data-d="2027-01-26"><i>#4</i><b>26 Jan</b></div><div class="cp-snap" data-d="2027-02-02"><i>#5</i><b>2 Feb</b></div><div class="cp-snap" data-d="2027-02-09"><i>#6</i><b>9 Feb</b></div><div class="cp-snap" data-d="2027-02-23"><i>#7</i><b>23 Feb</b></div><div class="cp-snap" data-d="2027-03-02"><i>#8</i><b>2 Mar</b></div></div></section>
+
+  <section class="cp-final"><img src="tour/crown.webp" alt=""><div><small>THE REWARD</small><p>Reaching <b>Regionals Week 2</b> earns a spot in <b>Tier 1</b>: next set's Pro Circuit, among the top 32 players. Finish higher and you qualify for the <b>Tactician's Crown</b>, TFT's international championship.</p></div></section>
+  <p class="cp-note">Numbers marked ~ are approximate and can vary by region and server. Check CompeteTFT for the official rules of each event.</p>
+ </div>
+</div>
+</div>
+<script>/* countdowns and registration status are worked out in the visitor's browser, so they stay right every day */
+(function(){var REG=[{"n": "Trials #1", "o": "2026-12-07", "c": "2027-01-04", "of": "Mon 7 Dec", "cf": "Mon 4 Jan", "l": ["https://competetft.com/en-GB/tournament/117507807342664474/overview", "https://competetft.com/en-GB/tournament/117507791433341354/overview", "https://competetft.com/en-GB/tournament/117507796871869344/overview"]}, {"n": "Trials #2", "o": "2027-01-11", "c": "2027-01-25", "of": "Mon 11 Jan", "cf": "Mon 25 Jan", "l": ["https://competetft.com/en-GB/tournament/117507928507088100/overview", "https://competetft.com/en-GB/tournament/117507814261258221/overview", "https://competetft.com/en-GB/tournament/117507915536703731/overview"]}, {"n": "Trials #3", "o": "2027-02-01", "c": "2027-02-22", "of": "Mon 1 Feb", "cf": "Mon 22 Feb", "l": ["https://competetft.com/en-GB/tournament/117507958020177167/overview", "https://competetft.com/en-GB/tournament/117507947107623237/overview", "https://competetft.com/en-GB/tournament/117507952900088202/overview"]}],LOCK=[{"n": "Trials #1", "d": "2027-01-05", "f": "Tue 5 Jan"}, {"n": "Trials #2", "d": "2027-01-25", "f": "Mon 25 Jan"}, {"n": "Trials #3", "d": "2027-02-23", "f": "Tue 23 Feb"}],SNAP=[{"d": "2026-12-22", "f": "Tue 22 Dec"}, {"d": "2027-01-05", "f": "Tue 5 Jan"}, {"d": "2027-01-12", "f": "Tue 12 Jan"}, {"d": "2027-01-26", "f": "Tue 26 Jan"}, {"d": "2027-02-02", "f": "Tue 2 Feb"}, {"d": "2027-02-09", "f": "Tue 9 Feb"}, {"d": "2027-02-23", "f": "Tue 23 Feb"}, {"d": "2027-03-02", "f": "Tue 2 Mar"}],RF={"d": "2027-03-12", "f": "Fri 12 Mar"},R=['EMEA','AMER','APAC'];
+var t=new Date();t=new Date(t.getFullYear(),t.getMonth(),t.getDate());
+var p=function(s){var a=s.split('-');return new Date(+a[0],+a[1]-1,+a[2]);},dd=function(s){return Math.round((p(s)-t)/864e5);};
+function card(id,n,title,date){var k=document.getElementById(id);
+ if(n==null){k.style.display='none';return;}
+ k.querySelector('.cp-big b').textContent=n;k.querySelector('.cp-big span').textContent=n===0?'today':(n===1?'day':'days');
+ k.querySelector('strong').textContent=title;k.querySelector('.cp-d').textContent=date;}
+/* 1 · next deadline: an open registration closing, else the next one opening, else Regional Finals */
+var open=REG.filter(function(r){return dd(r.o)<=0&&dd(r.c)>=0;})[0],next=REG.filter(function(r){return dd(r.o)>0;})[0],k=document.getElementById('kDead'),bar=k.querySelector('.cp-bar'),reg=k.querySelector('.cp-reg'),tr=open||next;
+if(open){card('kDead',dd(open.c),open.n+' registration closes',open.cf);var tot=(p(open.c)-p(open.o))/864e5||1;bar.firstChild.style.width=Math.min(100,Math.max(4,100*(tot-dd(open.c))/tot))+'%';}
+else if(next){card('kDead',dd(next.o),next.n+' registration opens',next.of+' · closes '+next.cf);bar.style.display='none';}
+else if(RF&&dd(RF.d)>=0){card('kDead',dd(RF.d),'Regional Finals start',RF.f);bar.style.display='none';}
+else card('kDead',null);
+if(tr){reg.querySelector('summary').textContent=(open?'Register for ':'Pre-register: ')+tr.n;reg.querySelector('div').innerHTML=tr.l.map(function(u,i){return '<a href="'+u+'" target="_blank" rel="noopener">'+R[i]+'</a>';}).join('');}
+else reg.style.display='none';
+document.addEventListener('click',function(e){if(reg.open&&!reg.contains(e.target))reg.open=false;});
+/* 2 · next rank lock, 3 · next snapshot */
+var l=LOCK.filter(function(x){return dd(x.d)>=0;})[0];l?card('kLock',dd(l.d),'Ladder position for '+l.n,l.f):card('kLock',null);
+var si=-1;SNAP.some(function(x,i){if(dd(x.d)>=0){si=i;return true;}});
+si>=0?card('kSnap',dd(SNAP[si].d),'Snapshot #'+(si+1)+' of '+SNAP.length,SNAP[si].f):card('kSnap',null);
+document.querySelectorAll('.cp-snap').forEach(function(el,i){if(dd(el.dataset.d)<0)el.classList.add('past');else if(i===si)el.classList.add('next');});
+/* registration table */
+document.querySelectorAll('.cp-row').forEach(function(el){var s=el.querySelector('.cp-st'),o=dd(el.dataset.open),c=dd(el.dataset.close);
+ if(o>0)s.innerHTML='<span>Opens '+el.dataset.o+' · closes '+el.dataset.c+'</span>';
+ else if(c>=0){el.classList.add('open');s.innerHTML='<span class="cp-tag">OPEN</span><span>'+(c===0?'closes today':'until '+el.dataset.c+' · '+c+' day'+(c===1?'':'s')+' left')+'</span>';}
+ else{el.classList.add('closed');s.innerHTML='<span>Closed '+el.dataset.c+'</span>';}});
+})();
 </script></body></html>
