@@ -240,10 +240,40 @@ html.emb .lx-side{position:relative;top:0;will-change:transform}
 .mq0{color:#7d8476;font-size:12px;margin:2px 0}
 @media(min-width:760px){.dM .mq{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:759px){.mug.mqw{grid-template-columns:minmax(0,1fr)!important;gap:14px}.mq{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px}.mq .mqi,.mq .mqi .ic{width:44px!important;height:44px!important}.mq .mqv{font-size:18px}}
+/*kpic*/.kpis{display:inline-flex;flex-wrap:wrap;max-width:100%;gap:0;margin-bottom:12px;background:var(--pan);border:2px solid var(--ln)}
+.kpi{background:none;border:0;border-right:1px solid var(--ln);padding:7px 16px;display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+.kpi:last-child{border-right:0}
+.kpi:nth-child(n+2){display:none}
+.kpr{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}.kpr .kpis{margin:0}.kpr .otb{margin-left:auto}
+.kpi big{display:inline;font-size:19px;line-height:1.2}
+.kpi span{font-size:10.5px}
+.kpi small{display:inline;margin:0;font-size:11.5px}
+@media(max-width:640px){.kpi{padding:6px 10px;gap:6px}.kpi small{display:none}.kpi big{font-size:17px}}
+/*ldmob*/.subi{display:none}
+.top #sub{display:none}.top{margin-bottom:14px}
+.ksub{flex:1;min-width:0;margin:0;font-size:13px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ksub b{color:var(--txt)}
+@media(max-width:640px){
+.top{gap:8px;margin-bottom:12px;flex-wrap:nowrap;align-items:flex-start;position:relative}
+.top h1{font-size:21px;line-height:1.15}
+.top>div{flex:1;min-width:0}
+.top #sub{display:none}
+.subi{display:inline-grid;place-items:center;width:22px;height:22px;margin-left:6px;vertical-align:2px;border:2px solid #3a4430;border-radius:50%;background:none;color:var(--bam);font:900 12px/1 Inter,sans-serif;cursor:pointer;padding:0}
+.subi[aria-expanded=true]{background:#18240f;border-color:var(--bam)}
+.subp{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:30;background:#0e110c;border:2px solid #3a4430;box-shadow:0 12px 30px #000a;padding:10px 12px;font-size:13px;color:var(--mut)}
+.subp b{color:var(--txt)}
+.back{font-size:0;padding:6px 10px;letter-spacing:0}.back::before{content:'←';font-size:16px}
+.kpr{gap:8px;margin-bottom:8px;flex-wrap:nowrap}.ksub{display:none}
+.kpi{padding:5px 9px;gap:6px}.kpi span{display:none}.kpi big{font-size:16px}.kpi big::after{content:' games';font:700 11px Inter,sans-serif;color:var(--mut)}
+.kpr .otb{padding:7px 11px;font-size:11.5px;gap:6px;letter-spacing:.06em;white-space:nowrap}.kpr .otb svg{width:16px;height:16px}
+.bar{gap:6px;margin-bottom:8px}
+.seg button,#vt button{padding:6px 8px!important;font-size:11px!important;letter-spacing:.04em;white-space:nowrap}
+#vt{gap:6px}#vt button.cht{padding:6px 10px!important;gap:6px!important;box-shadow:0 0 0 2px rgba(143,209,79,.25)!important}#vt button.cht svg{width:14px!important;height:14px!important}
+.fxnote{font-size:11.5px;margin:4px 0 8px}
+}
 </style></head><body><main>
-<div class="top"><div><h1>Ladder Stats · Patch 19.2 · Master+ lobbies</h1><p id="sub"></p></div><a class="back" href="index.html">← Back to the tier list</a></div>
-<section class="kpis" id="kpis"></section>
-<div class="bar vtb"><div class="seg" id="vt"><button class="on" data-v="c">Comp stats</button><button data-v="w" hidden>Win share</button><button data-v="g" class="cht"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/><circle cx="19" cy="6" r="1.2" fill="currentColor"/></svg>Charts</button></div><div class="seg" id="reg"><button class="on" data-r="all">All</button><button data-r="EUW">EUW</button><button data-r="NA">NA</button><button data-r="VN">VN</button><button data-r="KR">KR</button></div><div class="seg" id="rkf"><button class="on" data-k="all">All</button><button data-k="M">Master</button><button data-k="GM">GM+</button></div><div class="seg" id="tw"><button data-w="all">Whole patch</button><button data-w="7d">7 days</button><button class="on" data-w="3d">3 days</button><button data-w="24h">24 hours</button></div><button class="otb" id="otb" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="13" r="8"/><circle cx="11" cy="13" r="4.5"/><circle cx="11" cy="13" r="1.2" fill="currentColor"/><path d="M11 13l8.5-8.5"/><path d="M16.5 4.5h3v3"/></svg>One-tricks</button></div>
+<div class="top"><div><h1>Ladder Stats · Patch 19.2 · Master+ lobbies<button class="subi" id="subi" type="button" aria-label="About this data" aria-expanded="false">i</button></h1><p id="sub"></p></div><a class="back" href="index.html">← Back to the tier list</a></div>
+<div class="kpr"><section class="kpis" id="kpis"></section><button class="otb" id="otb" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="13" r="8"/><circle cx="11" cy="13" r="4.5"/><circle cx="11" cy="13" r="1.2" fill="currentColor"/><path d="M11 13l8.5-8.5"/><path d="M16.5 4.5h3v3"/></svg>One-tricks</button></div>
+<div class="bar vtb"><div class="seg" id="vt"><button class="on" data-v="c">Comp stats</button><button data-v="w" hidden>Win share</button><button data-v="g" class="cht"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/><circle cx="19" cy="6" r="1.2" fill="currentColor"/></svg>Charts</button></div><div class="seg" id="reg"><button class="on" data-r="all">All</button><button data-r="EUW">EUW</button><button data-r="NA">NA</button><button data-r="VN">VN</button><button data-r="KR">KR</button></div><div class="seg" id="rkf"><button class="on" data-k="all">All</button><button data-k="M">Master</button><button data-k="GM">GM+</button></div><div class="seg" id="tw"><button data-w="all">Whole patch</button><button data-w="7d">7 days</button><button class="on" data-w="3d">3 days</button><button data-w="24h">24 hours</button></div></div>
 <div id="lC">
 <p class="fxnote" id="fxnote"></p>
 <section class="cards" id="cards"></section>
@@ -491,4 +521,12 @@ if(EMB){document.documentElement.classList.add('emb');let vt=0;
  window.ldStick=stick;
  const n0=decodeURIComponent((location.hash.match(/c=([^&]*)/)||[])[1]||'');if(n0)setTimeout(()=>openComp(n0),0);}
 try{const s=JSON.parse(localStorage.getItem('bamboo.seen')||'{}')||{};s.ladder="2026-12-18|Ladder Stats now cover whole lobbies";localStorage.setItem('bamboo.seen',JSON.stringify(s));}catch(e){}
+/*ldmobjs*/{const b=document.getElementById('subi'),s=document.getElementById('sub');
+ {const k=document.querySelector('.kpr .kpis');if(k&&s){const q=document.createElement('p');q.className='ksub';q.title=(s.querySelector('.upd')||s).textContent;
+  q.innerHTML=`<span class="upd">Updated ${esc(ago(D.meta.updated))}</span>`;k.after(q);}}
+ if(b&&s){let p=null;
+ const close=()=>{if(p){p.remove();p=null;b.setAttribute('aria-expanded','false')}};
+ b.addEventListener('click',e=>{e.stopPropagation();if(p)return close();p=document.createElement('div');p.className='subp';p.innerHTML=(s.querySelector('.upd')||s).outerHTML;b.closest('.top').appendChild(p);b.setAttribute('aria-expanded','true')});
+ document.addEventListener('click',e=>{if(p&&!p.contains(e.target))close()});}}
+/*ldmobjs-end*/
 </script></body></html>
