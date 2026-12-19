@@ -3365,7 +3365,7 @@ function dxDetail(){
   if(!u){el.innerHTML='';return;}
   const hf=dxIsH(u.n),H=hf?u.X.hero:null,c=CC[u.c],X=u.X,st=(H&&H.st)||X.st||{},L=(()=>{const l=DXL()[u.n];return hf&&l&&l.h?Object.assign({hero:1},l.h):l;})(),I=dxRowOf(u.n)||{},role=(H&&H.role)||I.role||u.A.r||'',idx=all.slice().sort((a,b)=>a.c-b.c||a.n.localeCompare(b.n)).indexOf(u)+1;
   const tot=(D.lws&&D.lws.tot&&D.lws.tot.g)||0;
-  const traits=(u.A.t||[]).filter(t=>!(H&&H.tr)||H.tr.includes(t[0])).map(t=>`<span class="dx-trc" tabindex="0" data-tip="${esc(t[0])}"><span class="ic s28" style="${pos(t[1])}"></span>${esc(t[0])}</span>`).join('');
+  const traits=(u.A.t||[]).filter(t=>!(H&&H.tr)||H.tr.includes(t[0])).map(t=>`<span class="dx-trc" tabindex="0" data-tip="${esc(t[0])}|Trait" data-ico="${t[1]??''}"><span class="ic s28" style="${pos(t[1])}"></span>${esc(t[0])}</span>`).join('');
   const sq=(k,lab,v,key)=>`<div style="${key?dxRC(dxRank(key,st[key])):''}"><b>${v==null?'—':v}</b><small>${lab}</small></div>`;
   const sm=/tank/i.test(role)?[['HP',st.hp,'hp'],['ARM',st.ar,'ar'],['MR',st.mr,'mr']]:/^magic/i.test(role)?[['HP',st.hp,'hp'],['AP',st.ap,''],['AS',st.as,'as']]:[['HP',st.hp,'hp'],['AD',st.ad,'ad'],['AS',st.as,'as']];
   const fsum=`<span class="dx-fsum">${sm.map(x=>`<span style="${x[2]?dxRC(dxRank(x[2],st[x[2]])):''}"><b>${x[1]==null?'—':x[1]}</b>${x[0]}</span>`).join('')}</span>`;
@@ -3419,7 +3419,7 @@ document.getElementById('dexv').addEventListener('click',e=>{
   if(e.target.closest('[data-dxclear]')){dxQ='';document.getElementById('dxq').value='';dxList();return;}
   if(e.target.closest('.dx-fh')){dxShut=!dxShut;try{localStorage.setItem('bamboo.dexstats',dxShut?'0':'1');}catch(x){}const f=document.getElementById('dxfifa');f.classList.toggle('shut',dxShut);f.querySelector('.dx-fh').setAttribute('aria-expanded',String(!dxShut));}});
 document.getElementById('dexv').addEventListener('pointerover',e=>{const r=e.target.closest('[data-dxu]');if(r)dxPre(r.dataset.dxu);});
-{const dv=document.getElementById('dexv'),ae=e=>e.target.closest&&e.target.closest('.dx-il[data-au] [data-tip]');/*abx-dex*/dv.addEventListener('pointerover',e=>{const el=ae(e);if(el&&e.pointerType!=='touch')show(el);});dv.addEventListener('pointerout',e=>{const el=ae(e);if(el&&!el.contains(e.relatedTarget)&&e.pointerType!=='touch')hide();});dv.addEventListener('click',e=>{const el=ae(e);if(!el)return;cur===el&&Date.now()-tipT>450?hide():show(el);});}
+{const dv=document.getElementById('dexv'),ae=e=>e.target.closest&&e.target.closest('.dx-il[data-au] [data-tip],.dx-trc[data-tip]');/*abx-dex*//*dxtrt*/dv.addEventListener('pointerover',e=>{const el=ae(e);if(el&&e.pointerType!=='touch')show(el);});dv.addEventListener('pointerout',e=>{const el=ae(e);if(el&&!el.contains(e.relatedTarget)&&e.pointerType!=='touch')hide();});dv.addEventListener('click',e=>{const el=ae(e);if(!el)return;cur===el&&Date.now()-tipT>450?hide():show(el);});}
 document.getElementById('dexv').addEventListener('focusin',e=>{const r=e.target.closest('[data-dxu]');if(r)dxPre(r.dataset.dxu);});
 DXPH.addEventListener('change',()=>{if(costsFromHash().length){dxMode(dxOn,false);if(!DXPH.matches&&dxOn&&costsFromHash().length>1)location.hash=VH(String(dxCost));requestAnimationFrame(refit2);}});
 document.getElementById('dexv').addEventListener('input',e=>{if(e.target.id==='dxq'){dxQ=e.target.value;dxList();}});
