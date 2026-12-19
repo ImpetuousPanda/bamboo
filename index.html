@@ -2879,10 +2879,11 @@ const apArtFor=u=>D.artp.a.map(a=>[a,a.us.find(x=>x.u===u)]).filter(x=>x[1]).sor
 function apByComp(){const P=D.artp,chip=t=>`<span class="ap-tchip" style="--tc:${AP_TC[t]}">${t}</span>`;
   const uI=u=>{const A=P.au[u];return `<span class="ap-u" tabindex="0" data-apu="${esc(u)}" style="--k:${CC[A[0][2]]||'#777'}"><span class="ic" style="${pos(A[0][1])}"></span></span>`;};
   const ai=(a,t,u)=>`<button type="button" class="ai" data-apa="${esc(a.n)}" data-apfor="${esc(u||'')}" style="--tc:${AP_TC[t]}">${apIc(a.ic,'sm')}<small>${t}</small></button>`;
-  const cell=u=>u&&P.au[u]&&apArtFor(u).length?`<span class="bc-u">${uI(u)}<em>${esc(u)}</em></span>${apArtFor(u).slice(0,3).map(([a,x])=>ai(a,x.tt,u)).join('')}`:'<span class="bc-none">–</span>';
+  const apTk=(u,tk)=>{const L=apArtFor(u);if(!tk)return L;const t=L.filter(([a,x])=>x.k==='Tank');return t.length?t:L;};/*aptank*/
+  const cell=(u,tk)=>u&&P.au[u]&&apTk(u,tk).length?`<span class="bc-u">${uI(u)}<em>${esc(u)}</em></span>${apTk(u,tk).slice(0,3).map(([a,x])=>ai(a,x.tt,u)).join('')}`:'<span class="bc-none">–</span>';
   const cs=D.comps.filter(c=>['S','A','B'].includes(c.t)&&c.c&&(P.au[c.c[0]]||(c.tk&&P.au[c.tk[0]])));
   return `<section class="ap-card"><h2 class="ap-title">Artifacts by comp</h2><p class="ap-sub">For every S, A and B tier comp: the carry and the tank, with their best artifacts and the tier ImpetuousPanda gives each on that unit. Hover an artifact for ladder stats, click it to open it.</p>
-    <div class="bc"><div class="bh">Comp</div><div class="bh">Carry</div><div class="bh">Tank</div>${cs.map(c=>`<div class="bn">${chip(c.t)}<span class="ic bc-ci" style="${pos(c.c[1])}"></span><b>${esc(c.n)}</b></div><div>${cell(c.c[0])}</div><div>${cell(c.tk&&c.tk[0])}</div>`).join('')}</div></section>`;}
+    <div class="bc"><div class="bh">Comp</div><div class="bh">Carry</div><div class="bh">Tank</div>${cs.map(c=>`<div class="bn">${chip(c.t)}<span class="ic bc-ci" style="${pos(c.c[1])}"></span><b>${esc(c.n)}</b></div><div>${cell(c.c[0])}</div><div>${cell(c.tk&&c.tk[0],1)}</div>`).join('')}</div></section>`;}
 // ---- artifact Dex (desktop): list on the left, big artifact card + value map on the right (ImpetuousPanda 18 Dec)
 let adxSort='tier',adxQ='';
 const ADX_PH=matchMedia('(max-width:759px)');
