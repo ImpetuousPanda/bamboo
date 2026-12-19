@@ -16,7 +16,7 @@ a{color:#c9d2bf}a:hover{color:#fff}
 .kdx-comp[data-link=y]{cursor:pointer}
 @media (max-width:1180px){.kdx-cu{display:none!important}}
 .kdx-cv{flex:none;height:24px;padding:0 9px;border-radius:6px;border:1px solid #3d5a26;background:#131a11;color:#cfe8b8;font:800 11px Inter,sans-serif;cursor:pointer}.kdx-cv:hover{background:#8fd14f;color:#0b0d0a}.kdx-comp[data-link=y]:hover{filter:brightness(1.25)}.kdx-comp[data-link=y]:hover span[style*='font-size:16px']{text-decoration:underline}
-.kdx-nav span{cursor:pointer}.kdx-nav span:hover{color:#fff !important}
+@media (max-width:600px){.kdx-nav>span{flex:1;text-align:center;white-space:nowrap;padding:10px 4px!important;font-size:13px!important}}.kdx-nav span{cursor:pointer}.kdx-nav span:hover{color:#fff !important}
 .kdx-back{display:inline-block;margin:16px 28px 0;font:700 13px Inter,sans-serif;color:#a9b59c;text-decoration:none}
 .kdx-back:hover{color:#8fd14f}
 .kdx-load{padding:80px 20px;text-align:center;color:#8b947f;font-size:14px}
@@ -448,7 +448,7 @@ function paint() {
   build(document.getElementById('kdT' + (tab + 1)).content, vals, f);
   root.replaceChildren(f);
   root.querySelectorAll('nav[aria-label="Tournament sections"]').forEach(nv => { nv.classList.add('kdx-nav'); nv.setAttribute('role', 'tablist');
-    [...nv.children].forEach((s, i) => { s.setAttribute('role', 'tab'); s.tabIndex = 0; s.setAttribute('aria-selected', NAV[i] === tab);
+    [...nv.children].forEach((s, i) => { if (matchMedia('(max-width:600px)').matches) s.textContent = s.textContent.replace(' + player comps', '').replace('K/DA Cup stats', 'Cup stats'); s.setAttribute('role', 'tab'); s.tabIndex = 0; s.setAttribute('aria-selected', NAV[i] === tab);
       const ci = NAV[i]; const go = () => { const r = comp.state.reg || comp.props.region; show(ci, r); if (!EMBED) history.replaceState(null, '', '#' + HASH[ci]); };
       s.addEventListener('click', go); s.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } }); }); });
   postH();

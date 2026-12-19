@@ -1933,6 +1933,26 @@ html.cdx #v-comps>.bar>.dxbk:not([hidden]){display:flex!important}
 html.cdx #v-comps>.bar>.dxbk svg{color:var(--bam)}
 html.cdx #v-comps>.bar>.dxbk:hover{border-color:var(--bam);background:#1a2316;color:#fff}
 html.cdx #v-comps>.bar>.dxbk:focus-visible{outline:2px solid var(--bam);outline-offset:2px}
+
+/* phone nav icon rail (ImpetuousPanda 19 Dec) */
+.prl,.prt{display:none}
+@media (max-width:759px),(max-height:520px) and (max-width:1000px){
+ .brand{flex-wrap:wrap!important;border-bottom:0!important;gap:0 10px!important;padding-top:4px}
+ .brand header.top{display:none!important}
+ .prt{display:flex;order:1;flex:1;min-width:0;flex-direction:column;line-height:1.1}
+ .prt small{font:800 9.5px Inter,sans-serif;letter-spacing:.16em;color:var(--bam);text-transform:uppercase}
+ .prt b{font:800 19px 'Space Grotesk',Inter,sans-serif;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .prl{order:3;flex-basis:100%;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:2px;margin-top:10px;padding:4px;border-radius:16px;background:#10140d;border:1px solid #1f2a19}
+ .prl a{position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;padding:8px 0 6px;border-radius:12px;color:#8e9984;font:700 9.5px Inter,sans-serif;letter-spacing:-.01em;text-decoration:none;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+ .prl a[aria-current]{background:var(--bam);color:#0b0d0a}
+ .prl a:focus-visible{outline:2px solid #fff;outline-offset:-2px}
+ .prl i{width:22px;height:22px;display:grid;place-items:center;flex:none}
+ .prl i svg{width:20px!important;height:20px!important;display:block!important}
+ .prl a[aria-current] i svg[stroke=currentColor]{stroke:#0b0d0a}
+ .prl i .ic,.prl i .lic,.prl i .aic{width:22px!important;height:22px!important;display:inline-block!important}
+ .prl em{position:absolute;top:-5px;right:-2px;font:900 6.5px/1 Inter,sans-serif;font-style:normal;letter-spacing:.08em;color:#0b0d0a;background:var(--bam);padding:2px 3px 1px;border-radius:4px;box-shadow:0 0 0 2px #0b0d0a,0 0 10px rgba(143,209,79,.6)}
+}
+@media (max-width:360px){.prl a{font-size:8.5px}.prl i svg{width:18px!important;height:18px!important}}
 </style>
 <style>
 .mqw{display:grid;grid-template-columns:1fr 1fr;gap:18px}.mqw>div{min-width:0}
@@ -3764,6 +3784,27 @@ set(mode);})();
 </script>
 <script>/* Dex back button: same as pressing Compact */
 (()=>{const b=document.getElementById('dxbk');if(!b)return;b.addEventListener('click',()=>{const c=document.querySelector('.vmode button[data-vm="compact"]');if(c)c.click();scrollTo({top:0,behavior:'instant'});});})();
+</script>
+<script>/* phone nav icon rail */
+(()=>{const br=document.querySelector('.brand'),hd=document.querySelector('header.top');if(!br||!hd||document.querySelector('.prl'))return;
+const T=[['ban','Tierlist'],['ladb','Ladder'],['uib','Units'],['calb','Esports'],['patb','Patch'],['tipsb','Vault'],['colb','Collab'],['lootb','Loot'],['artb','Artifacts']];
+const t=document.createElement('div');t.className='prt';const k=document.querySelector('#ban .kick');
+t.innerHTML='<small></small><b></b>';t.firstChild.textContent=k?k.textContent.replace(/\s*-\s*Patch\s*/,' · '):'';
+const r=document.createElement('nav');r.className='prl';r.setAttribute('aria-label','Sections');
+const lg=br.querySelector('.lgw');(lg||br.firstChild).after(t);br.appendChild(r);
+let busy=0;
+function sync(){if(busy)return;busy=1;r.replaceChildren();let cur=null;
+ T.forEach(([id,sh])=>{const a=document.getElementById(id);if(!a||a.hidden)return;
+  const l=document.createElement('a');l.href=a.getAttribute('href');l.title=(a.textContent||sh).replace(/\s+/g,' ').trim();
+  const ic=a.querySelector('svg,.ic,.lic,.aic'),i=document.createElement('i');
+  if(ic){const c=ic.cloneNode(true);c.removeAttribute('id');if(c.tagName.toLowerCase()==='svg')c.removeAttribute('class');i.appendChild(c)}
+  l.append(i,sh);if(a.querySelector('.nbg:not([hidden])')){const e=document.createElement('em');e.textContent='NEW';l.appendChild(e)}
+  if(a.hasAttribute('aria-current')){l.setAttribute('aria-current','page');cur=a}
+  l.addEventListener('click',ev=>{ev.preventDefault();a.click()});r.appendChild(l)});
+ const h=cur&&(cur.querySelector('h1,.uit')||cur);t.lastChild.textContent=h?(h===cur?cur.textContent.replace(/NEW/g,''):h.textContent).replace(/\s+/g,' ').trim():'Meta Tierlist';
+ busy=0}
+sync();new MutationObserver(()=>{clearTimeout(sync.t);sync.t=setTimeout(sync,30)}).observe(hd,{subtree:true,childList:true,attributes:true,attributeFilter:['aria-current','hidden','style','class']});
+addEventListener('hashchange',()=>setTimeout(sync,50));})();
 </script>
 </body>
 </html>
