@@ -2714,7 +2714,7 @@ function cptBack(){const y=cptBackY;cptBackY=null;cptSet(true,false);requestAnim
 document.querySelectorAll('.vmode button[data-vm]').forEach(b=>b.addEventListener('click',()=>cptSet(b.dataset.vm==='compact',true)));
 (()=>{const box=document.getElementById('cpt');
   const open=card=>{const i=card.dataset.u;hide();
-    if(!XM()&&!DXPH.matches){cxQ='';const q=document.getElementById('cxq');if(q)q.value='';const t=CXT.find(t=>t[0]===cxTab);if(cxFav&&!favs.has(D.comps[i].n))cxFav=false;if(!cxFav&&(!t||!t[2].includes(D.comps[i].t)))cxTab='ALL';cxSel=+i;cxMode(true,false);cxAuto=true;scrollTo({top:0,behavior:'instant'});requestAnimationFrame(()=>{const r=document.querySelector(`#cxlist .cx-row[data-cxi="${i}"]`);if(r)r.scrollIntoView({block:'center'});});return;}
+    if(!XM()&&!DXPH.matches){cxQ='';const q=document.getElementById('cxq');if(q)q.value='';const t=CXT.find(t=>t[0]===cxTab);if(cxFav&&!favs.has(D.comps[i].n))cxFav=false;if(!cxFav&&(!t||!t[2].includes(D.comps[i].t)))cxTab='ALL';cxSel=+i;cxMode(true,false);cxAuto=true;scrollTo({top:0,behavior:'instant'});requestAnimationFrame(()=>{const r=document.querySelector(`#cxlist .cx-row[data-cxi="${i}"]`),L=document.getElementById('cxlist');if(r&&L)L.scrollTop+=r.getBoundingClientRect().top-L.getBoundingClientRect().top-(L.clientHeight-r.offsetHeight)/2;scrollTo({top:0,behavior:'instant'});});return;}
     if(D.xv&&D.xv[i]){if(XM()){openXVM(+i);return;}
       const y=scrollY;cptSet(false,false);toggleXV(i);cptBackY=y;
       requestAnimationFrame(()=>{const r=tbl.querySelector(`.row[data-i="${i}"]`);if(r){const top=r.getBoundingClientRect().top+scrollY-110;scrollTo({top,behavior:'instant'});}});return;}
