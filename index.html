@@ -856,6 +856,8 @@ footer{font-size:13px;color:var(--mut);margin-top:18px}
 .tpa{display:inline-flex;align-items:center;gap:4px;font:700 11px Inter,sans-serif;letter-spacing:0;text-transform:none;color:#8a877c;cursor:help}.tpa svg{flex:none}
 .tpx{font:500 15.5px/1.45 Inter,sans-serif;color:#e8e4d8}
 .tpx b,.dyk .t b{color:#d9a8ff;font-weight:800}
+.tpcp{display:inline-flex;align-items:center;gap:7px;margin-top:9px;padding:3px 10px 3px 3px;background:#0f1a18;border:1px solid #2a4a45;color:#bfeee6;font:800 12.5px Inter,sans-serif;text-decoration:none;max-width:100%}.tpcp:hover{border-color:#5fd3c4;color:#fff}
+.tpcp .ic{flex:none;width:22px!important;height:22px!important;border:1.5px solid #555;box-sizing:border-box}
 .tpu{flex:none;width:48px;height:48px;border:2px solid #3a3a3a;object-fit:cover;display:block}
 .tpu.ic{width:48px!important;height:48px!important;border-radius:0;position:relative;box-sizing:border-box}
 .tpu.tpw{border-color:transparent}.tpfr{position:absolute;inset:-2px;width:calc(100% + 4px)!important;height:calc(100% + 4px)!important}
@@ -3250,18 +3252,21 @@ const compItems=name=>{const c=D.comps.find(x=>x.n===name);if(!c)return null;
   const g2=c.un.map(u=>pick(u,'')).filter(Boolean),g3=c.fx.map(u=>pick(u,'FLEX')).filter(Boolean);
   return {c,groups:[g1,g2,g3].filter(g=>g.length),miss};};
 // ---- Tech Vault (sheet tab "Pro Tips": category, tip with *bold*, optional icon)
-const TCAT={Items:'#f1c232',Augments:'#b4a7d6',Units:'#c27ba0',Traits:'#6fa8dc',Encounters:'#e06666',Positioning:'#8fd14f',Gameplay:'#e69138',Economy:'#ffd966'};
+const TCAT={Comps:'#5fd3c4',Items:'#f1c232',Augments:'#b4a7d6',Units:'#c27ba0',Traits:'#6fa8dc',Encounters:'#e06666',Positioning:'#8fd14f',Gameplay:'#e69138',Economy:'#ffd966'};
 const TIPS=D.tips||[],BULB=`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg>`;
 const tmd=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\*([^*\s][^*]*?)\*/g,'<b>$1</b>');
 const tipIcon=(tp,cls)=>{const [,,k,n,kind,,m]=tp;if(k==null)return'';const bd=kind==='c'&&CC[m]?`border-color:${CC[m]}`:'';if(kind==='c'&&D.art&&D.art[n])return`<img class="${cls}" src="${D.art[n].f.replace(/^art\//,'art160/')}" alt="${esc(n)}" title="${esc(n)}" style="${bd}" loading="lazy">`;const fr=kind==='i'&&D.fr[m]!=null?`<span class="ic tpfr" style="${pos(D.fr[m])}"></span>`:'';return`<span class="${cls} ic${fr?' tpw':''}" style="${pos(k)};${bd}" title="${esc(n)}">${fr}</span>`;};
 const CLOCK='<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 7v5l3.2 2"/></svg>';
 const tipAgo=d=>{const h=Math.floor((Date.now()-Date.parse(d))/36e5);if(h<24){const n=Math.max(1,h);return n+' hour'+(n===1?'':'s')+' ago';}const n=Math.floor(h/24);return n+' day'+(n===1?'':'s')+' ago';};   // 1-23 hours, then days
 let tpBuilt=false;
-const buildTips=()=>{tpBuilt=true;const cats=Object.keys(TCAT).filter(c=>TIPS.some(t=>t[0]===c)).concat([...new Set(TIPS.map(t=>t[0]))].filter(c=>!TCAT[c]));
+const tInC=(t,c)=>!c||t[0]===c||(c==='Comps'&&!!t[7]);   // Comps chip: category Comps + every tip tied to a comp
+const tpComp=t=>{const c=t[7]&&D.comps.find(x=>x.n===t[7]);return c?`<a class="tpcp" href="#comps" data-cn="${esc(c.n)}" title="Open ${esc(c.n)}"><span class="ic" style="${pos(c.c[1])};border-color:${CC[c.c[2]]||'#555'}"></span>${esc(c.n)}</a>`:'';};
+const buildTips=()=>{tpBuilt=true;const cats=Object.keys(TCAT).filter(c=>TIPS.some(t=>tInC(t,c))).concat([...new Set(TIPS.map(t=>t[0]))].filter(c=>!TCAT[c]));
   document.getElementById('tpv').innerHTML=`<div class="tph"><div><div class="k">Set 19 · ${TIPS.length} tech</div><h2>The Tech Vault</h2></div><p>Learn new tech: short, practical tips to gain an edge</p></div>
-  <div class="tpf" role="group" aria-label="Filter tech"><button type="button" data-c="" aria-pressed="true">All<i>${TIPS.length}</i></button>${cats.map(c=>`<button type="button" data-c="${esc(c)}" aria-pressed="false">${esc(c)}<i>${TIPS.filter(t=>t[0]===c).length}</i></button>`).join('')}</div>
-  <div class="tpg">${TIPS.map((t,i)=>[t,i]).sort((a,b)=>(b[0][5]||'').localeCompare(a[0][5]||'')||a[1]-b[1]).map(([t],i)=>`<div class="tpc" data-c="${esc(t[0])}" style="--c:${TCAT[t[0]]||'#999'}"><div class="tpn">${i+1}</div><div class="tpb"><div class="tpt"><span>${esc(t[0])}</span>${t[5]?`<span class="tpa" title="Added ${esc(new Date(t[5]).toLocaleString())}">${CLOCK}${tipAgo(t[5])}</span>`:''}</div><div class="tpx">${tmd(t[1])}</div></div>${tipIcon(t,'tpu')}</div>`).join('')}</div>`;
-  document.querySelectorAll('#tpv .tpf button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#tpv .tpf button').forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelectorAll('#tpv .tpc').forEach(c=>c.hidden=!!b.dataset.c&&c.dataset.c!==b.dataset.c);}));};
+  <div class="tpf" role="group" aria-label="Filter tech"><button type="button" data-c="" aria-pressed="true">All<i>${TIPS.length}</i></button>${cats.map(c=>`<button type="button" data-c="${esc(c)}" aria-pressed="false">${esc(c)}<i>${TIPS.filter(t=>tInC(t,c)).length}</i></button>`).join('')}</div>
+  <div class="tpg">${TIPS.map((t,i)=>[t,i]).sort((a,b)=>(b[0][5]||'').localeCompare(a[0][5]||'')||a[1]-b[1]).map(([t],i)=>`<div class="tpc" data-c="${esc(t[0])}"${t[7]?' data-cp="1"':''} style="--c:${TCAT[t[0]]||'#999'}"><div class="tpn">${i+1}</div><div class="tpb"><div class="tpt"><span>${esc(t[0])}</span>${t[5]?`<span class="tpa" title="Added ${esc(new Date(t[5]).toLocaleString())}">${CLOCK}${tipAgo(t[5])}</span>`:''}</div><div class="tpx">${tmd(t[1])}</div>${tpComp(t)}</div>${tipIcon(t,'tpu')}</div>`).join('')}</div>`;
+  document.querySelectorAll('#tpv .tpf button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#tpv .tpf button').forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelectorAll('#tpv .tpc').forEach(c=>c.hidden=!!b.dataset.c&&c.dataset.c!==b.dataset.c&&!(b.dataset.c==='Comps'&&c.dataset.cp));}));
+  document.getElementById('tpv').addEventListener('click',e=>{const a=e.target.closest('.tpcp');if(!a)return;e.preventDefault();location.hash='comps';setTimeout(()=>{const q=document.getElementById('q');q.value=a.dataset.cn;q.dispatchEvent(new Event('input'));},0);});};
 // "Did you know?" under an opened comp: a random tip (not tied to the comp)
 const pickTip=(rel,not)=>{if(!TIPS.length)return -1;const pool=(rel.length&&Math.random()<.7?rel:TIPS.map((_,i)=>i)).filter(i=>i!==not);const p=pool.length?pool:TIPS.map((_,i)=>i);return p[Math.floor(Math.random()*p.length)];};
 const relTips=X=>{const j=JSON.stringify(X);return TIPS.map((t,i)=>t[3]&&j.includes('"'+t[3]+'"')?i:-1).filter(i=>i>=0);};
@@ -3697,7 +3702,7 @@ const xvHTML=i=>{const c=D.comps[i],X=D.xv[i];IIX=IIOF(c);
    <div class="xcol xbcol"><h4>Board</h4>${board}<div class="xtop" style="width:${7*XW+XW/2}px">${traits}${X.fx&&X.fx.length?`<div class="xfxb"><h4 class="xh4b">Flex units</h4><div class="xfx"><span class="xfl">Flex</span>${X.fx.map(u=>`<div class="xf1" data-tip="${esc(u[0])}" title="${esc(u[0])}">${xun(i,u)}</div>`).join('')}</div></div>`:''}</div>${ladBlock(c)}</div>
    <div class="xcol xaugs"><h4>Best augments</h4>${augs}${enc?`<h4 class="xh4b">Best encounters</h4>${enc}`:''}${muBlock(c)}</div>
    <div class="xcol xvars">${X.w?`<h4>When to play</h4>${plan(X.w)}`:''}${X.v.length?`<h4${X.w?' class="xh4b"':''}>Variations</h4>${vars}`:''}</div>
-   ${dykHTML(pickTip([],-1),[])}
+   ${(r=>dykHTML(pickTip(r,-1),r))(TIPS.map((t,k)=>t[7]===c.n?k:-1).filter(k=>k>=0))}
    <button class="xclose" type="button" aria-label="Close" title="Close (or double-click the comp name again)">✕</button></div>`;};
 var xvOpen=null,xvH=0;
 const closeXV=()=>{tbl.querySelectorAll('.row.xopen').forEach(r=>r.classList.remove('xopen'));tbl.querySelectorAll('.xsp').forEach(s=>s.remove());const el=document.getElementById('xv');if(el)el.remove();xvOpen=null;xvH=0;tbl.style.marginLeft=tbl.style.marginRight='';if(cptBackY!=null&&!cptHold)cptBack();};
