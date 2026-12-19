@@ -176,7 +176,7 @@ body.kdx-embed #kdx>div{padding:4px 0 8px !important;max-width:none !important}
 <section aria-label="Comps" style="border-radius:14px;background:#0f130d;border:1px solid #1f2a19;overflow:hidden">
 <div style="display:flex;align-items:baseline;gap:10px;padding:13px 16px;border-bottom:1px solid #1f2a19;flex-wrap:wrap"><h2 style="margin:0;font-size:16px;font-weight:900">K/DA Cup Comp Stats</h2><span style="font-size:12px;color:#8b947f">pick rate = players on it per lobby of 8 · click a comp to see every board</span></div>
 <div style="overflow-x:auto"><div class="kdx-ctw" style="min-width:980px">
-<div class="kdx-ch" style="display:grid;grid-template-columns:330px 60px 54px 60px 60px 130px 74px 1fr;gap:10px;padding:8px 16px;font-size:10px;font-weight:800;letter-spacing:.08em;color:#6d7566;text-transform:uppercase"><span>Comp</span><span>Games</span><span>Avg</span><span>Top 4%</span><span>Win %</span><span>Placements 1→8</span><span>Pick rate</span><span style="display:flex;gap:10px"><span style="min-width:150px">Best player on it</span><span class="kdx-cu">Core units · % of boards</span></span></div>
+<div class="kdx-ch" style="display:grid;grid-template-columns:330px 60px 54px 60px 60px 130px 74px 1fr;gap:10px;padding:8px 16px;font-size:10px;font-weight:800;letter-spacing:.08em;color:#6d7566;text-transform:uppercase"><span>Comp</span><span class="kdx-so" role="button" tabindex="0" aria-sort="{{so.g.as}}" title="Sort by Games" onClick="{{so.g.f}}" style="cursor:pointer;white-space:nowrap;color:{{so.g.c}}">Games<span style="font-size:9px;margin-left:3px">{{so.g.ar}}</span></span><span class="kdx-so" role="button" tabindex="0" aria-sort="{{so.a.as}}" title="Sort by Avg" onClick="{{so.a.f}}" style="cursor:pointer;white-space:nowrap;color:{{so.a.c}}">Avg<span style="font-size:9px;margin-left:3px">{{so.a.ar}}</span></span><span class="kdx-so" role="button" tabindex="0" aria-sort="{{so.t4.as}}" title="Sort by Top 4%" onClick="{{so.t4.f}}" style="cursor:pointer;white-space:nowrap;color:{{so.t4.c}}">Top 4%<span style="font-size:9px;margin-left:3px">{{so.t4.ar}}</span></span><span class="kdx-so" role="button" tabindex="0" aria-sort="{{so.wr.as}}" title="Sort by Win %" onClick="{{so.wr.f}}" style="cursor:pointer;white-space:nowrap;color:{{so.wr.c}}">Win %<span style="font-size:9px;margin-left:3px">{{so.wr.ar}}</span></span><span>Placements 1→8</span><span class="kdx-so" role="button" tabindex="0" aria-sort="{{so.pr.as}}" title="Sort by Pick rate" onClick="{{so.pr.f}}" style="cursor:pointer;white-space:nowrap;color:{{so.pr.c}}">Pick rate<span style="font-size:9px;margin-left:3px">{{so.pr.ar}}</span></span><span style="display:flex;gap:10px"><span style="min-width:150px">Best player on it</span><span class="kdx-cu">Core units · % of boards</span></span></div>
 <sc-for list="{{d.comps}}" as="c" hint-placeholder-count="20"><div class="kdx-comp" data-link="{{c.lk}}" data-comp="{{c.n}}" role="button" tabindex="0" aria-expanded="{{c.open}}" onClick="{{c.tog}}" style="display:grid;grid-template-columns:330px 60px 54px 60px 60px 130px 74px 1fr;gap:10px;align-items:center;padding:8px 16px;border-top:1px solid #161c13;background:linear-gradient(90deg,color-mix(in srgb,{{c.col}} 22%,transparent),transparent 340px)">
 <span style="display:flex;align-items:center;gap:12px;min-width:0"><span role="img" aria-label="{{c.n}}" style="flex:none;border-radius:10px;{{c.ico}}"></span><span style="font-size:16px;font-weight:800;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{c.n}}</span><span style="color:#8fd14f;font-size:12px;margin-left:auto;padding-right:6px">{{c.chev}}</span><sc-if value="{{c.auto}}" hint-placeholder-val="{{false}}"><span title="boards sorted by unit proximity" style="font-size:10px;font-weight:800;color:#ffb35c">+{{c.auto}} auto</span></sc-if></span>
 <span style="font-size:13px;font-weight:800">{{c.g}}</span>
@@ -435,11 +435,17 @@ class Component extends DCLogic {
     const tabs = ['ALL','APAC','EMEA','AMER'].map(r => ({ r: r === 'ALL' ? 'All' : r, on: r === reg ? 'true' : 'false', bg: r === reg ? '#8fd14f' : 'transparent', fg: r === reg ? '#0b0d0a' : '#a9b59c', pick: () => this.setState({ reg: r, open: null, sty: sty0 }) }));
     const mt = [['comps','K/DA Cup Comps','Comps',1],['stand','Player Standings','Standings',0],['graphs','Data Graphs','Graphs',3],['tpc','TPC Standings','TPC',2]].map(([k, t, sh, ci]) => { const on = ci === 1; return { k, t, sh, on: on ? 'true' : 'false', bg: on ? '#8fd14f' : 'transparent', fg: on ? '#0b0d0a' : '#b4bda8', ic: on ? '#0b0d0a' : '#8fd14f', tf: on ? 'brightness(0)' : 'none', isC: k === 'comps', isS: k === 'stand', isG: k === 'graphs', isT: k === 'tpc' }; });
     const sty = st.sty || null; const dA = DATA[reg]; const dF = sty && DATA[reg + '|' + sty]; const d0 = dA && (dF ? { ...dA, ...dF } : dA); const op = st.open || null;
-    const d = d0 && { ...d0, comps: d0.comps.map(c => { const isOpen = op === c.n;
+    const sk0 = st.sk || 'g', sd0 = st.sd || (sk0 === 'a' ? 1 : -1);
+    const num = v => parseFloat(String(v).replace('%', '')) || 0;
+    const so = {}; ['g','a','t4','wr','pr'].forEach(k => { const on = k === sk0; const dflt = k === 'a' ? 1 : -1;
+      so[k] = { c: on ? '#8fd14f' : '#6d7566', ar: on ? (sd0 > 0 ? '▲' : '▼') : '↕', as: on ? (sd0 > 0 ? 'ascending' : 'descending') : 'none',
+        f: () => this.setState({ sk: k, sd: on ? -sd0 : dflt, open: null }) }; });
+    const sorted = d0 ? d0.comps.map((c, i) => [c, i]).sort((x, y) => (num(x[0][sk0]) - num(y[0][sk0])) * sd0 || num(y[0].g) - num(x[0].g) || x[1] - y[1]).map(x => x[0]) : [];
+    const d = d0 && { ...d0, comps: sorted.map(c => { const isOpen = op === c.n;
       return { ...c, lk: 'y', isOpen, open: isOpen ? 'true' : 'false', chev: isOpen ? '▴' : '▾', tog: () => this.setState({ open: isOpen ? null : c.n }),
         go: c.link ? e => { e.stopPropagation(); openComp(c.n); } : null,
         boards: isOpen ? c.bk.map(k => DATA._bd[k]).filter(Boolean).map(b => ({ ...b, units: b.units.map(u => ({ ...u, items: u.items.map(i => itm(i, 11)) })) })) : [] }; }) };
-    if (!d) return { tabs, mt, showReg: true, none: true, amer: amerMsg('Stats'), has: false, d: { comps: [], itemized: [], units: [], three: [], lvl: [] }, kpi: [], lists: [], rev: [] };
+    if (!d) return { tabs, mt, so, showReg: true, none: true, amer: amerMsg('Stats'), has: false, d: { comps: [], itemized: [], units: [], three: [], lvl: [] }, kpi: [], lists: [], rev: [] };
     const plain = { bc: '#1f2a19', bg: '#11160e', lc: '#8b947f', sc: '#a9b59c', role: 'none', on: 'false', cur: 'default', tag: '', tc: '#8b947f', tt: '', tog: () => {} };
     const sk = (id, k, rgb, lc, g) => { const on = sty === id;
       return { k, v: d.style[id].pct, s: `${d.style[id].n} boards · avg ${d.style[id].a}`, role: 'button', on: on ? 'true' : 'false', cur: 'pointer',
@@ -448,7 +454,7 @@ class Component extends DCLogic {
         tog: () => this.setState({ sty: on ? null : id, open: null }) }; };
     const kpi = [
       { ...plain, k: 'Boards', v: d.n, s: `${d.ng} lobbies · ${d.lab}` },
-      { ...plain, k: 'Unique comps', v: d.nc, s: `top: ${d.comps[0].n} (${d.comps[0].g})` },
+      { ...plain, k: 'Unique comps', v: d.nc, s: `top: ${d0.comps[0].n} (${d0.comps[0].g})` },
       sk('rr', 'Reroll', '70,160,150', '#9fcfae', [['120,130,140', 0], ['47,179,90', 35], ['47,128,237', 100]]),
       sk('f8', 'Fast 8 / 9', '190,130,170', '#d4bfa0', [['150,70,220', 0], ['180,79,216', 35], ['227,169,43', 100]]) ];
     const lists = [
@@ -457,7 +463,7 @@ class Component extends DCLogic {
       { t: 'Best artifacts', s: 'Ornn and artifact items · small samples', rows: d.arts },
       { t: 'Emblems', s: 'avg placement when an emblem was on the board', rows: d.embs } ];
     const rev = d.rev.slice(0, 12).map(b => ({ ...b, units: b.units.map(u => ({ ...u, items: u.items.map(i => itm(i, 11)) })) }));
-    return { tabs, mt, showReg: true, none: false, has: true, d, kpi, lists, rev };
+    return { tabs, mt, so, showReg: true, none: false, has: true, d, kpi, lists, rev };
   }
 }
 
