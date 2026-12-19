@@ -2081,7 +2081,19 @@ header .calb svg{color:#f2c230}
 header .calb .nbg{top:-8px;right:-8px}
 .rd header.top .calb:hover,header .calb:hover{background:#1a2316;border-color:#f2c230}
 .rd header.top .calb[aria-current],header .calb[aria-current]{background:color-mix(in srgb,#f2c230 16%,#131a11);border-color:#f2c230;color:#fff}
-</style><style id="taborder">/* tab order (ImpetuousPanda 19 Dec) */.rd header.top .ban{order:1}.rd header.top .gpb{order:1}.rd header.top .ladb{order:2}.rd header.top .uib{order:3}.rd header.top .artb{order:4}.rd header.top .tipsb{order:5}.rd header.top .colb{order:6}.rd header.top .patb{order:7}.rd header.top .lootb{order:8}.rd header.top .costs{order:9}.rd header.top .hr{order:10}</style></head>
+</style><style id="taborder">/* tab order (ImpetuousPanda 19 Dec) */.rd header.top .ban{order:1}.rd header.top .gpb{order:1}.rd header.top .ladb{order:2}.rd header.top .uib{order:3}.rd header.top .artb{order:4}.rd header.top .tipsb{order:5}.rd header.top .colb{order:6}.rd header.top .patb{order:7}.rd header.top .lootb{order:8}.rd header.top .costs{order:9}.rd header.top .hr{order:10}</style><style id="kxlivecss">
+html.kxlive .calb,html.kxlive .brand .calb{position:relative;color:#fff!important;background:linear-gradient(135deg,#ff3d7f,#b13dff)!important;border:1px solid #ff8ab5!important;border-radius:10px!important;box-shadow:0 0 0 0 rgba(255,61,127,.6);animation:kxglow 2s ease-out infinite;font-weight:800!important}
+html.kxlive .calb svg{color:#fff!important;stroke:#fff}
+html.kxlive .calm{color:#fff!important;background:linear-gradient(135deg,#ff3d7f,#b13dff)!important;border-color:#ff8ab5!important;animation:kxglow 2s ease-out infinite}
+.kxlv{display:none}
+html.kxlive .kxlv{display:inline-flex;align-items:center;gap:5px;margin-left:4px;padding:2px 7px 2px 6px;border-radius:999px;background:rgba(0,0,0,.35);font:900 10px/1.4 Inter,sans-serif;letter-spacing:.1em;color:#fff;white-space:nowrap}
+.kxlv i{width:7px;height:7px;border-radius:50%;background:#ff4d4d;box-shadow:0 0 0 0 rgba(255,77,77,.8);animation:kxdot 1.4s ease-out infinite}
+html.kxlive .prl a.kxl{color:#fff!important;background:linear-gradient(135deg,#ff3d7f,#b13dff)!important;border-radius:10px;position:relative}
+html.kxlive .prl a.kxl::after{content:'LIVE';position:absolute;top:-5px;right:-4px;padding:0 4px;border-radius:5px;background:#ff3b3b;color:#fff;font:900 8px/13px Inter,sans-serif;letter-spacing:.06em}
+@keyframes kxglow{0%{box-shadow:0 0 0 0 rgba(255,61,127,.55)}70%{box-shadow:0 0 0 9px rgba(255,61,127,0)}100%{box-shadow:0 0 0 0 rgba(255,61,127,0)}}
+@keyframes kxdot{0%{box-shadow:0 0 0 0 rgba(255,77,77,.8)}70%{box-shadow:0 0 0 6px rgba(255,77,77,0)}100%{box-shadow:0 0 0 0 rgba(255,77,77,0)}}
+@media (prefers-reduced-motion:reduce){html.kxlive .calb,html.kxlive .calm,.kxlv i{animation:none}}
+</style></head>
 <body>
 <main class="band">
 <div class="brand">
@@ -3806,5 +3818,12 @@ function sync(){if(busy)return;busy=1;r.replaceChildren();let cur=null;
 sync();new MutationObserver(()=>{clearTimeout(sync.t);sync.t=setTimeout(sync,30)}).observe(hd,{subtree:true,childList:true,attributes:true,attributeFilter:['aria-current','hidden','style','class']});
 addEventListener('hashchange',()=>setTimeout(sync,50));})();
 </script>
-</body>
+<script id="kxlivejs">/* Esports button LIVE highlight while a tournament runs (edit LIVE windows, UTC) */
+(()=>{const LIVE=[{s:Date.UTC(2026,11,18,0,0),e:Date.UTC(2026,11,21,9,0),t:'K/DA Cup LIVE'}];const n=Date.now(),ev=LIVE.find(x=>n>=x.s&&n<x.e);if(!ev)return;
+document.documentElement.classList.add('kxlive');const b=document.getElementById('calb');
+if(b&&!b.querySelector('.kxlv')){const p=document.createElement('span');p.className='kxlv';p.innerHTML='<i></i>';p.append('LIVE');b.appendChild(p);b.title=ev.t;}
+const m=document.getElementById('calm');if(m)m.title=ev.t;
+const mark=()=>document.querySelectorAll('.prl a[href="#esports"]').forEach(a=>a.classList.add('kxl'));mark();
+const r=document.querySelector('.brand');if(r)new MutationObserver(mark).observe(r,{childList:true,subtree:true});})();
+</script></body>
 </html>
