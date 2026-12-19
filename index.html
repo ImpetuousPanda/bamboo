@@ -956,6 +956,19 @@ footer{font-size:13px;color:var(--mut);margin-top:18px}
 .rd .name{padding-right:24px}
 .rd .chev{right:10px}
 .rd .a21t,.rd .helpb{align-items:center;justify-content:center;line-height:1}
+/*a21x*/.rd .a21t.a21t{gap:8px;padding:0 14px 0 12px;border-radius:12px;border-color:#2f3a28;background:linear-gradient(180deg,#171d13,#0f130d);color:#e8efe1;font-size:15px;letter-spacing:.01em;box-shadow:inset 0 1px 0 #ffffff0d;transition:border-color .15s,background .15s,box-shadow .15s}
+.rd .a21t.a21t:hover{border-color:color-mix(in srgb,var(--bam) 60%,#2f3a28);box-shadow:inset 0 1px 0 #ffffff0d,0 0 0 3px color-mix(in srgb,var(--bam) 14%,transparent)}
+.rd .a21t .a21i{color:var(--bam);flex:none}.rd .a21t .a21v{opacity:.7;flex:none;transition:transform .2s}
+.rd .a21t.a21t[aria-expanded=true]{border-color:var(--bam);background:linear-gradient(180deg,color-mix(in srgb,var(--bam) 22%,#111),color-mix(in srgb,var(--bam) 10%,#0b0d0a));color:#fff}
+.rd .a21t[aria-expanded=true] .a21v{transform:rotate(180deg);opacity:1}
+.a21.a21{gap:6px;padding:10px 14px;border:1px solid #2a3324;border-radius:16px;background:radial-gradient(120% 140% at 0 0,color-mix(in srgb,var(--bam) 9%,transparent),transparent 55%),linear-gradient(180deg,#12160f,#0c0f0a);box-shadow:inset 0 1px 0 #ffffff0a,0 8px 24px #0006;margin:6px 0 4px}
+.a21.a21 .lb{display:flex;flex-direction:column;font-size:12px;line-height:1.15;letter-spacing:.1em;color:#dfe8d6;margin-right:10px;padding-right:14px;border-right:1px solid #2a3324}
+.a21.a21 .lb small{margin-top:4px;font-size:10.5px;letter-spacing:.02em;text-transform:none;font-weight:600;color:#7d8873}
+.a21.a21 button{width:50px;height:50px;border:1px solid #262d21;border-radius:12px;background:#151a12;transition:transform .12s,border-color .12s,background .12s}
+.a21.a21 button .ic{width:40px;height:40px;border-radius:8px}
+.a21.a21 button:hover{border-color:#cfd8c6;transform:translateY(-2px);background:#1b2117}
+.a21.a21 button[aria-pressed=true]{border-color:#ffd966;background:rgba(255,217,102,.14);box-shadow:0 0 0 3px rgba(255,217,102,.18)}
+@media(max-width:759px){.a21.a21{border-radius:14px;padding:8px 10px}.a21.a21 button{width:44px;height:44px}.a21.a21 button .ic{width:36px;height:36px}.a21.a21 .lb{display:none}.rd .a21t.a21t{font-size:14px;padding:0 10px}}
 .rd .rhl{border-color:color-mix(in srgb,var(--bam) 55%,transparent)!important;border-radius:10px}
 .rd .rhl.pin{border-color:var(--bam)!important;box-shadow:0 0 0 1px color-mix(in srgb,var(--bam) 40%,transparent)}
 
@@ -1960,7 +1973,7 @@ header .calb .nbg{top:-8px;right:-8px}
 <label for="q" style="position:absolute;left:-9999px">Search comps, units, items or augments</label>
 <span class="sqw"><input id="q" type="search" placeholder="Search a unit, item or augment" autocomplete="off"><button type="button" class="sqx" aria-label="Clear search" tabindex="-1">✕</button></span>
 <div class="qshow" id="qs1" aria-live="polite" hidden></div>
-<button class="chip a21t" type="button" id="a21t" aria-expanded="false" aria-controls="a21">2-1 Augments</button>
+<button class="chip a21t" type="button" id="a21t" aria-expanded="false" aria-controls="a21"><svg class="a21i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5l8.2 4.75v9.5L12 21.5l-8.2-4.75v-9.5z"/><path d="M12 7.5l1.3 3.2 3.2 1.3-3.2 1.3-1.3 3.2-1.3-3.2-3.2-1.3 3.2-1.3z" fill="currentColor" stroke="none"/></svg><span>Augment Conditions</span><svg class="a21v" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
 <button class="chip helpb" type="button" id="helpb" aria-expanded="false" aria-label="How to read the tier list" title="How to read the tier list">?</button>
 <button class="chip share" type="button" title="Copy a link to this view, with your search and filters"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg><span>Share</span></button>
 <div class="vmode tvm" role="group" aria-label="Tier list view"><button type="button" data-vm="compact" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg>Compact</button><button type="button" data-cv="1" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10.5" r="2.3"/><path d="M5.8 16.5c.6-1.7 1.8-2.5 3.2-2.5s2.6.8 3.2 2.5M15 9.5h3.5M15 13h3.5"/></svg>Dex</button><button type="button" data-vm="full" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1.2" fill="currentColor"/><circle cx="3.5" cy="12" r="1.2" fill="currentColor"/><circle cx="3.5" cy="18" r="1.2" fill="currentColor"/></svg>List</button></div>
@@ -3365,7 +3378,7 @@ const qi=document.getElementById('q');
 // 2-1 augment strip: click to search the comps for that augment (click again to clear)
 const a21=document.getElementById('a21');
 if(D.aug21.length){
-  a21.innerHTML='<span class="lb">2-1 augments</span>'+D.aug21.map(x=>`<button type="button" data-n="${esc(x[0])}" data-tip="${esc(x[0])}|${esc(x[1])} augment" aria-label="Search ${esc(x[0])}" aria-pressed="false"><div class="ic" style="${pos(x[2])}"></div></button>`).join('');
+  a21.innerHTML='<span class="lb">Augment<br>conditions<small>Tap one to filter comps</small></span>'+D.aug21.map(x=>`<button type="button" data-n="${esc(x[0])}" data-tip="${esc(x[0])}|${esc(x[1])} augment" aria-label="Search ${esc(x[0])}" aria-pressed="false"><div class="ic" style="${pos(x[2])}"></div></button>`).join('');
   a21.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
     const n=b.dataset.n,on=qi.value.trim().toLowerCase()===n.toLowerCase();
     qi.value=on?'':n;q=qi.value.trim().toLowerCase();hide();apply();syncA21();});

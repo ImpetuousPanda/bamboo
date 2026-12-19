@@ -115,6 +115,26 @@ a{color:inherit}main{max-width:1180px;margin:0 auto;padding:28px 20px 60px}
 .lx-det.det{display:grid;padding:0;background:none;border:0;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:'a i1 i2' 'a2 i1 i2' 't m m' 'u l l';grid-template-rows:auto 1fr auto auto;gap:6px 26px;align-items:start}
 @media(max-width:1500px){.lx-det.det{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:'a a2' 'i1 i2' 't m' 'u u' 'l l';grid-template-rows:none}}
 @media(max-width:1200px){.lx-tiles{grid-column:1/-1;grid-template-columns:repeat(4,minmax(0,1fr))}.lx-side{width:310px}}
+/*lxb*/.lx-hd{grid-template-columns:auto minmax(0,1fr) auto}.lx-hd .lx-tiles{grid-column:2/-1}
+.lxb{grid-column:3;grid-row:1;justify-self:end;align-self:start;display:flex;flex-direction:column;align-items:flex-end;gap:7px}
+.lxb-h{font-size:10px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;color:#6c7763}
+.lxb-r{display:flex;gap:3px}
+.lxb-c{position:relative;flex:none;outline:none}
+.lxb-x{width:34px;height:39px;background:var(--k);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);display:grid;place-items:center;transition:transform .15s,filter .15s}
+.lxb-x .ic{width:30px;height:35px;border:0;border-radius:0;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.lxb-c.fl .lxb-x{filter:saturate(.55) brightness(.8)}
+.lxb-c:hover .lxb-x,.lxb-c:focus-visible .lxb-x{transform:translateY(-2px);filter:none drop-shadow(0 0 8px color-mix(in srgb,var(--k) 60%,transparent))}
+.lxb-p{position:absolute;top:calc(100% + 10px);left:50%;z-index:20;min-width:150px;padding:10px 12px 11px;border-radius:12px;background:#0b0e0a;border:1px solid color-mix(in srgb,var(--k) 55%,#2a3324);box-shadow:0 12px 30px #000a,0 0 0 1px #0006;opacity:0;visibility:hidden;transform:translate(-50%,-4px);transition:opacity .14s,transform .14s,visibility .14s;pointer-events:none;text-align:left;white-space:nowrap}
+.lxb-p::before{content:'';position:absolute;top:-6px;left:50%;width:10px;height:10px;background:#0b0e0a;border-left:1px solid color-mix(in srgb,var(--k) 55%,#2a3324);border-top:1px solid color-mix(in srgb,var(--k) 55%,#2a3324);transform:translateX(-50%) rotate(45deg)}
+.lxb-c:last-child .lxb-p,.lxb-c:nth-last-child(2) .lxb-p{left:auto;right:-8px;transform:translateY(-4px)}.lxb-c:last-child .lxb-p::before,.lxb-c:nth-last-child(2) .lxb-p::before{left:auto;right:17px;transform:rotate(45deg)}
+.lxb-c:hover .lxb-p,.lxb-c:focus-visible .lxb-p{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.lxb-c:last-child:hover .lxb-p,.lxb-c:nth-last-child(2):hover .lxb-p,.lxb-c:last-child:focus-visible .lxb-p,.lxb-c:nth-last-child(2):focus-visible .lxb-p{transform:none}
+.lxb-p b{display:block;font:700 15px/1.15 'Space Grotesk',Inter,sans-serif;color:#fff}
+.lxb-p small{display:flex;align-items:center;gap:6px;margin-top:3px;font-size:11px;font-weight:700;color:#8a957f}.lxb-p small i{width:7px;height:7px;border-radius:50%;background:var(--k)}
+.lxb-p u{display:block;height:4px;margin:9px 0 5px;border-radius:3px;background:#1d241a;overflow:hidden;text-decoration:none}.lxb-p u i{display:block;height:100%;border-radius:3px;background:var(--k)}
+.lxb-p em{font-style:normal;font-size:12px;color:#cfd8c6}.lxb-p em strong{color:#fff;font-variant-numeric:tabular-nums}
+@media(max-width:1200px){.lx-hd .lx-tiles{grid-column:1/-1}}
+@media(max-width:1000px){.lx-hd{grid-template-columns:auto minmax(0,1fr)}.lxb{grid-column:1/-1;grid-row:auto;justify-self:start;align-items:flex-start}}
 
 .seg button{padding:11px 16px;font-size:13.5px}
 .seg button[hidden]{display:none}
@@ -260,6 +280,7 @@ function ldxShell(){const v=document.getElementById('ldx');if(v.dataset.on)retur
  document.getElementById('ldq').oninput=ldxList;document.getElementById('ldfew').onchange=ldxList;
  v.addEventListener('click',e=>{const sb=e.target.closest('[data-lxs]');if(sb){const k=sb.dataset.lxs;if(sortK===k)sortD=-sortD;else{sortK=k;sortD=k==='a'||k==='n'?1:-1}ldxList();return;}
   const r=e.target.closest('[data-lxn]');if(r){ldSel=r.dataset.lxn;document.querySelectorAll('#lxl .lx-row').forEach(x=>x.setAttribute('aria-pressed',String(x===r)));ldxMain();if(document.getElementById('lxm').getBoundingClientRect().top<0)document.getElementById('ldx').scrollIntoView({behavior:'smooth',block:'start'});}});}
+const lxBoard=c=>{const U=(c.units||[]).filter(([u])=>D.pos['c:'+u]!=null);if(!U.length)return '';const cs=u=>D.uc[u]||0,core=U.filter(([,p])=>p>=90).sort((a,b)=>cs(b[0])-cs(a[0])||b[1]-a[1]),flex=U.filter(([,p])=>p<90).sort((a,b)=>b[1]-a[1]),L=core.concat(flex).slice(0,10),hx=([u,p])=>`<span class="lxb-c${p<90?' fl':''}" tabindex="0" aria-label="${esc(u)}: on ${p}% of boards" style="--k:${UCC[cs(u)]||'#8a929c'}"><span class="lxb-x"><i class="ic" style="${pos('c:'+u)}"></i></span><span class="lxb-p" role="tooltip"><b>${esc(u)}</b><small><i></i>${cs(u)?cs(u)+'-cost':''}${cs(u)?' · ':''}${p>=90?'Core unit':'Flex unit'}</small><u><i style="width:${p}%"></i></u><em>On <strong>${p}%</strong> of boards</em></span></span>`;return `<div class="lxb"><div class="lxb-h">Units on board</div><div class="lxb-r">${L.map(hx).join('')}</div></div>`};
 function ldxList(){ldxShell();const q=document.getElementById('ldq').value.trim().toLowerCase(),few=document.getElementById('ldfew').checked;
  const cs=D.comps.filter(c=>S(c).g>0&&(few||S(c).g>=100)&&(!q||c.n.toLowerCase().includes(q)||c.units.some(([u])=>u.toLowerCase().includes(q))))
   .sort((x,y)=>{const a=sortK==='n'?x.n.localeCompare(y.n):S(x)[sortK]-S(y)[sortK];return a*(sortK==='n'?sortD:sortD)});
@@ -273,7 +294,7 @@ function ldxList(){ldxShell();const q=document.getElementById('ldq').value.trim(
 function ldxMain(){const m=document.getElementById('lxm'),c=D.comps.find(x=>x.n===ldSel);if(!c){m.innerHTML='';return;}
  const s=S(c),b=base(),t=(R==='all'?TT():TT().reg[R])||{g:1,wins:1},d=s.a!=null&&b!=null?s.a-b:null,ws=t.wins?100*(s.wins||0)/t.wins:0,pl=t.g?100*s.g/t.g:0;
  m.innerHTML=`<section class="lx-hd" style="--tc:${TB[c.t]||'#888'}"><i class="ic lx-port" style="${pos('c:'+c.carry)}"></i><div class="lx-ti"><div class="lx-kick">${tier(c.t)}<span>${esc(c.carry)} carry</span></div><h2>${esc(c.n)}${FXS(c)}</h2><p>${R==='all'?'All regions':R}${D.rk&&document.querySelector('#rkf button.on')&&document.querySelector('#rkf button.on').dataset.k!=='all'?' · '+document.querySelector('#rkf button.on').textContent:''} · ${esc(document.querySelector('#tw button.on')?document.querySelector('#tw button.on').textContent:'')}</p></div>
-  <div class="lx-tiles"><div><b class="${cls(s.a,s.g)}">${f2(s.a)}</b><small>Avg place${d!=null?` · <span class="${d<=-0.005?'good':d>=0.005?'bad':''}">${d<0?'−':'+'}${Math.abs(d).toFixed(2)}</span> vs avg`:''}</small></div><div><b>${s.t4}%</b><small>Top 4</small></div><div><b>${s.w}%</b><small>Win rate</small></div><div><b title="Average number of players on this comp per lobby of 8">${(pl*0.08).toFixed(2)}</b><small>Pick rate · ${s.g.toLocaleString('en')} games</small></div></div></section>
+  ${lxBoard(c)}<div class="lx-tiles"><div><b class="${cls(s.a,s.g)}">${f2(s.a)}</b><small>Avg place${d!=null?` · <span class="${d<=-0.005?'good':d>=0.005?'bad':''}">${d<0?'−':'+'}${Math.abs(d).toFixed(2)}</span> vs avg`:''}</small></div><div><b>${s.t4}%</b><small>Top 4</small></div><div><b>${s.w}%</b><small>Win rate</small></div><div><b title="Average number of players on this comp per lobby of 8">${(pl*0.08).toFixed(2)}</b><small>Pick rate · ${s.g.toLocaleString('en')} games</small></div></div></section>
   <section class="lx-body"><div class="det lx-det">${det(c)}</div></section>`;
  m.querySelectorAll('.lx-det .dA>h3:first-child,.lx-det .dA2>h3:first-child,.lx-det .dI1>h3:first-child,.lx-det .dI2>h3:first-child').forEach(h=>{if(h.parentElement.querySelector(':scope>.iip')){h.tabIndex=0;h.classList.add('lx-hint');}});}
 function table(){if(LDX()){ldxList();return;}const q=document.getElementById('q').value.trim().toLowerCase(),few=document.getElementById('few').checked;
