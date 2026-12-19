@@ -2064,7 +2064,7 @@ const nil=(w)=>`<div class="c nil"${w?` style="width:${w}px"`:''}></div>`;
 const item=x=>!x?nil():tipc(x[1]==='Radiant'||x[1]==='Artifact'?`${x[0]}|${x[1]}`:x[0],ic(x[2])+(D.fr[x[1]]!=null?`<div class="ic fr" style="${pos(D.fr[x[1]])}"></div>`:''));
 const aug=x=>!x?nil():tipc(`${x[0]}|${x[1]} augment`,ic(x[2]),'ar ar-'+x[1]);
 const tiers=['S','A','B','C','H','X'];
-/*cxvar2*/const CXVAR={'Vertical Beach Pop':['Beach Jazz'],'Viego Slayers':['Double Trouble Slayers'],'Malzahar Prodigies':['Double Trouble Malz'],"Draven Kai'Sa":['DT Trickshots'],'Gu Feng':['Xayah Jazz']};   // parent comp -> its variations: tabs in the Dex, no own card in Compact / List (ImpetuousPanda 19 Dec)
+/*cxvar2*/const CXVAR={'Vertical Beach Pop':['Beach Jazz'],'Viego Slayers':['Double Trouble Slayers'],'Malzahar Prodigies':['Double Trouble Malz'],"Draven Kai'Sa":['DT Trickshots'],'Gu Feng':['Xayah Jazz'],'Ashe Lulu':['Ashe Swiftstrikers']};   // parent comp -> its variations: tabs in the Dex, no own card in Compact / List (ImpetuousPanda 19 Dec)
 const CXVK=new Set(Object.entries(CXVAR).filter(([p])=>D.comps.some(c=>c.n===p)).flatMap(([,ks])=>ks));
 const groups=tiers.map(t=>[t,D.comps.map((c,i)=>[c,i]).filter(([c])=>c.t===t&&!CXVK.has(c.n))]).filter(g=>g[1].length);
 // Win? as a crown: Yes green, Potential yellow-green, Conditional orange with "?", No dim crown-off
