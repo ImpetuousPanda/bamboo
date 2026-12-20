@@ -2713,7 +2713,7 @@ const buildGp=()=>{gpBuilt=true;const G=D.gameplans||[],box=document.getElementB
       `<div class="cp"><div class="ic" style="${pos(c.c[1])}" title="${esc(c.c[0])}"></div></div><div class="nm" data-u="${e.i}" style="background:${LV[c.l]||'#333'}" title="Double-click for every unit's itemization">${esc(c.n)}</div>`+
       `<div class="lv">${esc(c.l)}</div><div class="its">${c.core.map(item).join('')}</div><div class="nt">${esc(e.note||'')}</div></div>`;}).join(''):'<div class="empty">No comps added yet.</div>')+`</section>`).join('')+'</div>';
   box.addEventListener('click',e=>{const b=e.target.closest('[data-gp]');if(b)document.getElementById('gp-'+b.dataset.gp).scrollIntoView({behavior:'smooth'});});
-  box.addEventListener('pointerover',e=>{if(e.pointerType==='touch')return;const n=e.target.closest('.nm');if(n){if(!(D.xv&&D.xv[n.dataset.u]))showUnits(n,false);return;}const el=e.target.closest('[data-tip]');if(el)show(el);});
+  box.addEventListener('pointerover',e=>{if(e.pointerType==='touch')return;const n=e.target.closest('.nm');if(n){/*nohv*/return;}const el=e.target.closest('[data-tip]');if(el)show(el);});
   box.addEventListener('pointerout',e=>{const el=e.target.closest('.nm,[data-tip]');if(el&&!el.contains(e.relatedTarget))hide();});
   box.addEventListener('click',e=>{if(!matchMedia('(hover:none)').matches)return;const n=e.target.closest('.nm');if(n)showUnits(n,true);else{const el=e.target.closest('[data-tip]');if(el)show(el);}});
   box.addEventListener('dblclick',e=>{const n=e.target.closest('.nm');if(n)location.hash='comp-items?c='+encodeURIComponent(D.comps[+n.dataset.u].n);});};
@@ -3093,7 +3093,7 @@ document.querySelectorAll('.vmode button[data-vm]').forEach(b=>b.addEventListene
   box.addEventListener('click',e=>{const card=e.target.closest('.cpc');if(card){e.stopPropagation();open(card);}});   // stop: the page's click-outside handler would close the view we just opened
   box.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('cpc')){e.preventDefault();open(e.target);}});
   box.addEventListener('pointerover',e=>{if(e.pointerType==='touch')return;const el=e.target.closest('[data-tip]');if(el){show(el);return;}
-    const card=e.target.closest('.cpc');if(card&&!(D.xv&&D.xv[card.dataset.u])&&cur!==card)showUnits(card,false);});
+    /*nohv*/});
   box.addEventListener('pointerout',e=>{const el=e.target.closest('[data-tip],.cpc');if(el&&!el.contains(e.relatedTarget))hide();});})();
 if(cptOn)document.documentElement.classList.add('cpt');setTimeout(()=>{cptReady=true;if(cptOn)cptSet(true,false);},0);   // after the rest of the page script has set up the tier list
 // ---- loot tables (#loot) ----
