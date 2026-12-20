@@ -251,7 +251,6 @@ const links=p=>{
   if(p.tw)L.push(['Twitch','#9146ff','https://twitch.tv/'+p.tw]);
   if(p.yt)L.push(['YouTube','#ff4040',/^(@|channel\/|c\/|user\/)/.test(p.yt)?'https://youtube.com/'+p.yt:/^UC/.test(p.yt)?'https://youtube.com/channel/'+p.yt:'https://youtube.com/@'+p.yt]);
   if(p.x)L.push(['X','#e9eedf','https://x.com/'+p.x]);
-  if(p.ig)L.push(['Instagram','#e1306c','https://instagram.com/'+p.ig]);
   if(p.kick)L.push(['Kick','#53fc18','https://kick.com/'+p.kick]);
   L.push(['Liquipedia','#5e9be0',p.lp]);
   if(p.rid){const [a,b]=p.rid.split('#');L.push(['MetaTFT','#8fd14f',`https://www.metatft.com/player/${p.srv}/${encodeURIComponent(a)}-${encodeURIComponent(b)}`])}
