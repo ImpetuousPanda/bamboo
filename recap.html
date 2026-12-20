@@ -461,7 +461,10 @@ class Component extends DCLogic {
     if (!d) return { tabs, mt, reg, showReg: true, none: true, amer: amerMsg('Standings and boards'), has: false, d: { spot: { chips: [], best: {}, st: { dots: [] } }, kpi: [] }, rows: [], gl: [], dd: [], boards: [], p: {}, spotUnits: [], open: false, toggle: () => {}, vw: [], isStand: false, isLob: false, lgs: [], lg: { lobbies: [] } };
     const selN = st.sel || d.stand[0].n;
     const pick = n => () => this.setState(st.sel === n ? { mclosed: !st.mclosed, open: false } : { sel: n, open: false, mclosed: false });
-    const rows = d.stand.map(s => ({ ...s, on: s.n === selN ? 'true' : 'false', bg: s.n === selN ? '#172312' : s.fl ? 'rgba(242,194,48,.06)' : 'transparent', sh: s.n === selN ? 'inset 3px 0 0 #8fd14f' : s.fl ? 'inset 3px 0 0 rgba(242,194,48,.8)' : 'none', pick: pick(s.n), twgo: e => e.stopPropagation(), twt: s.tw ? 'Watch ' + s.n + ' on Twitch' : '', fimg: s.fav[0].img, fn: s.fav.map(f => f.n + ' ×' + f.k).join(', ') }));
+    // Day 3 (David 20 Dec): 'Day 3' view = only the 8 finalists; 'Day 1+2' view = all 32 on their Day 1-2 points
+    const d3 = d.day === 3, d12v = d3 && st.view === 'd12';
+    const src = !d3 ? d.stand : d12v ? d.stand.map(s => ({ ...s, pts: s.p12, dim: false, op: '1', fl: false, cut: '', slots: s.slots2 || s.slots })).sort((a, b) => b.pts - a.pts || (b.w || 0) - (a.w || 0) || (b.t4 || 0) - (a.t4 || 0)).map((s, i) => ({ ...s, r: i + 1, cut: i === 0 ? 'Group Stage · Day 1 + Day 2 points · all 32 players' : '' })) : d.stand.filter(s => !s.dim);
+    const rows = src.map(s => ({ ...s, on: s.n === selN ? 'true' : 'false', bg: s.n === selN ? '#172312' : s.fl ? 'rgba(242,194,48,.06)' : 'transparent', sh: s.n === selN ? 'inset 3px 0 0 #8fd14f' : s.fl ? 'inset 3px 0 0 rgba(242,194,48,.8)' : 'none', pick: pick(s.n), twgo: e => e.stopPropagation(), twt: s.tw ? 'Watch ' + s.n + ' on Twitch' : '', fimg: s.fav[0].img, fn: s.fav.map(f => f.n + ' ×' + f.k).join(', ') }));
     const half = Math.ceil(d.stand.length / 2), L = d.stand.slice(0, half), R = d.stand.slice(half), dd = [];
     for (let i = 0; i < half; i++) for (const s of [L[i], R[i]]) if (s) dd.push({ r: s.r, n: s.n, flag: s.flag, pts: s.pts, on: s.n === selN ? 'true' : 'false', bg: s.n === selN ? '#1f2c17' : 'transparent', pick: pick(s.n) });
     const p0 = d.stand.find(s => s.n === selN);
@@ -469,14 +472,14 @@ class Component extends DCLogic {
     const p = { ...p0, compsum: Object.entries(cs).map(([k, v]) => v > 1 ? `${k} ×${v}` : k).join(', ') };
     const boards = p0.boards.map(b => ({ ...b, units: b.units.map(u => ({ ...u, items: u.items.map(itm) })) }));
     const spotUnits = d.spot.best.units.slice(0, 9); const SPV = 'A';   // spotlight side panel: A go-to comps (David 20 Dec); B race / C hot last game kept as alternates
-    const gh = 'Day ' + d.day + ' games', hasShort = d.stand.some(s => s.short);
+    const gh = d.day === 3 && st.view === 'd12' ? 'Day 2 games' : 'Day ' + d.day + ' games', hasShort = d.stand.some(s => s.short);
     const view = st.view || 'stand';
-    const vw = [['stand','Standings'],['lob','Lobbies']].map(([k, t]) => ({ t, on: k === view ? 'true' : 'false', bg: k === view ? '#8fd14f' : 'transparent', fg: k === view ? '#0b0d0a' : '#a9b59c', pick: () => this.setState({ view: k }) }));
+    const vw = (d.day === 3 ? [['stand','Grand Finals'],['d12','Group Stage'],['lob','Lobbies']] : [['stand','Standings'],['lob','Lobbies']]).map(([k, t]) => ({ t, on: k === view ? 'true' : 'false', bg: k === view ? '#8fd14f' : 'transparent', fg: k === view ? '#0b0d0a' : '#a9b59c', pick: () => this.setState({ view: k }) }));
     const LS = d.lobs || []; const lk = LS.some(g => g.k === st.lg) ? st.lg : (LS.find(g => g.lobbies.some(l => l.st !== 'final')) || LS[LS.length - 1] || {}).k;
     const lgs = LS.map(g => { const on = g.k === lk; return { k: g.k, on: on ? 'true' : 'false', bg: on ? '#8fd14f' : 'transparent', fg: on ? '#0b0d0a' : '#a9b59c', bc: on ? '#8fd14f' : '#2a3522', pick: () => this.setState({ lg: g.k }) }; });
     const lg0 = LS.find(g => g.k === lk) || { lab: '', lobbies: [] };
     const lg = { ...lg0, lobbies: lg0.lobbies.map(l => ({ ...l, rows: l.rows.map(q => ({ ...q, go: () => this.setState({ view: 'stand', sel: q.n, open: false, mclosed: false }) })) })) };
-    return { spA: SPV === 'A', spB: SPV === 'B', spC: SPV === 'C', tabs, mt, reg, gh, gl: d.gl || [], hasShort, vw, isStand: view === 'stand', isLob: view === 'lob', lgs, lg, sheet: SHEETS[reg], showReg: true, none: false, has: true, d, rows, dd, p, boards, spotUnits, open: !!st.open, toggle: () => this.setState({ open: !st.open }) };
+    return { spA: SPV === 'A', spB: SPV === 'B', spC: SPV === 'C', tabs, mt, reg, gh, gl: d12v ? (d.gl2 || []) : (d.gl || []), hasShort, vw, isStand: view === 'stand' || view === 'd12', isLob: view === 'lob', lgs, lg, sheet: SHEETS[reg], showReg: true, none: false, has: true, d, rows, dd, p, boards, spotUnits, open: !!st.open, toggle: () => this.setState({ open: !st.open }) };
   }
 }
 
@@ -571,7 +574,7 @@ return Component; })
 const root = document.getElementById('kdx');
 let tab = 1, comp = null, R0 = null;
 const NAV = [1, 0, 3, 2], HASH = ['standings', 'stats', 'season', 'graphs'];  // nav order: stats, standings, season (component index)
-const DEF_REG = 'AMER';   // David 19 Dec: the upcoming region opens by default (set '' to go back to time-zone guessing)
+const DEF_REG = 'APAC';   // David: the region whose event is on now opens by default (APAC Day 3, 20 Dec) (set '' to go back to time-zone guessing)
 function tzRegion(D) { if (DEF_REG && D.t1[DEF_REG]) return DEF_REG; const z = (Intl.DateTimeFormat().resolvedOptions().timeZone || ''); const r = /^America/.test(z) ? 'AMER' : /^(Asia|Australia|Pacific)/.test(z) ? 'APAC' : 'EMEA'; return D.t1[r] ? r : 'EMEA'; }
 let userReg = null, compReg = null, FMT_OPEN = false;   // Comps keeps its own region (opens on All); standings tabs share userReg (David 19 Dec)
 function show(i, reg) {
