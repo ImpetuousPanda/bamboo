@@ -177,7 +177,6 @@ select{display:none}
 <main class="wrap">
   <div class="sub">
     <div class="seg sm" id="regs" aria-label="Region"></div>
-    <span class="upd" id="upd"></span>
   </div>
 
   <section class="band" id="band"></section>
@@ -374,7 +373,7 @@ $('q').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();list()
 const route=()=>{let h=location.hash.slice(1).toUpperCase();if(!REG.includes(h)){try{h=sessionStorage.getItem('tplReg')}catch(x){}}if(!REG.includes(h)){const z=Intl.DateTimeFormat().resolvedOptions().timeZone||'';h=/^America/.test(z)?'AMER':/^(Asia|Australia|Pacific)/.test(z)?'APAC':'EMEA'}setReg(h)};
 addEventListener('hashchange',route);
 const ro=new ResizeObserver(()=>{const p=P.find(x=>x.n===sel[reg]);if(p)drawLP(p)});
-fetch('tpcladder.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{P=d.players;const h=(Date.now()/1e3-d.at)/3600;$('upd').textContent='Updated '+(h<1?'under an hour':Math.round(h)+(Math.round(h)===1?' hour':' hours'))+' ago · ranked games from MetaTFT';route();ro.observe($('pf'))}).catch(e=>{console.error('ERR',e.message,e.stack);$('pf').innerHTML='<div class="empty">Could not load player data.</div>'});
+fetch('tpcladder.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{P=d.players;route();ro.observe($('pf'))}).catch(e=>{console.error('ERR',e.message,e.stack);$('pf').innerHTML='<div class="empty">Could not load player data.</div>'});
 }
 </script>
 </body>
