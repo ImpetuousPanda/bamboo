@@ -84,7 +84,7 @@ body.kdx-embed #kdx>div{padding:4px 0 8px !important;max-width:none !important}
 <sc-if value="{{none}}" hint-placeholder-val="{{false}}"><div style="padding:60px 20px;text-align:center;border:1px dashed #2a3522;border-radius:14px;color:#a9b59c;font-size:15px">{{amer}}</div></sc-if>
 <sc-if value="{{has}}" hint-placeholder-val="{{true}}">
 <div style="display:flex;flex-wrap:wrap;gap:12px">
-<sc-if value="{{champ}}" hint-placeholder-val="{{false}}"><a href="{{champ}}" target="_blank" rel="noopener" title="Open full size" style="flex:1 1 640px;max-width:880px;display:block;line-height:0"><img src="{{champ}}" alt="{{d.spot.n}}, K/DA Cup {{reg}} Champion" style="width:100%;height:auto;aspect-ratio:16/9;border-radius:14px;border:1px solid #232a1d"></a></sc-if><sc-if value="{{noChamp}}" hint-placeholder-val="{{true}}">
+<sc-if value="{{champ}}" hint-placeholder-val="{{false}}"><a href="{{champ}}" target="_blank" rel="noopener" title="Open full size" style="flex:1 1 100%;display:block;line-height:0"><img src="{{champ}}" alt="{{d.spot.n}}, K/DA Cup {{reg}} Champion" style="width:100%;height:auto;aspect-ratio:1600/580;border-radius:14px;border:1px solid #232a1d"></a></sc-if><sc-if value="{{noChamp}}" hint-placeholder-val="{{true}}">
 <div style="flex:2 1 520px;display:flex;gap:16px;align-items:center;padding:16px 18px;border-radius:14px;background:linear-gradient(135deg,rgba(143,209,79,.16),rgba(143,209,79,.03));border:1px solid rgba(143,209,79,.5)">
 <img src="{{d.spot.cimg}}" alt="" style="width:76px;height:76px;border-radius:14px;border:2px solid #8fd14f;object-fit:cover;flex:none">
 <div style="display:flex;flex-direction:column;gap:5px;min-width:0;flex:1">
@@ -109,12 +109,12 @@ body.kdx-embed #kdx>div{padding:4px 0 8px !important;max-width:none !important}
 </div></sc-if>
 </div>
 </div></sc-if>
-<div class="kd-kpig" style="flex:{{kflex}};display:grid;grid-template-columns:{{kcols}};gap:10px"><sc-for list="{{d.kpi}}" as="k" hint-placeholder-count="4"><div style="position:relative;overflow:hidden;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:linear-gradient(135deg,rgba({{k.ac}},.13),rgba({{k.ac}},.02) 60%),#10150d;border:1px solid rgba({{k.ac}},.28);min-width:0">
+<sc-if value="{{noChamp}}" hint-placeholder-val="{{true}}"><div class="kd-kpig" style="flex:{{kflex}};display:grid;grid-template-columns:{{kcols}};gap:10px"><sc-for list="{{d.kpi}}" as="k" hint-placeholder-count="4"><div style="position:relative;overflow:hidden;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:linear-gradient(135deg,rgba({{k.ac}},.13),rgba({{k.ac}},.02) 60%),#10150d;border:1px solid rgba({{k.ac}},.28);min-width:0">
 <span aria-hidden="true" style="position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:0 3px 3px 0;background:rgb({{k.ac}})"></span>
 <sc-if value="{{k.img}}" hint-placeholder-val="{{true}}"><img src="{{k.img}}" alt="" style="flex:none;width:48px;height:48px;border-radius:12px;object-fit:cover;border:2px solid rgba({{k.ac}},.55)"></sc-if>
 <sc-if value="{{k.ic}}" hint-placeholder-val="{{false}}"><span aria-hidden="true" style="flex:none;width:48px;height:48px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;font-size:22px;color:rgb({{k.ac}});background:rgba({{k.ac}},.12);border:1px solid rgba({{k.ac}},.35)">{{k.ic}}</span></sc-if>
 <div style="display:flex;flex-direction:column;gap:3px;min-width:0"><span style="font-size:9.5px;font-weight:800;letter-spacing:.13em;color:rgb({{k.ac}});text-transform:uppercase;white-space:nowrap">{{k.k}}</span><span style="display:flex;align-items:center;gap:7px;min-width:0"><sc-if value="{{k.flag}}" hint-placeholder-val="{{false}}"><img src="{{k.flag}}" alt="" style="width:18px;height:13px;border-radius:2px;flex:none"></sc-if><span style="font:700 18px 'Space Grotesk',Inter,sans-serif;color:#fff;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{k.v}}</span></span><span style="font-size:11.5px;line-height:1.35;color:#a9b59c">{{k.s}}</span><sc-if value="{{k.tag}}" hint-placeholder-val="{{false}}"><span style="align-self:flex-start;margin-top:2px;padding:1px 7px;border-radius:999px;font-size:9.5px;font-weight:800;letter-spacing:.04em;color:#c9d2bf;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08)">{{k.tag}}</span></sc-if></div>
-</div></sc-for></div>
+</div></sc-for></div></sc-if>
 </div>
 <div class="kdt1" style="display:flex;flex-direction:column;gap:16px">
 <div role="tablist" aria-label="Standings view" style="display:flex;align-items:center;gap:4px;padding:4px;border-radius:12px;background:#11160e;border:1px solid #1f2a19;align-self:flex-start"><sc-for list="{{vw}}" as="v" hint-placeholder-count="2"><button type="button" role="tab" aria-selected="{{v.on}}" onClick="{{v.pick}}" style="height:34px;padding:0 16px;border-radius:9px;border:0;cursor:pointer;font:800 13px Inter,sans-serif;background:{{v.bg}};color:{{v.fg}}">{{v.t}}</button></sc-for></div>
@@ -472,7 +472,7 @@ class Component extends DCLogic {
     const cs = {}; p0.boards.forEach(b => cs[b.comp] = (cs[b.comp] || 0) + 1);
     const p = { ...p0, compsum: Object.entries(cs).map(([k, v]) => v > 1 ? `${k} ×${v}` : k).join(', ') };
     const boards = p0.boards.map(b => ({ ...b, units: b.units.map(u => ({ ...u, items: u.items.map(itm) })) }));
-    const CHAMP = { APAC: 'kda/champ_apac.webp' };   // champion graphic replaces the spotlight once the region's Cup is over (David 20 Dec)
+    const CHAMP = { APAC: 'kda/champ_apac_w.webp' };   // champion graphic replaces the spotlight once the region's Cup is over (David 20 Dec)
     const champ = d.day === 3 && /CHAMPION/.test(d.spot.lab || '') && CHAMP[reg] || '';
     const spotUnits = d.spot.best.units.slice(0, 9); const SPV = 'A';   // spotlight side panel: A go-to comps (David 20 Dec); B race / C hot last game kept as alternates
     const gh = d.day === 3 && st.view === 'd12' ? 'Day 2 games' : 'Day ' + d.day + ' games', hasShort = d.stand.some(s => s.short);
@@ -482,7 +482,7 @@ class Component extends DCLogic {
     const lgs = LS.map(g => { const on = g.k === lk; return { k: g.k, on: on ? 'true' : 'false', bg: on ? '#8fd14f' : 'transparent', fg: on ? '#0b0d0a' : '#a9b59c', bc: on ? '#8fd14f' : '#2a3522', pick: () => this.setState({ lg: g.k }) }; });
     const lg0 = LS.find(g => g.k === lk) || { lab: '', lobbies: [] };
     const lg = { ...lg0, lobbies: lg0.lobbies.map(l => ({ ...l, rows: l.rows.map(q => ({ ...q, go: () => this.setState({ view: 'stand', sel: q.n, open: false, mclosed: false }) })) })) };
-    return { champ, noChamp: !champ, kcols: champ ? '1fr' : '1fr 1fr', kflex: champ ? '1 1 280px' : '1 1 440px', spA: SPV === 'A', spB: SPV === 'B', spC: SPV === 'C', tabs, mt, reg, gh, gl: d12v ? (d.gl2 || []) : (d.gl || []), hasShort, vw, isStand: view === 'stand' || view === 'd12', isLob: view === 'lob', lgs, lg, sheet: SHEETS[reg], showReg: true, none: false, has: true, d, rows, dd, p, boards, spotUnits, open: !!st.open, toggle: () => this.setState({ open: !st.open }) };
+    return { champ, noChamp: !champ, kcols: champ ? 'repeat(4,1fr)' : '1fr 1fr', kflex: champ ? '1 1 100%' : '1 1 440px', spA: SPV === 'A', spB: SPV === 'B', spC: SPV === 'C', tabs, mt, reg, gh, gl: d12v ? (d.gl2 || []) : (d.gl || []), hasShort, vw, isStand: view === 'stand' || view === 'd12', isLob: view === 'lob', lgs, lg, sheet: SHEETS[reg], showReg: true, none: false, has: true, d, rows, dd, p, boards, spotUnits, open: !!st.open, toggle: () => this.setState({ open: !st.open }) };
   }
 }
 
