@@ -1964,6 +1964,7 @@ html.cdx #v-comps>.bar>.dxbk:focus-visible{outline:2px solid var(--bam);outline-
 }
 @media (max-width:360px){.prl a{font-size:8.5px}.prl i svg{width:18px!important;height:18px!important}}
 /*tlqc*/.lp-cols.lpq{grid-template-columns:repeat(var(--n),minmax(0,1fr));max-width:calc((100% + 10px) * var(--n) / 6 - 10px)}@media (max-width:1300px){.lp-cols.lpq{grid-template-columns:repeat(var(--n3),minmax(0,1fr));max-width:calc((100% + 10px) * var(--n3) / 3 - 10px)}}@media (max-width:759px){.lp-cols.lpq{grid-template-columns:1fr;max-width:none}}/*tlqc-end*/
+/*phcx*/#xvm .xmcx-row{display:flex;flex-wrap:wrap;gap:8px}#xvm .xmcx-u{width:48px;height:48px;border-radius:9px;flex:none}#xvm .xmcx-f{width:40px;height:40px;border-radius:8px;flex:none}#xvm .xmcx-i{width:38px;height:38px;border-radius:7px;flex:none}#xvm .xmcx-k{display:block;margin:14px 0 8px;font-size:10.5px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:#8d9781}#xvm .xmcx-k:first-child{margin-top:0}#xvm .xmcx-soon{display:flex;align-items:center;gap:12px;margin:14px 0 2px;padding:12px 14px;border-radius:14px;border:1px dashed #3a4a32;background:#10140d}#xvm .xmcx-soon>span{font-size:26px;line-height:1}#xvm .xmcx-soon b{display:block;font:700 15px 'Space Grotesk',Inter,sans-serif;color:#b6e38a}#xvm .xmcx-soon small{display:block;font-size:12px;color:#a9b59c;margin-top:2px}#xvm .xmcx .xall{margin-top:14px}#xvm .xmcx-none{font-size:13px;color:#8d9781}
 </style><style id="abxcss">/* artifact builds (ImpetuousPanda 19 Dec) */
 .abx{margin:8px 0 2px;padding:9px 10px 8px;background:#14130f;border:1px solid #3a2f22;border-radius:8px;font-size:12px;line-height:1.3;color:#cfcabb;text-align:left;min-width:300px;box-sizing:border-box}
 .abx-h{display:flex;align-items:baseline;gap:6px;font-size:10.5px;font-weight:800;letter-spacing:1.1px;text-transform:uppercase;color:#f0a95e;margin-bottom:4px;white-space:nowrap}.abx-h small{margin-left:auto;font-weight:600;letter-spacing:0;text-transform:none;color:#8d8775;font-size:11px}
@@ -2488,7 +2489,7 @@ tbl.addEventListener('pointerout',e=>{const el=e.target.closest('.cu');if(el&&!e
 tbl.addEventListener('click',e=>{const el=e.target.closest('.cu');if(el){cur===el&&Date.now()-tipT>450?hide():showCollab(el);}});
 tbl.addEventListener('focusin',e=>{const el=e.target.closest('.cu');if(el)showCollab(el);});
 const showUnits=(el,touch)=>{const c=D.comps[+el.dataset.u];
-  if(touch&&D.xv&&D.xv[el.dataset.u]&&XM()){openXVM(+el.dataset.u);return;}
+  if(touch&&XM()){openXVM(+el.dataset.u);return;}
   if(D.xv&&D.xv[el.dataset.u]){const X=D.xv[el.dataset.u],tmp=document.createElement('div');tmp.innerHTML=xvHTML(+el.dataset.u);const bd=tmp.querySelector('.xbd');
     const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\*([^*\s][^*]*?)\*/g,'<b>$1</b>');
     tip.className='units qv'+(touch?' touch':'');
@@ -2518,7 +2519,7 @@ tbl.addEventListener('pointerout',e=>{const n=e.target.closest('.name');if(n&&!n
 tbl.addEventListener('click',e=>{const n=e.target.closest('.name');if(!n||e.target.closest('a,.key'))return;const i=n.closest('.row').dataset.i;pinI=pinI===i?null:i;redrawHL();});
 tbl.addEventListener('click',e=>{const nm=e.target.closest('.name');if(!nm||e.target.closest('a,.key,.fav,.tcb,.lvb'))return;const i=nm.closest('.row').dataset.i;
   if(D.xv&&D.xv[i]){e.preventDefault();hide();if(lastPT==='touch'&&XM()){openXVM(+i);return;}toggleXV(i);return;}   // single click/tap on a comp name opens its expanded view
-  if(!XM()){e.preventDefault();hide();toggleXV(i);return;}   // no expanded info yet: the same panel the Dex view shows, with "update coming soon"
+  {e.preventDefault();hide();toggleXV(i);return;}   // no expanded info yet: the same panel the Dex view shows, with "update coming soon"
   const el=e.target.closest('.nm');if(el&&lastPT==='touch'){e.preventDefault();cur===el&&Date.now()-tipT>450?hide():showUnits(el,true);}});
 
 // table size: fit to the screen width by default (never below 50% so icons stay readable)
@@ -3065,7 +3066,7 @@ document.querySelectorAll('.vmode button[data-vm]').forEach(b=>b.addEventListene
 (()=>{const box=document.getElementById('cpt');
   const open=card=>{const i=card.dataset.u;hide();
     if(!XM()&&!DXPH.matches){cxQ='';const q=document.getElementById('cxq');if(q)q.value='';const t=CXT.find(t=>t[0]===cxTab);const pi=cxPar(+i);if(cxFav&&!favs.has(D.comps[pi].n))cxFav=false;if(!cxFav&&(!t||!t[2].includes(D.comps[pi].t)))cxTab='ALL';cxSel=pi;cxVar=+i;cxMode(true,false);cxAuto=true;scrollTo({top:0,behavior:'instant'});requestAnimationFrame(()=>{const r=document.querySelector(`#cxlist .cx-row[data-cxi="${cxSel}"]`),L=document.getElementById('cxlist');if(r&&L)L.scrollTop+=r.getBoundingClientRect().top-L.getBoundingClientRect().top-(L.clientHeight-r.offsetHeight)/2;scrollTo({top:0,behavior:'instant'});});return;}
-    if(D.xv&&D.xv[i]){if(XM()){openXVM(+i);return;}
+    if(XM()){openXVM(+i);return;}if(D.xv&&D.xv[i]){
       const y=scrollY;cptSet(false,false);toggleXV(i);cptBackY=y;
       requestAnimationFrame(()=>{const r=tbl.querySelector(`.row[data-i="${i}"]`);if(r){const top=r.getBoundingClientRect().top+scrollY-110;scrollTo({top,behavior:'instant'});}});return;}
     if(lastPT==='touch'||matchMedia('(hover:none)').matches){showUnits(card,true);return;}
@@ -3781,7 +3782,30 @@ const xvHTML=i=>{const c=D.comps[i],X=D.xv[i];IIX=IIOF(c);
 var xvOpen=null,xvH=0;
 const closeXV=()=>{tbl.querySelectorAll('.row.xopen').forEach(r=>r.classList.remove('xopen'));tbl.querySelectorAll('.xsp').forEach(s=>s.remove());const el=document.getElementById('xv');if(el)el.remove();xvOpen=null;xvH=0;tbl.style.marginLeft=tbl.style.marginRight='';if(cptBackY!=null&&!cptHold)cptBack();};
 const XM=()=>innerWidth<760;
-const openXVM=i=>{hide();let m=document.getElementById('xvm');if(m)m.remove();const c=D.comps[i],X=D.xv[i];
+/*phcx*/const openCXM=i=>{hide();let m=document.getElementById('xvm');if(m)m.remove();const c=D.comps[i];
+  const S=(h,body,cl)=>`<section class="xms${cl?' '+cl:''}">${h?`<h4>${h}</h4>`:''}${body}</section>`;
+  const ui=(u,cl,ring)=>`<span class="ic ${cl}" tabindex="0" data-tip="${esc(u[0])}" style="${pos(u[1])}${ring?`;box-shadow:0 0 0 2px ${CC[u[2]]||'#777'}`:''}"></span>`;
+  const it=xs=>(xs||[]).filter(Boolean).map(x=>`<span class="ic xmcx-i" tabindex="0" data-tip="${esc(x[0])}" style="${pos(x[2])}"></span>`).join('');
+  const xa1=a=>`<div class="xa1" tabindex="0" data-tip="${esc(a[0])}|${esc(a[1])} augment"><div class="ic" style="${pos(a[2])}"></div><span>${esc(a[0])}</span></div>`;
+  const lad=ladBlock(c),mu=muBlock(c),sp=it(c.sp),xa=c.xa||[],tps=TIPS.map((t,k)=>t[7]===c.n?k:-1).filter(k=>k>=0);
+  const html=`<div class="xmcx-soon"><span aria-hidden="true">🐼</span><div><b>+ Info update coming soon</b><small>Board, when to play and variations for this comp are on the way.</small></div></div>`
+    +S('Units',`<div class="xmcx-row">${c.un.map(u=>ui(u,'xmcx-u',1)).join('')}</div>${c.fx&&c.fx.length?`<span class="xmcx-k">Flex</span><div class="xmcx-row">${c.fx.map(u=>ui(u,'xmcx-f')).join('')}</div>`:''}`)
+    +S('Core items',`<div class="xmcx-row">${it(c.core)}</div>${sp?`<span class="xmcx-k">Special items</span><div class="xmcx-row">${sp}</div>`:''}<a class="xall" href="#comp-items?c=${encodeURIComponent(c.n)}">Every unit's itemization →</a>`)
+    +S('',lad||'<h4>Ladder</h4><span class="xmcx-none">No ladder data yet</span>','xmlad')+(mu?S('',mu):'')
+    +S('Best augments',`<div class="xag">${c.a.filter(Boolean).map(xa1).join('')}</div>`)+(xa.length?S('Also good',`<div class="xag xag2">${xa.map(xa1).join('')}</div>`):'')
+    +dykHTML(pickTip(tps,-1),tps);
+  m=document.createElement('div');m.id='xvm';m.className='xmcx';m.style.setProperty('--lv',LV[c.l]||'#555');
+  m.innerHTML=`<div class="xmh"><span class="xmt" style="background:${TB[c.t]||'#777'}">${esc(c.t)}</span><div><b>${esc(c.n)}</b><small>${esc(c.l)}</small></div><button type="button" class="fav xmfav" data-f="${i}" aria-pressed="${favs.has(c.n)}" aria-label="Favourite ${esc(c.n)}">${favs.has(c.n)?'★':'☆'}</button><button type="button" class="xmx" aria-label="Close">✕</button></div><div class="xmb">${html}</div>`;
+  document.body.appendChild(m);document.documentElement.classList.add('xmopen');
+  const VV=window.visualViewport,fitVV=()=>{if(!VV||!m.isConnected)return;m.style.top=VV.offsetTop+'px';m.style.height=VV.height+'px';};
+  if(VV){fitVV();VV.addEventListener('resize',fitVV);VV.addEventListener('scroll',fitVV);setTimeout(fitVV,350);}
+  m.querySelector('.xmx').addEventListener('click',()=>{hide();if(VV){VV.removeEventListener('resize',fitVV);VV.removeEventListener('scroll',fitVV);}m.remove();document.documentElement.classList.remove('xmopen');});
+  m.addEventListener('scroll',hide,{passive:true});
+  m.querySelector('.xmfav').addEventListener('click',e=>{e.stopPropagation();const n=c.n;favs.has(n)?favs.delete(n):favs.add(n);saveFavs();syncFavs();if(typeof cptOn!=='undefined'&&cptOn)cptDraw();});
+  m.addEventListener('click',e=>{let el;
+    if(el=e.target.closest('[data-tip]')){cur===el&&Date.now()-tipT>450?hide():show(el);return;}
+    hide();});};
+const openXVM=i=>{if(!(D.xv&&D.xv[i]))return openCXM(i);hide();let m=document.getElementById('xvm');if(m)m.remove();const c=D.comps[i],X=D.xv[i];
   const src=document.createElement('div');src.innerHTML=xvHTML(i);const g=s=>src.querySelector(s);
   const keys=g('.xkeys'),board=g('.xbd'),augc=g('.xaugs'),varc=g('.xvars');
   const take=(col,from,stop)=>{const out=[];let n=from;while(n&&n!==stop){const nx=n.nextElementSibling;out.push(n);n=nx;}return out;};
@@ -3815,10 +3839,10 @@ const openXVM=i=>{hide();let m=document.getElementById('xvm');if(m)m.remove();co
     if(el=e.target.closest('[data-tip]')){cur===el&&Date.now()-tipT>450?hide():show(el);return;}
     hide();});};
 document.addEventListener('click',e=>{const b=e.target.closest('.xvgo');if(b){e.preventDefault();openXVM(+b.dataset.xvi);}});
-addEventListener('message',e=>{const d=e.data||{};if(d.bamboo!=='kdcomp')return;const f=document.getElementById('kxf');if(!f||e.source!==f.contentWindow)return;const i=D.comps.findIndex(c=>c.n===d.n);if(i>=0&&D.xv&&D.xv[i])openXVM(i);});
+addEventListener('message',e=>{const d=e.data||{};if(d.bamboo!=='kdcomp')return;const f=document.getElementById('kxf');if(!f||e.source!==f.contentWindow)return;const i=D.comps.findIndex(c=>c.n===d.n);if(i>=0&&(XM()||(D.xv&&D.xv[i])))openXVM(i);});
 // phone: leaving the tier list (e.g. "Every unit's itemization" in the comp sheet) closes the open comp sheet (ImpetuousPanda 18 Dec)
 addEventListener('hashchange',()=>{const m=document.getElementById('xvm');if(m&&HB()!=='comps'){const x=m.querySelector('.xmx');if(x)x.click();else{m.remove();document.documentElement.classList.remove('xmopen');}}});
-const toggleXV=i=>{if(XM()){if(D.xv&&D.xv[i])openXVM(+i);return;}const was=xvOpen;cptHold=String(was)!==String(i);closeXV();cptHold=false;if(String(was)===String(i)){pinI=null;apply();return;}
+const toggleXV=i=>{if(XM()){openXVM(+i);return;}const was=xvOpen;cptHold=String(was)!==String(i);closeXV();cptHold=false;if(String(was)===String(i)){pinI=null;apply();return;}
   const el=document.createElement('div');el.id='xv';
   el.className='xv xv-cx';el.innerHTML='<button class="xclose" type="button" aria-label="Close" title="Close">✕</button>'+cxParts(+i).join('');cxFill(el,+i);   // carbon copy of the Dex view, for every comp (ImpetuousPanda 18 Dec)
   tbl.appendChild(el);cxOpenSync();
@@ -3866,7 +3890,7 @@ addEventListener('load',()=>setTimeout(fitHeads,50));addEventListener('hashchang
   const tg=(btn,cls)=>{const b=document.getElementById(btn);b.addEventListener('click',()=>{const on=!R.classList.contains(cls);R.classList.toggle(cls,on);b.setAttribute('aria-expanded',on);});};
   tg('a21t','a21on');
   tbl.addEventListener('click',e=>{if(e.target.closest('.name,[data-tip],.carry,.key,button,a,#xv'))return;const r=e.target.closest('.row');if(!r||!r.closest('.pan')||r.closest('.pan')!==tbl.querySelector('.pan'))return;
-    const i=r.dataset.i;if(D.xv&&D.xv[i]){hide();if(lastPT==='touch'&&XM()){openXVM(+i);return;}toggleXV(i);}else if(!XM()){hide();toggleXV(i);}});})();
+    const i=r.dataset.i;if(D.xv&&D.xv[i]){hide();if(lastPT==='touch'&&XM()){openXVM(+i);return;}toggleXV(i);}else{hide();toggleXV(i);}});})();
 
 
 
