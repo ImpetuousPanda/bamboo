@@ -465,7 +465,8 @@ class Component extends DCLogic {
     const cs = {}; p0.boards.forEach(b => cs[b.comp] = (cs[b.comp] || 0) + 1);
     const p = { ...p0, compsum: Object.entries(cs).map(([k, v]) => v > 1 ? `${k} ×${v}` : k).join(', ') };
     const boards = p0.boards.map(b => ({ ...b, units: b.units.map(u => ({ ...u, items: u.items.map(itm) })) }));
-    const spotUnits = d.spot.best.units.slice(0, 9); const SPV = 'A';   // spotlight side panel: A go-to comps (David 20 Dec); B race / C hot last game kept as alternates const gh = 'Day ' + d.day + ' games', hasShort = d.stand.some(s => s.short);
+    const spotUnits = d.spot.best.units.slice(0, 9); const SPV = 'A';   // spotlight side panel: A go-to comps (David 20 Dec); B race / C hot last game kept as alternates
+    const gh = 'Day ' + d.day + ' games', hasShort = d.stand.some(s => s.short);
     const view = st.view || 'stand';
     const vw = [['stand','Standings'],['lob','Lobbies']].map(([k, t]) => ({ t, on: k === view ? 'true' : 'false', bg: k === view ? '#8fd14f' : 'transparent', fg: k === view ? '#0b0d0a' : '#a9b59c', pick: () => this.setState({ view: k }) }));
     const LS = d.lobs || []; const lk = LS.some(g => g.k === st.lg) ? st.lg : (LS.find(g => g.lobbies.some(l => l.st !== 'final')) || LS[LS.length - 1] || {}).k;
