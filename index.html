@@ -2165,7 +2165,22 @@ html.cpt #v-comps>.bar,html.cpt #v-comps>.a21{display:none!important}
 .apvm>.ap-best{margin-top:12px}
 @media (max-width:759px){.aptb-g{grid-template-columns:1fr}}
 </style>
-</head>
+<style>/*lphx*/
+.lp-fbs{container-type:inline-size}
+.lp-bl{inset:-40px;filter:blur(44px) saturate(1.15);opacity:.22;-webkit-mask-image:linear-gradient(90deg,transparent 35%,#000 80%);mask-image:linear-gradient(90deg,transparent 35%,#000 80%)}
+.lp-po{width:min(30%,270px);height:100%;aspect-ratio:auto;object-position:center 18%;-webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.18) 18%,rgba(0,0,0,.6) 38%,#000 62%);mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.18) 18%,rgba(0,0,0,.6) 38%,#000 62%)}
+.lp-fb::after{background:linear-gradient(90deg,#10140d 0,#10140d 34%,rgba(16,20,13,.86) 50%,rgba(16,20,13,.45) 68%,rgba(16,20,13,.12) 84%,transparent),linear-gradient(0deg,rgba(16,20,13,.55),transparent 45%)}
+.lp-hx{position:absolute;z-index:1;top:50%;left:530px;transform:translateY(-60%);display:flex;flex-direction:column;align-items:flex-start;pointer-events:auto}
+.lp-hx::before{content:'';position:absolute;inset:-26px -34px;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--k) 22%,transparent),transparent);pointer-events:none}
+.lp-hx small{font:900 9.5px Inter,sans-serif;letter-spacing:.16em;color:#8a9a7c;text-transform:uppercase;margin:0 0 5px 2px}
+.lp-hxr{display:flex;gap:3px}.lp-hxr+.lp-hxr{margin:-8px 0 0 18.5px}
+.lp-hxc{position:relative;width:34px;height:39px;flex:none;background:var(--c);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);transition:transform .15s}
+.lp-hxc .ic{position:absolute;inset:2px;width:auto;height:auto;clip-path:inherit;border-radius:0}
+.lp-hxc:hover{transform:translateY(-2px)}
+.lp-fb.on .lp-hx{animation:lpUp .7s .18s cubic-bezier(.2,.7,.2,1) both}
+@media (prefers-reduced-motion:reduce){.lp-fb.on .lp-hx{animation:none}}
+@container (max-width:760px){.lp-hx{display:none}}
+/*lphx-end*/</style></head>
 <body>
 <main class="band">
 <div class="brand">
@@ -3032,7 +3047,7 @@ function cptSide(){const P=(D.patches||[])[0]||{},ch=(P.sections||[]).flatMap(s=
     ${T&&top.length?`<a class="lp-bx" href="#ladder"><h3>Most played · share of boards<span>Ladder →</span></h3><div class="lp-shb">${top.map(([n,v],k)=>`<i style="width:${(100*v[2]/T).toFixed(1)}%;background:${col[k]}"></i>`).join('')}<i style="flex:1;background:#262d20"></i></div><div class="lp-shl">${top.map(([n,v],k)=>`<span style="--c:${col[k]}" title="${esc(n)}"><em style="background-image:url('${art(n)}')"></em>${(100*v[2]/T).toFixed(1)}%</span>`).join('')}</div></a>`:''}</div>`;}
 function cptStrip(){const F=cptFeat();if(!F.length)return '';if(cptSlide>=F.length)cptSlide=0;
   const sl=(f,k)=>{const c=D.comps[f.i],A=D.art&&D.art[c.c[0]],src=A?A.f:'';
-    return `<div class="lp-fb${k===cptSlide?' on':''}" data-k="${k}">${src?`<div class="lp-bl" style="background-image:url('${src}')"></div><img class="lp-po" src="${src}" alt="" loading="lazy">`:''}
+    return `<div class="lp-fb${k===cptSlide?' on':''}" data-k="${k}">${src?`<div class="lp-bl" style="background-image:url('${src}')"></div><img class="lp-po" src="${src}" alt="" loading="lazy">`:''}${/*lphx*/(c.un||[]).length?(()=>{const U=c.un.slice(0,8),h=Math.ceil(U.length/2),cell=u=>`<span class="lp-hxc" style="--c:${CC[u[2]]||'#888'}"><span class="ic" data-tip="${esc(u[0])}" style="${pos(u[1])}"></span></span>`;return `<div class="lp-hx" style="--k:${CC[(c.c||[])[2]]||'#8fd14f'}"><small>Core board</small><div class="lp-hxr">${U.slice(0,h).map(cell).join('')}</div><div class="lp-hxr">${U.slice(h).map(cell).join('')}</div></div>`;})():''}
       <div class="lp-in"><div><div class="lp-kick">${esc(f.k)}</div><h2>${esc(c.n)}</h2><p>${f.why}</p></div>
       <div class="lp-row"><span class="lp-pill" style="--t:${TB[c.t]||'#888'}">${esc(c.t)} TIER</span><span class="lp-pill d">${esc(c.l)}</span>${c.tr?`<span class="lp-pill d"><span class="ic" style="${pos(c.tr[1])}"></span>${esc(c.tr[0])}</span>`:''}
       <span class="lp-its">${(c.core||[]).filter(Boolean).slice(0,3).map(x=>`<span class="ic" data-tip="${esc(x[0])}|${esc(x[1])}" style="${pos(x[2])}"></span>`).join('')}</span>
