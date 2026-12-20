@@ -3931,7 +3931,7 @@ ts.addEventListener('click',e=>{const b=e.target.closest('button');if(b)setT(b.d
 new MutationObserver(load).observe(vc,{attributes:true,attributeFilter:['hidden']});
 addEventListener('message',e=>{const d=e.data||{};
  if(e.source===f.contentWindow){if(d.bamboo==='kdh'){f.style.height=Math.ceil(d.h)+'px';$('kxload').hidden=true;}return;}
- for(const k in F)if(e.source===F[k].contentWindow){if(d.h)F[k].style.height=Math.ceil(d.h)+'px',LD[k].hidden=true;if(d.bamboo==='tplsc')scrollTo({top:F[k].getBoundingClientRect().top+scrollY+d.y-70,behavior:'smooth'});}});
+ for(const k in F)if(e.source===F[k].contentWindow){if(d.h)F[k].style.height=Math.ceil(d.h)+'px',LD[k].hidden=true;if(d.bamboo==='tplsc')scrollTo({top:F[k].getBoundingClientRect().top+scrollY+d.y-70,behavior:'instant'});}});
 setT(tm);set(mode);})();
 </script>
 <script>/* one-row header: keep the open tab in view when the tab strip scrolls */
