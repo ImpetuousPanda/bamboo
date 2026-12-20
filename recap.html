@@ -451,6 +451,7 @@ function amerMsg(what) { const t = new Date(AMER_T); const loc = t.toLocaleStrin
   return Date.now() < AMER_T ? `AMER Day 1 starts ${loc} your time. ${what} fill in after the games.` : `AMER Day 1 is live. ${what} fill in after the day ends.`; }
 const IT = DATA._it, ICONS = DATA._icons;
 function itm(ix) { const [t, p, ab] = IT[ix]; const S = 15;
+  if (typeof p === 'string') return { t, ab: '', st: `width:${S}px;height:${S}px;background-image:url(${p});background-size:cover` };   // items outside the sprite
   return p < 0 ? { t, ab, st: `width:${S}px;height:${S}px` } : { t, ab: '', st: `width:${S}px;height:${S}px;background-image:url(${ICONS});background-size:${16*S}px ${31*S}px;background-position:-${(p%16)*S}px -${Math.floor(p/16)*S}px` }; }
 const SHEETS = { APAC: 'https://set19.apactft.com/tpc1', EMEA: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTu6apPba04TT7u2lHBqXDPZN2gvkB167sNnEABfrCHGRyB-cLtUejLPD7Tf5wHLBr7aaZ165Fy404Z/pubhtml', AMER: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQWpeQnYl0sS5khgUbBRIiJQs_41eTgNji1IeXhoeyaQVu90lTgO3-d5BRL64Ji-G6Z340bx8kg3_Cu/pubhtml' };
 class Component extends DCLogic {
@@ -498,6 +499,7 @@ function amerMsg(what) { const t = new Date(AMER_T); const loc = t.toLocaleStrin
   return Date.now() < AMER_T ? `AMER Day 1 starts ${loc} your time. ${what} fill in after the games.` : `AMER Day 1 is live. ${what} fill in after the day ends.`; }
 const IT = DATA._it, ICONS = DATA._icons;
 function itm(ix, S) { const [t, p, ab] = IT[ix];
+  if (typeof p === 'string') return { t, ab: '', st: `width:${S}px;height:${S}px;background-image:url(${p});background-size:cover` };   // items outside the sprite
   return p < 0 ? { t, ab, st: `width:${S}px;height:${S}px` } : { t, ab: '', st: `width:${S}px;height:${S}px;background-image:url(${ICONS});background-size:${16*S}px ${31*S}px;background-position:-${(p%16)*S}px -${Math.floor(p/16)*S}px` }; }
 function openComp(n) { if (typeof window === 'undefined') return; if (window.parent !== window) window.parent.postMessage({ bamboo: 'kdcomp', n }, '*'); else location.href = 'index.html#comps?open=' + encodeURIComponent(n); }
 class Component extends DCLogic {
