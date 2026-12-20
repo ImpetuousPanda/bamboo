@@ -529,7 +529,7 @@ class Component extends DCLogic {
       { t: 'Best artifacts', s: 'Ornn and artifact items · small samples', rows: d.arts },
       { t: 'Emblems', s: 'avg placement when an emblem was on the board', rows: d.embs } ];
     const rev = d.rev.slice(0, 12).map(b => ({ ...b, units: b.units.map(u => ({ ...u, items: u.items.map(i => itm(i, 11)) })) }));
-    const cmp = DATA[reg + '|cmp'] || []; const hasCmp = cmp.length > 0;
+    const cmp = DATA[reg + '|cmp'] || []; const hasCmp = false;   // Day 1 vs Day 2 table removed (David 20 Dec)
     return { cmp, hasCmp, tabs, mt, so, days, showDays, showReg: true, none: false, has: true, d, kpi, lists, rev };
   }
 }
