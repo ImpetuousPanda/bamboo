@@ -2183,7 +2183,44 @@ html.cpt #v-comps>.bar,html.cpt #v-comps>.a21{display:none!important}
 @container (max-width:760px){.lp-hx{display:none}}
 @container (min-width:1150px){.lp-hx{flex-direction:row;flex-wrap:wrap;transform:translateY(-58%)}.lp-hx small{flex-basis:100%}.lp-hxr{gap:5px}.lp-hxr+.lp-hxr{margin:0 0 0 5px}.lp-hxc{width:46px;height:53px}.lp-hxc .ic{inset:2.5px}.lp-hx::before{inset:-30px -40px}}
 @container (min-width:1400px){.lp-hxc{width:54px;height:62px}.lp-hxc .ic{inset:3px}.lp-hxr{gap:6px}.lp-hxr+.lp-hxr{margin-left:6px}}
-/*lphx-end*/</style></head>
+/*lphx-end*/</style><style>/*adch*/
+@media (min-width:760px){
+.adx{display:grid!important;grid-template-columns:380px minmax(0,1fr) 360px;align-items:start}
+.adx>.dx-side{width:auto}
+.adx>.adx-main{display:flex;flex-direction:column;gap:14px}
+.adx .adx-big{display:flex;flex-direction:column;gap:14px}
+.adx .adx-big>.ap-det,.adx .adx-col{grid-column:auto;grid-row:auto}
+.adx .adx-col{display:flex;flex-direction:column}
+.adc-side .adx-top{padding:14px 14px 4px}
+.adc-h{padding:4px 16px 0;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.adc-h b{font-size:11px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:#a9b59c}
+.adc-h span{font-size:11.5px;color:#7d8873;font-weight:700}
+.adc-sub{margin:4px 16px 4px;font-size:11.5px;color:#7d8873;line-height:1.4}
+.adc-row{position:relative}
+.adc-row .ap-u{width:40px;height:40px;flex:none;border-radius:10px}
+.adc-row[aria-expanded=true]{background:rgba(255,255,255,.06);border-color:var(--c)}
+.adc-row .dx-rn b{font-size:15px}
+.adc-arts{display:flex;gap:3px;flex:none}
+.adc-ab{all:unset;cursor:pointer;display:block;border-radius:6px}
+.adc-ab:focus-visible{outline:2px solid #fff}
+.adc-ab .ap-ic,.adc-xr .ap-ic{width:24px;height:24px;border-radius:6px;overflow:hidden}
+.adc-x{margin:2px 4px 8px 12px;padding:6px 8px;border-left:2px solid var(--c);display:flex;flex-direction:column;gap:2px}
+.adc-xr{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:24px minmax(0,1fr) 44px 46px 34px;align-items:center;gap:8px;padding:4px 6px;border-radius:8px;font-size:12.5px}
+.adc-xr:hover{background:rgba(255,255,255,.05)}.adc-xr:focus-visible{outline:2px solid #fff}
+.adc-xr[aria-current=true]{background:rgba(255,255,255,.08)}
+.adc-xr>span:nth-child(2){font-weight:700;color:#dfe8d2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.adc-xr b{text-align:right;font-weight:800}.adc-xr b.up{color:#8fd14f}.adc-xr b.dn{color:#e57373}
+.adc-xk{cursor:default;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding-top:0;padding-bottom:0}.adc-xk:hover{background:none}.adc-xk>span{color:#7d8873!important;text-align:right}.adc-xk>span:nth-child(2){text-align:left}
+.adc-xr small{color:#7d8873;font-size:11px;text-align:right}
+.adc-xr .dx-av{width:auto;font-size:12.5px}
+}
+@media (min-width:760px) and (max-width:1359px){
+.adx{grid-template-columns:380px minmax(0,1fr)}
+.adx>.adc-side{grid-column:2;position:static;max-height:640px}
+}
+@media (min-width:760px) and (max-width:1100px){.adx{grid-template-columns:320px minmax(0,1fr)}}
+</style>
+</head>
 <body>
 <main class="band">
 <div class="brand">
@@ -2909,7 +2946,28 @@ let adxSort='tier',adxQ='';
 const ADX_PH=matchMedia('(max-width:759px)');
 const adxOn=()=>!ADX_PH.matches;
 const adxAvg=a=>a.ls&&a.ls.g>=150?a.ls.a:null;
-function adxShell(){return `<div class="adx"><aside class="dx-side adx-side"><div class="adx-top"><label for="adxq" style="position:absolute;left:-9999px">Search artifacts</label><input id="adxq" class="dx-q" type="search" placeholder="Search an artifact or unit" autocomplete="off" value="${esc(adxQ)}"></div><div class="cx-lh"><span id="adxcount"></span><span class="cx-sorts" role="group" aria-label="Sort artifacts"><button type="button" data-adxsort="tier" aria-pressed="true" title="Tier order"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M9 16l3-8 3 8M10.2 13h3.6" stroke-linecap="round"/></svg>Tier order</button><button type="button" data-adxsort="avg" aria-pressed="false" title="Sort by ladder average placement"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4v16M8 20l-4-4M8 20l4-4M16 20V4M16 4l-4 4M16 4l4 4"/></svg>Sort by avg</button></span></div><div class="dx-list" id="adxlist"></div></aside><div class="adx-main" id="adxmain"></div></div>`;}
+// ---- champion list beside the artifact card (ImpetuousPanda 20 Dec): tiers from ladder avg place when holding an artifact /*adch*/
+const ADC_TC={S:'#e57373',A:'#f0a95e',B:'#f2cd5c',C:'#8fd14f','–':'#6b7462'},ADC_MIN=100;
+let adcQ='',adcOpen=null,adcL=null;
+function adcData(){if(adcL)return adcL;const m={};
+  D.artp.a.forEach(a=>{const U=a.ls&&a.ls.u;if(!U)return;for(const u in U){if(!D.artp.au[u])continue;const [d,g,av]=U[u],o=m[u]||(m[u]={u,g:0,s:0,sd:0,arts:[]});o.g+=g;o.s+=g*av;o.sd+=g*d;o.arts.push({a,d,g,av});}});
+  return adcL=Object.values(m).map(o=>{o.av=o.s/o.g;o.d=o.sd/o.g;o.arts.sort((p,q)=>p.av-q.av);o.t=o.g<ADC_MIN?'–':o.av<=3.7?'S':o.av<=4.0?'A':o.av<=4.3?'B':'C';return o;}).sort((p,q)=>p.av-q.av);}
+function adcShell(){return `<aside class="dx-side adc-side"><div class="adx-top"><label for="adcq" style="position:absolute;left:-9999px">Search champions</label><input id="adcq" class="dx-q" type="search" placeholder="Search a champion or artifact" autocomplete="off" value="${esc(adcQ)}"></div><div class="adc-h"><b>Best artifact users</b><span id="adccount"></span></div><p class="adc-sub">Tiers from Master+ ladder: avg place when the champion holds an artifact (${ADC_MIN}+ games). Click a champion for each artifact.</p><div class="dx-list" id="adclist"></div></aside>`;}
+function adcList(){const el=document.getElementById('adclist');if(!el)return;const q=adcQ.trim().toLowerCase(),L=adcData();
+  const hit=o=>!q||o.u.toLowerCase().includes(q)||o.arts.some(x=>x.a.n.toLowerCase().includes(q));
+  const row=o=>{const A=D.artp.au[o.u],op=adcOpen===o.u;
+    return `<div class="dx-row adc-row" role="button" tabindex="0" data-adc="${esc(o.u)}" aria-expanded="${op}" style="--c:${ADC_TC[o.t]}"><span class="ap-u" data-apu="${esc(o.u)}" style="--k:${CC[A[0][2]]||'#777'}"><span class="ic" style="${pos(A[0][1])}"></span></span><span class="dx-rn"><b>${esc(o.u)}</b><small>${o.g.toLocaleString('en')} games</small></span><span class="adc-arts">${o.arts.slice(0,3).map(x=>`<button type="button" class="adc-ab" data-apa="${esc(x.a.n)}" aria-label="${esc(x.a.n)} on ${esc(o.u)}: ${x.av.toFixed(2)} avg place">${apIc(x.a.ic)}</button>`).join('')}</span><span class="dx-av ${dxCls(o.av)}">${o.av.toFixed(2)}</span></div>`+
+      (op?`<div class="adc-x" style="--c:${ADC_TC[o.t]}"><div class="adc-xr adc-xk"><span></span><span>Artifact</span><span>Avg</span><span>vs usual</span><span>Games</span></div>${o.arts.map(x=>`<button type="button" class="adc-xr" data-apa="${esc(x.a.n)}" aria-current="${x.a.n===apSel}" title="${esc(x.a.n)} on ${esc(o.u)} · ${x.av.toFixed(2)} avg place · ${x.g} games">${apIc(x.a.ic)}<span>${esc(x.a.n)}</span><span class="dx-av ${dxCls(x.av)}">${x.av.toFixed(2)}</span>${apD(x.d)}<small>${x.g}</small></button>`).join('')}</div>`:'');};
+  let h='',n=0;
+  [['S','S tier'],['A','A tier'],['B','B tier'],['C','C tier'],['–','Fewer than '+ADC_MIN+' games']].forEach(([k,lab])=>{const s=L.filter(o=>o.t===k&&hit(o));if(!s.length)return;n+=s.length;h+=`<div class="dx-gl" style="--c:${ADC_TC[k]}"><i></i>${esc(lab)} · ${s.length}</div>`+s.map(row).join('');});
+  el.innerHTML=h||'<p class="dx-note" style="padding:12px">No champion matches that search.</p>';
+  document.getElementById('adccount').textContent=n+' champion'+(n===1?'':'s');}
+function adcWire(v){if(v.dataset.adcon)return;v.dataset.adcon=1;
+  const tog=r=>{adcOpen=adcOpen===r.dataset.adc?null:r.dataset.adc;adcList();};
+  v.addEventListener('click',e=>{if(e.target.closest('[data-apa]')||e.target.closest('[data-apu]'))return;const r=e.target.closest('[data-adc]');if(r)tog(r);});
+  v.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('[data-adc]')){e.preventDefault();tog(e.target);}});
+  v.addEventListener('input',e=>{if(e.target.id==='adcq'){adcQ=e.target.value;adcList();}});}
+function adxShell(){return `<div class="adx"><aside class="dx-side adx-side"><div class="adx-top"><label for="adxq" style="position:absolute;left:-9999px">Search artifacts</label><input id="adxq" class="dx-q" type="search" placeholder="Search an artifact or unit" autocomplete="off" value="${esc(adxQ)}"></div><div class="cx-lh"><span id="adxcount"></span><span class="cx-sorts" role="group" aria-label="Sort artifacts"><button type="button" data-adxsort="tier" aria-pressed="true" title="Tier order"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M9 16l3-8 3 8M10.2 13h3.6" stroke-linecap="round"/></svg>Tier order</button><button type="button" data-adxsort="avg" aria-pressed="false" title="Sort by ladder average placement"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4v16M8 20l-4-4M8 20l4-4M16 20V4M16 4l-4 4M16 4l4 4"/></svg>Sort by avg</button></span></div><div class="dx-list" id="adxlist"></div></aside><div class="adx-main" id="adxmain"></div>${adcShell()}</div>`;}
 function adxList(){const P=D.artp,q=adxQ.trim().toLowerCase();
   const hit=a=>!q||a.n.toLowerCase().includes(q)||a.us.some(x=>x.u.toLowerCase().includes(q));
   const row=a=>{const av=adxAvg(a),nf=a.nt?a.nt.S:0;return `<button type="button" class="dx-row adx-row" data-adx="${esc(a.n)}" aria-pressed="${a.n===apSel}" style="--c:${AP_TC[a.t]||'#5a6352'}">${apIc(a.ic,'adx-ri')}<span class="dx-rn"><b>${esc(a.n)}</b><small>${a.t?`<i class="cx-tb" style="background:${AP_TC[a.t]}">${esc(a.t)}</i>`:''}${a.us.length} unit${a.us.length===1?'':'s'}${nf?` · S on ${nf}`:''}</small></span><span class="adx-hs">${a.us.slice(0,3).map(x=>apU(x)).join('')}</span><span class="dx-av ${dxCls(av)}">${av!=null?av.toFixed(2):'—'}</span></button>`;};
@@ -2929,11 +2987,11 @@ function adxSideHTML(a){const L=a.ls,T=D.lws&&D.lws.tot||{};let h='';
       ${us.length?`<div class="adx-h2">How each holder does with it</div><div class="adx-bars">${us.map(([u,v])=>{const A=D.artp.au[u],w=(Math.abs(v[0])/mx*50).toFixed(1),g=v[0]<0;
         return `<div class="adx-br">${A?`<span class="ap-u" tabindex="0" data-apu="${esc(u)}" style="--k:${CC[A[0][2]]||'#777'}"><span class="ic" style="${pos(A[0][1])}"></span></span>`:'<span></span>'}<span class="adx-bn">${esc(u)}</span><span class="adx-bt"><i class="${g?'g':'r'}" style="${g?`right:50%`:`left:50%`};width:${w}%"></i></span>${apD(v[0])}<small>${v[1]}</small></div>`;}).join('')}</div><p class="adx-f">Placement when that unit holds it, compared with the unit's usual placement. Minus = better.</p>`:''}</section>`;}
   else h+=`<section class="dx-card adx-lad"><div class="adx-h">Ladder</div><p class="adx-f">Not enough ladder games with ${esc(a.n)} yet.</p></section>`;
-  const cs=adxComps(a);
+  const cs=[];/*adch: On the tier list box removed*/
   if(cs.length)h+=`<section class="dx-card adx-cs"><div class="adx-h">On the tier list</div>${cs.map(o=>{const A=D.artp.au[o.u];return `<button type="button" class="adx-c" data-dxcomp="${esc(o.c.n)}" title="Open ${esc(o.c.n)} in the tier list"><i class="cx-tb" style="background:${TB[o.c.t]||'#777'}">${esc(o.c.t)}</i><span class="ic" style="${pos(o.c.c[1])}"></span><b>${esc(o.c.n)}</b><small>${esc(o.r)}${o.u!==o.c.c[0]?' · '+esc(o.u):''}</small></button>`;}).join('')}</section>`;
   return h;}
 function adxMain(detail,hr){const a=D.artp.a.find(x=>x.n===apSel)||D.artp.a[0];
-  document.getElementById('adxmain').innerHTML=`<div class="adx-big" style="--tc:${AP_TC[a.t]||'#5a6352'}">${detail}<div class="adx-col">${adxSideHTML(a)}</div></div>${hr}`;}
+  document.getElementById('adxmain').innerHTML=`<div class="adx-big" style="--tc:${AP_TC[a.t]||'#5a6352'}">${detail}<div class="adx-col">${adxSideHTML(a)}</div></div>${hr}`;adcWire(document.getElementById('apv'));adcList();}
 function adxWire(v){if(v.dataset.adxon)return;v.dataset.adxon=1;
   v.addEventListener('click',e=>{const r=e.target.closest('[data-adx]');if(r&&!e.target.closest('[data-apu]')){apSel=r.dataset.adx;hide();buildArtp();return;}
     const so=e.target.closest('[data-adxsort]');if(so){adxSort=so.dataset.adxsort;adxList();return;}
