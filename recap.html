@@ -580,7 +580,7 @@ return Component; })
 const root = document.getElementById('kdx');
 let tab = 1, comp = null, R0 = null;
 const NAV = [1, 0, 3, 2], HASH = ['standings', 'stats', 'season', 'graphs'];  // nav order: stats, standings, season (component index)
-const DEF_REG = Date.now() >= Date.UTC(2026, 11, 20, 20, 0) ? 'AMER' : 'EMEA';   // David 20 Dec: Player Standings opens on EMEA until AMER Day 3 starts (assumed 21:00 Warsaw like Day 1), then AMER; other tabs guess by time zone, Comps opens on All
+const DEF_REG = 'AMER';   // David 20 Dec 21:40: Player Standings opens on AMER (Day 3); other tabs guess by time zone, Comps opens on All
 function tzRegion(D, st) { if (st && DEF_REG && D.t1[DEF_REG]) return DEF_REG; const z = (Intl.DateTimeFormat().resolvedOptions().timeZone || ''); const r = /^America/.test(z) ? 'AMER' : /^(Asia|Australia|Pacific)/.test(z) ? 'APAC' : 'EMEA'; return D.t1[r] ? r : 'EMEA'; }
 let userReg = null, compReg = null, FMT_OPEN = false;   // Comps keeps its own region (opens on All); standings tabs share userReg (David 19 Dec)
 function show(i, reg) {
@@ -588,7 +588,7 @@ function show(i, reg) {
   comp = new C({ region: reg }, paint); if (reg) comp.state.reg = reg; paint();
 }
 function paint() {
-  if (comp.state.reg && tab === 1) compReg = comp.state.reg; else if (comp.state.reg) { userReg = comp.state.reg; try { sessionStorage.setItem('kdReg', userReg); } catch (e) {} }
+  if (comp.state.reg && tab === 1) compReg = comp.state.reg; else if (comp.state.reg) { userReg = comp.state.reg; try { sessionStorage.setItem('kdReg2', userReg); } catch (e) {} }
   const vals = comp.renderVals(); const f = document.createDocumentFragment();
   build(document.getElementById('kdT' + (tab + 1)).content, vals, f);
   root.replaceChildren(f);
@@ -619,7 +619,7 @@ if (EMBED && window.ResizeObserver) new ResizeObserver(postH).observe(document.b
 let DATA;
 fetch('recap.json', { cache: 'no-cache' }).then(r => r.json()).then(d => { DATA = d;
   let hi = HASH.indexOf(location.hash.slice(1)), st = {};   // reload keeps the tab and region (sessionStorage, per browser tab)
-  try { st = { t: sessionStorage.getItem('kdTab'), r: sessionStorage.getItem('kdReg') }; } catch (e) {}
+  try { st = { t: sessionStorage.getItem('kdTab'), r: sessionStorage.getItem('kdReg2') }; } catch (e) {}
   if (hi < 0 && st.t !== null && st.t !== undefined && COMPS[+st.t]) hi = +st.t;
   if (st.r && d.t1[st.r]) userReg = st.r;
   if (hi === 2) hi = 1;
