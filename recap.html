@@ -91,10 +91,18 @@ body.kdx-embed #kdx>div{padding:4px 0 8px !important;max-width:none !important}
 </div>
 <div style="display:flex;flex-direction:column;gap:12px;align-items:flex-end;flex:none">
 <div style="display:flex;align-items:center;gap:10px;padding:7px 12px;border-radius:11px;background:rgba(10,14,8,.55);border:1px solid rgba(143,209,79,.28)"><span style="font-size:24px;font-weight:900;color:#fff;line-height:1">{{d.spot.st.big}}</span><span style="display:flex;flex-direction:column;gap:3px"><span style="font-size:10.5px;font-weight:900;letter-spacing:.12em;color:#8fd14f;text-transform:uppercase">{{d.spot.st.sub}}</span><span style="display:flex;align-items:center;gap:6px"><span style="display:flex;gap:3px"><sc-for list="{{d.spot.st.dots}}" as="o" hint-placeholder-count="7"><span style="width:12px;height:5px;border-radius:3px;background:{{o.c}}"></span></sc-for></span><span style="font-size:11px;color:#a9b59c">{{d.spot.st.nx}}</span></span></span></div>
-<div style="display:flex;flex-direction:column;gap:4px;align-items:flex-end">
-<span style="font-size:10px;font-weight:800;letter-spacing:.12em;color:#8b947f">BEST BOARD · {{d.spot.best.g}} · {{d.spot.best.comp}}</span>
-<div style="display:flex;gap:3px"><sc-for list="{{spotUnits}}" as="u" hint-placeholder-count="8"><img src="{{u.img}}" alt="{{u.n}}" title="{{u.n}}" style="width:30px;height:30px;border-radius:7px;object-fit:cover;border:2px solid {{u.ring}}"></sc-for></div>
-</div>
+<sc-if value="{{spA}}" hint-placeholder-val="{{true}}"><div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end">
+<span style="font-size:10px;font-weight:800;letter-spacing:.12em;color:#8b947f">GO-TO COMPS · {{d.spot.n}}</span>
+<div style="display:flex;gap:7px"><sc-for list="{{d.spot.go}}" as="c" hint-placeholder-count="3"><div title="{{c.n}}" style="width:86px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 6px 7px;border-radius:11px;background:rgba(10,14,8,.55);border:1px solid rgba(143,209,79,.22);box-sizing:border-box"><img src="{{c.img}}" alt="" style="width:38px;height:38px;border-radius:9px;object-fit:cover"><span style="font-size:11px;font-weight:800;color:#fff;line-height:1.2;text-align:center;height:26px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical">{{c.n}}</span><span style="font-size:10.5px;color:#a9b59c;white-space:nowrap">×{{c.k}} · <b style="color:{{c.ac}}">{{c.a}}</b></span></div></sc-for></div>
+</div></sc-if>
+<sc-if value="{{spB}}" hint-placeholder-val="{{false}}"><div style="display:flex;flex-direction:column;gap:5px;align-items:stretch;min-width:300px">
+<span style="font-size:10px;font-weight:800;letter-spacing:.12em;color:#8b947f;text-align:right">RACE FOR #1</span>
+<sc-for list="{{d.spot.race}}" as="q" hint-placeholder-count="4"><div style="display:grid;grid-template-columns:16px 18px 112px 1fr 34px 30px;gap:6px;align-items:center;height:18px"><span style="font-size:11px;font-weight:800;color:#8b947f">{{q.r}}</span><img src="{{q.flag}}" alt="" style="width:16px;height:12px;border-radius:2px"><span style="font-size:12px;font-weight:800;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{q.n}}</span><span style="height:6px;border-radius:3px;background:#1a2216"><span style="display:block;height:6px;border-radius:3px;width:{{q.w}};background:linear-gradient(90deg,#5d8f31,#8fd14f)"></span></span><span style="font-size:12px;font-weight:900;color:#fff;text-align:right">{{q.pts}}</span><span style="font-size:11px;font-weight:700;color:#ff9b8a;text-align:right">{{q.gap}}</span></div></sc-for>
+</div></sc-if>
+<sc-if value="{{spC}}" hint-placeholder-val="{{false}}"><div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end">
+<span style="font-size:10px;font-weight:800;letter-spacing:.12em;color:#8b947f">HOT LAST GAME · {{d.spot.hotlab}} · TOP 2s</span>
+<div style="display:flex;gap:8px"><sc-for list="{{d.spot.hot}}" as="c" hint-placeholder-count="4"><div title="{{c.p}} · {{c.n}}" style="position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;width:70px"><img src="{{c.img}}" alt="" style="width:44px;height:44px;border-radius:10px;object-fit:cover;border:2px solid {{c.pc.bg}}"><span style="position:absolute;top:-5px;right:7px;width:17px;height:17px;border-radius:5px;display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;background:{{c.pc.bg}};color:{{c.pc.fg}}">{{c.pl}}</span><span style="font-size:10.5px;font-weight:800;color:#fff;max-width:70px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{c.n}}</span><span style="font-size:10px;color:#a9b59c;max-width:70px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{c.p}}</span></div></sc-for></div>
+</div></sc-if>
 </div>
 </div>
 <div class="kd-kpig" style="flex:1 1 440px;display:grid;grid-template-columns:1fr 1fr;gap:10px"><sc-for list="{{d.kpi}}" as="k" hint-placeholder-count="4"><div style="position:relative;overflow:hidden;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:linear-gradient(135deg,rgba({{k.ac}},.13),rgba({{k.ac}},.02) 60%),#10150d;border:1px solid rgba({{k.ac}},.28);min-width:0">
@@ -457,14 +465,14 @@ class Component extends DCLogic {
     const cs = {}; p0.boards.forEach(b => cs[b.comp] = (cs[b.comp] || 0) + 1);
     const p = { ...p0, compsum: Object.entries(cs).map(([k, v]) => v > 1 ? `${k} ×${v}` : k).join(', ') };
     const boards = p0.boards.map(b => ({ ...b, units: b.units.map(u => ({ ...u, items: u.items.map(itm) })) }));
-    const spotUnits = d.spot.best.units.slice(0, 9); const gh = 'Day ' + d.day + ' games', hasShort = d.stand.some(s => s.short);
+    const spotUnits = d.spot.best.units.slice(0, 9); const SPV = 'A';   // spotlight side panel: A go-to comps (David 20 Dec); B race / C hot last game kept as alternates const gh = 'Day ' + d.day + ' games', hasShort = d.stand.some(s => s.short);
     const view = st.view || 'stand';
     const vw = [['stand','Standings'],['lob','Lobbies']].map(([k, t]) => ({ t, on: k === view ? 'true' : 'false', bg: k === view ? '#8fd14f' : 'transparent', fg: k === view ? '#0b0d0a' : '#a9b59c', pick: () => this.setState({ view: k }) }));
     const LS = d.lobs || []; const lk = LS.some(g => g.k === st.lg) ? st.lg : (LS.find(g => g.lobbies.some(l => l.st !== 'final')) || LS[LS.length - 1] || {}).k;
     const lgs = LS.map(g => { const on = g.k === lk; return { k: g.k, on: on ? 'true' : 'false', bg: on ? '#8fd14f' : 'transparent', fg: on ? '#0b0d0a' : '#a9b59c', bc: on ? '#8fd14f' : '#2a3522', pick: () => this.setState({ lg: g.k }) }; });
     const lg0 = LS.find(g => g.k === lk) || { lab: '', lobbies: [] };
     const lg = { ...lg0, lobbies: lg0.lobbies.map(l => ({ ...l, rows: l.rows.map(q => ({ ...q, go: () => this.setState({ view: 'stand', sel: q.n, open: false, mclosed: false }) })) })) };
-    return { tabs, mt, reg, gh, gl: d.gl || [], hasShort, vw, isStand: view === 'stand', isLob: view === 'lob', lgs, lg, sheet: SHEETS[reg], showReg: true, none: false, has: true, d, rows, dd, p, boards, spotUnits, open: !!st.open, toggle: () => this.setState({ open: !st.open }) };
+    return { spA: SPV === 'A', spB: SPV === 'B', spC: SPV === 'C', tabs, mt, reg, gh, gl: d.gl || [], hasShort, vw, isStand: view === 'stand', isLob: view === 'lob', lgs, lg, sheet: SHEETS[reg], showReg: true, none: false, has: true, d, rows, dd, p, boards, spotUnits, open: !!st.open, toggle: () => this.setState({ open: !st.open }) };
   }
 }
 
