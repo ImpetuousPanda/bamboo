@@ -15,7 +15,7 @@
 
 body{margin:0;background:#0b0d0a;color:#e9eedf;font-family:Inter,system-ui,sans-serif}
 a{color:#c9d2bf}a:hover{color:#fff}
-.kd-ghp{display:none}.kda-row{cursor:pointer}.kda-row:hover{background:#151c11 !important}
+.kd-ghp{display:none}@media (max-width:640px){.kd-kpig{grid-template-columns:1fr!important;flex-basis:100%!important}}.kda-row{cursor:pointer}.kda-row:hover{background:#151c11 !important}
 .kdtw:hover{opacity:1!important;color:#a970ff!important}
 .kda-pick{cursor:pointer}.kda-pick:hover{background:#1a2414 !important}
 .kdx-comp[data-link=y]{cursor:pointer}.kdx-comp[aria-expanded=false]:hover .kdx-bp{background:#8fd14f!important;color:#0b0d0a!important;border-color:#8fd14f!important}
@@ -97,10 +97,12 @@ body.kdx-embed #kdx>div{padding:4px 0 8px !important;max-width:none !important}
 </div>
 </div>
 </div>
-<sc-for list="{{d.kpi}}" as="k" hint-placeholder-count="4"><div style="flex:1 1 190px;display:flex;gap:11px;align-items:center;padding:12px 14px;border-radius:14px;background:#11160e;border:1px solid #1f2a19">
-<sc-if value="{{k.img}}" hint-placeholder-val="{{true}}"><img src="{{k.img}}" alt="" style="width:42px;height:42px;border-radius:10px;object-fit:cover;border:1px solid #2a3522"></sc-if>
-<div style="display:flex;flex-direction:column;gap:2px;min-width:0"><span style="font-size:10px;font-weight:800;letter-spacing:.12em;color:#8b947f;text-transform:uppercase">{{k.k}}</span><span style="font-size:16px;font-weight:900;color:#fff;line-height:1.15">{{k.v}}</span><span style="font-size:11px;color:#a9b59c">{{k.s}}</span></div>
-</div></sc-for>
+<div class="kd-kpig" style="flex:1 1 440px;display:grid;grid-template-columns:1fr 1fr;gap:10px"><sc-for list="{{d.kpi}}" as="k" hint-placeholder-count="4"><div style="position:relative;overflow:hidden;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:linear-gradient(135deg,rgba({{k.ac}},.13),rgba({{k.ac}},.02) 60%),#10150d;border:1px solid rgba({{k.ac}},.28);min-width:0">
+<span aria-hidden="true" style="position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:0 3px 3px 0;background:rgb({{k.ac}})"></span>
+<sc-if value="{{k.img}}" hint-placeholder-val="{{true}}"><img src="{{k.img}}" alt="" style="flex:none;width:48px;height:48px;border-radius:12px;object-fit:cover;border:2px solid rgba({{k.ac}},.55)"></sc-if>
+<sc-if value="{{k.ic}}" hint-placeholder-val="{{false}}"><span aria-hidden="true" style="flex:none;width:48px;height:48px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;font-size:22px;color:rgb({{k.ac}});background:rgba({{k.ac}},.12);border:1px solid rgba({{k.ac}},.35)">{{k.ic}}</span></sc-if>
+<div style="display:flex;flex-direction:column;gap:3px;min-width:0"><span style="font-size:9.5px;font-weight:800;letter-spacing:.13em;color:rgb({{k.ac}});text-transform:uppercase;white-space:nowrap">{{k.k}}</span><span style="display:flex;align-items:center;gap:7px;min-width:0"><sc-if value="{{k.flag}}" hint-placeholder-val="{{false}}"><img src="{{k.flag}}" alt="" style="width:18px;height:13px;border-radius:2px;flex:none"></sc-if><span style="font:700 18px 'Space Grotesk',Inter,sans-serif;color:#fff;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{k.v}}</span></span><span style="font-size:11.5px;line-height:1.35;color:#a9b59c">{{k.s}}</span><sc-if value="{{k.tag}}" hint-placeholder-val="{{false}}"><span style="align-self:flex-start;margin-top:2px;padding:1px 7px;border-radius:999px;font-size:9.5px;font-weight:800;letter-spacing:.04em;color:#c9d2bf;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08)">{{k.tag}}</span></sc-if></div>
+</div></sc-for></div>
 </div>
 <div class="kdt1" style="display:flex;flex-direction:column;gap:16px">
 <div role="tablist" aria-label="Standings view" style="display:flex;align-items:center;gap:4px;padding:4px;border-radius:12px;background:#11160e;border:1px solid #1f2a19;align-self:flex-start"><sc-for list="{{vw}}" as="v" hint-placeholder-count="2"><button type="button" role="tab" aria-selected="{{v.on}}" onClick="{{v.pick}}" style="height:34px;padding:0 16px;border-radius:9px;border:0;cursor:pointer;font:800 13px Inter,sans-serif;background:{{v.bg}};color:{{v.fg}}">{{v.t}}</button></sc-for></div>
