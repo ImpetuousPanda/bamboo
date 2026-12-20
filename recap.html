@@ -15,7 +15,7 @@
 
 body{margin:0;background:#0b0d0a;color:#e9eedf;font-family:Inter,system-ui,sans-serif}
 a{color:#c9d2bf}a:hover{color:#fff}
-.kda-row{cursor:pointer}.kda-row:hover{background:#151c11 !important}
+.kd-ghp{display:none}.kda-row{cursor:pointer}.kda-row:hover{background:#151c11 !important}
 .kdtw:hover{opacity:1!important;color:#a970ff!important}
 .kda-pick{cursor:pointer}.kda-pick:hover{background:#1a2414 !important}
 .kdx-comp[data-link=y]{cursor:pointer}.kdx-comp[aria-expanded=false]:hover .kdx-bp{background:#8fd14f!important;color:#0b0d0a!important;border-color:#8fd14f!important}
@@ -34,9 +34,9 @@ a{color:#c9d2bf}a:hover{color:#fff}
 .kdx-bp{font-size:0!important;padding:0 7px!important;height:20px!important;margin-right:0!important}.kdx-bp::after{content:attr(data-s);font-size:11px}.kdx-bp{padding:0 6px!important}.kdx-so>span{display:none}
 .kdx-ch{letter-spacing:.02em!important;font-size:8.5px!important}
 .kdx-ch{font-size:9px!important;letter-spacing:.04em!important}
-.kda-sh,.kda-row{grid-template-columns:18px minmax(0,1fr) 26px 34px 121px 24px!important;gap:5px!important;padding-left:8px!important;padding-right:8px!important}
+.kda-sh,.kda-row{grid-template-columns:18px minmax(0,1fr) 26px 34px 104px 24px!important;gap:5px!important;padding-left:8px!important;padding-right:8px!important}
 .kda-sh>:nth-child(5),.kda-row>:nth-child(5),.kda-sh>:nth-child(7),.kda-row>:nth-child(7),.kda-sh>:nth-child(8),.kda-row>:nth-child(8),.kda-sh>:nth-child(9),.kda-row>:nth-child(9),.kda-sh>:nth-child(10),.kda-row>:nth-child(10){display:none!important}
-.kda-row>:nth-child(6){gap:2px!important}.kda-row>:nth-child(6)>span,.kda-sh>:nth-child(6)>span{width:15px!important;font-size:9.5px!important}.kda-row>:nth-child(6)>span{height:17px!important}.kda-sh>:nth-child(6){gap:2px!important}.kda-sh>:nth-child(6)>span{font-size:8px!important}
+.kda-row>:nth-child(6){gap:2px!important}.kda-row>:nth-child(6)>span{width:15px!important;height:17px!important;font-size:9.5px!important}.kda-row .kd-sl0,.kda-sh .kd-glh{display:none!important}.kda-sh .kd-ghp{display:inline!important}
 .kda-sh{font-size:9px!important;letter-spacing:.04em!important}
 }
 .kdx-cv{flex:none;height:24px;padding:0 9px;border-radius:6px;border:1px solid #3d5a26;background:#131a11;color:#cfe8b8;font:800 11px Inter,sans-serif;cursor:pointer}.kdx-cv:hover{background:#8fd14f;color:#0b0d0a}.kdx-comp[data-link=y]:hover{filter:brightness(1.25)}.kdx-comp[data-link=y]:hover span[style*='font-size:16px']{text-decoration:underline}
@@ -109,7 +109,7 @@ body.kdx-embed #kdx>div{padding:4px 0 8px !important;max-width:none !important}
 <section aria-label="Standings" style="flex:1 1 640px;min-width:0;border-radius:14px;background:#0f130d;border:1px solid #1f2a19;overflow:hidden">
 <div style="display:flex;align-items:baseline;gap:10px;padding:13px 16px;border-bottom:1px solid #1f2a19;flex-wrap:wrap"><h2 style="margin:0;font-size:16px;font-weight:900">Standings</h2><span style="font-size:12px;color:#8b947f">click a player to see their boards · career = Tier 1 avg since Set 11</span></div>
 <div style="overflow-x:auto"><div class="kda-stw" style="min-width:700px">
-<div class="kda-sh" style="display:grid;grid-template-columns:24px 170px 34px 40px 46px 164px 1fr 40px 40px 44px 30px;gap:7px;padding:7px 14px;font-size:10px;font-weight:800;letter-spacing:.08em;color:#6d7566;text-transform:uppercase"><span>#</span><span>Player</span><span>Pts</span><span>Avg</span><span>Top4%</span><span style="display:flex;gap:3px"><sc-for list="{{gl}}" as="h" hint-placeholder-count="7"><span style="width:20px;text-align:center;letter-spacing:0">{{h}}</span></sc-for></span><span></span><span title="Share of boards on reroll comps">RR%</span><span title="Unique comps ÷ games">Flex%</span><span>Career</span><span></span></div>
+<div class="kda-sh" style="display:grid;grid-template-columns:24px 170px 34px 40px 46px 164px 1fr 40px 40px 44px 30px;gap:7px;padding:7px 14px;font-size:10px;font-weight:800;letter-spacing:.08em;color:#6d7566;text-transform:uppercase"><span>#</span><span>Player</span><span>Pts</span><span>Avg</span><span>Top4%</span><span><span class="kd-ghp">{{gh}}</span><span class="kd-glh" style="display:flex;gap:3px"><sc-for list="{{gl}}" as="h" hint-placeholder-count="7"><span style="width:20px;text-align:center;letter-spacing:0">{{h}}</span></sc-for></span></span><span></span><span title="Share of boards on reroll comps">RR%</span><span title="Unique comps ÷ games">Flex%</span><span>Career</span><span></span></div>
 <sc-for list="{{rows}}" as="s" hint-placeholder-count="32">
 <sc-if value="{{s.cut}}" hint-placeholder-val="{{false}}"><div style="display:flex;align-items:center;gap:10px;padding:7px 14px;font-size:10.5px;font-weight:900;letter-spacing:.12em;color:{{s.cutc}};text-transform:uppercase;background:{{s.cutbg}}"><span style="flex:1;height:1px;background:{{s.cutl}}"></span>{{s.cut}}<span style="flex:1;height:1px;background:{{s.cutl}}"></span></div></sc-if>
 <div class="kda-row" role="button" tabindex="0" aria-pressed="{{s.on}}" onClick="{{s.pick}}" style="display:grid;grid-template-columns:24px 170px 34px 40px 46px 164px 1fr 40px 40px 44px 30px;gap:7px;align-items:center;height:32px;padding:0 14px;border-top:1px solid #161c13;background:{{s.bg}};box-shadow:{{s.sh}};opacity:{{s.op}}">
@@ -118,7 +118,7 @@ body.kdx-embed #kdx>div{padding:4px 0 8px !important;max-width:none !important}
 <span style="font-size:13px;font-weight:900;color:#fff">{{s.pts}}</span>
 <span style="font-size:12.5px;font-weight:800;color:{{s.ac}}">{{s.a}}</span>
 <span style="font-size:12px;color:#c9d2bf">{{s.t4p}}</span>
-<span style="display:flex;gap:3px"><sc-for list="{{s.slots}}" as="c" hint-placeholder-count="7"><span title="{{c.t}}" style="box-sizing:border-box;width:20px;height:20px;border-radius:5px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;background:{{c.bg}};color:{{c.fg}};border:{{c.b}}">{{c.v}}</span></sc-for></span>
+<span style="display:flex;gap:3px"><sc-for list="{{s.slots}}" as="c" hint-placeholder-count="7"><span class="{{c.cl}}" title="{{c.t}}" style="box-sizing:border-box;width:20px;height:20px;border-radius:5px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;background:{{c.bg}};color:{{c.fg}};border:{{c.b}}">{{c.v}}</span></sc-for></span>
 <span></span><span style="font-size:12px;color:#c9d2bf">{{s.rr}}</span><span style="font-size:12px;color:#c9d2bf">{{s.flex}}</span><span style="font-size:12px;font-weight:700;color:#a9b59c">{{s.car}}</span>
 <img src="{{s.fimg}}" alt="{{s.fn}}" title="{{s.fn}}" style="width:24px;height:24px;border-radius:6px;object-fit:cover;border:1px solid #2a3522">
 </div>
