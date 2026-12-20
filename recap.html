@@ -324,15 +324,15 @@ body.kdx-embed #kdx>div{padding:4px 0 8px !important;max-width:none !important}
 </nav>
 
 <div class="kdt3" style="display:flex;flex-direction:column;gap:16px">
-<div style="display:flex;flex-direction:column;gap:4px"><h2 style="margin:0;font-family:'Space Grotesk',Inter,sans-serif;font-size:24px;font-weight:700;color:#fff">TPC Set 19 season</h2><span style="font-size:13px;color:#a9b59c">3 Cups per region (K/DA, True Damage, Ionic Spark) · the same 32 players per region all season · standings below update after every Cup day</span></div>
+<div style="display:flex;flex-direction:column;gap:4px"><h2 style="margin:0;display:flex;align-items:center;gap:10px;font-family:'Space Grotesk',Inter,sans-serif;font-size:24px;font-weight:700;color:#fff"><img src="tour/tpc.webp" alt="" style="width:30px;height:30px;object-fit:contain;flex:none">TPC Set 19 - Prismatic Tour</h2><span style="font-size:13px;color:#a9b59c">3 Cups per region (K/DA, True Damage, Ionic Spark) · the same 32 players per region all season · finished Cups rank players by TPC Pro Points earned (PP), Cups still running by Cup points</span></div>
 <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px">
 <sc-for list="{{d.cols}}" as="col" hint-placeholder-count="3"><section aria-label="{{col.R}} standings" style="border-radius:14px;background:#0f130d;border:1px solid #1f2a19;overflow:hidden">
 <div style="display:flex;align-items:baseline;gap:8px;padding:12px 14px;border-bottom:1px solid #1f2a19"><h3 style="margin:0;font-size:16px;font-weight:900">{{col.R}}</h3><span style="font-size:11.5px;color:{{col.sc}}">{{col.sub}}</span></div>
-<div style="display:grid;grid-template-columns:22px 1fr 32px 38px;gap:6px;padding:6px 14px;font-size:10px;font-weight:800;letter-spacing:.08em;color:#6d7566;text-transform:uppercase"><span>#</span><span>Player</span><span>Pts</span><span>Avg</span></div>
+<div style="display:grid;grid-template-columns:22px 1fr 32px 38px;gap:6px;padding:6px 14px;font-size:10px;font-weight:800;letter-spacing:.08em;color:#6d7566;text-transform:uppercase"><span>#</span><span>Player</span><span title="{{col.pht}}">{{col.ph}}</span><span>Avg</span></div>
 <sc-for list="{{col.rows}}" as="r" hint-placeholder-count="32"><div style="display:grid;grid-template-columns:22px 1fr 32px 38px;gap:6px;align-items:center;height:25px;padding:0 14px;border-top:1px solid #151a12;opacity:{{r.op}}">
 <span style="font-size:11.5px;font-weight:800;color:#8b947f">{{r.r}}</span>
 <span style="display:flex;align-items:center;gap:6px;min-width:0"><img src="{{r.flag}}" alt="" style="width:16px;height:12px;border-radius:2px;flex:none"><span style="font-size:12.5px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{r.n}}</span><sc-if value="{{r.tw}}" hint-placeholder-val="{{false}}"><a class="kdtw" href="{{r.tw}}" target="_blank" rel="noopener" title="Watch {{r.n}} on Twitch" aria-label="Watch {{r.n}} on Twitch" style="flex:none;display:inline-flex;align-items:center;justify-content:center;width:12px;height:12px;color:#8f7cc4;opacity:.75"><svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor" aria-hidden="true"><path d="M4.3 3 3 6.4v13.1h4.6V22h2.6l2.5-2.5h3.7l5-5V3H4.3zm15.4 10.6-2.9 2.9h-4.6l-2.5 2.5v-2.5H5.8V4.7h13.9v8.9zM16.8 7.6h-1.7v5h1.7v-5zm-4.6 0h-1.7v5h1.7v-5z"/></svg></a></sc-if></span>
-<span style="font-size:12.5px;font-weight:900">{{r.pts}}</span>
+<span style="font-size:12.5px;font-weight:900" title="{{r.pt}}">{{r.pts}}</span>
 <span style="font-size:12px;font-weight:800;color:{{r.ac}}">{{r.a}}</span>
 </div></sc-for>
 </section></sc-for>
@@ -580,7 +580,7 @@ return Component; })
 const root = document.getElementById('kdx');
 let tab = 1, comp = null, R0 = null;
 const NAV = [1, 0, 3, 2], HASH = ['standings', 'stats', 'season', 'graphs'];  // nav order: stats, standings, season (component index)
-const DEF_REG = 'EMEA';   // David 20 Dec: Player Standings opens on the region whose event is on now (EMEA Day 3); other tabs guess by time zone, Comps opens on All (set '' to go back to time-zone guessing)
+const DEF_REG = Date.now() >= Date.UTC(2026, 11, 20, 20, 0) ? 'AMER' : 'EMEA';   // David 20 Dec: Player Standings opens on EMEA until AMER Day 3 starts (assumed 21:00 Warsaw like Day 1), then AMER; other tabs guess by time zone, Comps opens on All
 function tzRegion(D, st) { if (st && DEF_REG && D.t1[DEF_REG]) return DEF_REG; const z = (Intl.DateTimeFormat().resolvedOptions().timeZone || ''); const r = /^America/.test(z) ? 'AMER' : /^(Asia|Australia|Pacific)/.test(z) ? 'APAC' : 'EMEA'; return D.t1[r] ? r : 'EMEA'; }
 let userReg = null, compReg = null, FMT_OPEN = false;   // Comps keeps its own region (opens on All); standings tabs share userReg (David 19 Dec)
 function show(i, reg) {
