@@ -417,6 +417,7 @@ body.kdx-embed #kdx>div{padding:4px 0 8px !important;max-width:none !important}
 <script>
 const EMBED = /[?&]embed=1/.test(location.search);
 if (EMBED) document.body.classList.add('kdx-embed');
+const ONLY = (location.search.match(/[?&]only=(\w+)/) || [])[1] === 'season';   /*only1*/ if (ONLY) document.body.classList.add('kdx-only');
 class DCLogic { constructor(props, rr) { this.props = props; this.state = {}; this._rr = rr; } setState(p) { this.state = { ...this.state, ...p }; this._rr(); } }
 const SVG = 'http://www.w3.org/2000/svg';
 function get(sc, p) { p = p.trim(); if (p === 'true') return true; if (p === 'false') return false; let v = sc; for (const k of p.split('.')) { if (v == null) return undefined; v = v[k]; } return v; }
@@ -591,6 +592,7 @@ function paint() {
   const vals = comp.renderVals(); const f = document.createDocumentFragment();
   build(document.getElementById('kdT' + (tab + 1)).content, vals, f);
   root.replaceChildren(f);
+  if (ONLY) { const lg = root.querySelector('.kdx-logo'); if (lg) lg.parentElement.style.display = 'none'; }   // TPC Hub shows its own tabs, not the Cup header
   if (tab === 0) {   // narrow screens: the player's comps open right under their row (tap the row again to close)
     const pp = root.querySelector('section[aria-label="Player comps"]');
     if (pp && matchMedia('(max-width:1199px)').matches) {
@@ -600,7 +602,8 @@ function paint() {
     }
   }
   root.querySelectorAll('nav[aria-label="Tournament sections"]').forEach(nv => { nv.classList.add('kdx-nav'); nv.setAttribute('role', 'tablist');
-    [...nv.children].forEach((s, i) => { const tl = s.querySelector('.kdx-tl'); if (tl && matchMedia('(max-width:760px)').matches) tl.textContent = tl.dataset.sh; s.setAttribute('role', 'tab'); s.tabIndex = 0; s.setAttribute('aria-selected', NAV[i] === tab);
+    if (ONLY) { nv.style.display = 'none'; return; }
+    [...nv.children].forEach((s, i) => { if (NAV[i] === 2) { s.style.display = 'none'; return; } const tl = s.querySelector('.kdx-tl'); if (tl && matchMedia('(max-width:760px)').matches) tl.textContent = tl.dataset.sh; s.setAttribute('role', 'tab'); s.tabIndex = 0; s.setAttribute('aria-selected', NAV[i] === tab);
       const ci = NAV[i]; const go = () => { const r = comp.state.reg || comp.props.region; show(ci, r); try { sessionStorage.setItem('kdTab', ci); } catch (e) {} if (!EMBED) history.replaceState(null, '', '#' + HASH[ci]); };
       s.addEventListener('click', go); s.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } }); }); });
   const fb = root.querySelector('.kdx-fmtb'), fp = root.querySelector('.kdx-fmtp');
@@ -619,7 +622,8 @@ fetch('recap.json', { cache: 'no-cache' }).then(r => r.json()).then(d => { DATA 
   try { st = { t: sessionStorage.getItem('kdTab'), r: sessionStorage.getItem('kdReg') }; } catch (e) {}
   if (hi < 0 && st.t !== null && st.t !== undefined && COMPS[+st.t]) hi = +st.t;
   if (st.r && d.t1[st.r]) userReg = st.r;
-  show(hi >= 0 ? hi : 1, tzRegion(d));
+  if (hi === 2) hi = 1;
+  show(ONLY ? 2 : hi >= 0 ? hi : 1, tzRegion(d));
 }).catch(() => { root.innerHTML = '<p class="kdx-load">Could not load the recap. Try reloading the page.</p>'; });
 </script>
 <script>/* Twitch LIVE badges: decapi.me uptime per on-screen player, cached 2 min (sessionStorage) */

@@ -2010,6 +2010,7 @@ html.cdx #v-comps>.bar>.dxbk:focus-visible{outline:2px solid var(--bam);outline-
 @keyframes kxp{50%{box-shadow:0 0 0 6px rgba(255,90,90,0)}}
 #kxf{display:block;width:100%;height:900px;border:0;background:transparent}
 .kxload{color:#8b947f;font-size:13px;margin:8px 0}
+/*tph1*/.tpsw{display:flex;gap:4px;width:max-content;max-width:100%;margin:-6px 0 14px;padding:3px;border-radius:10px;background:#0f130d;border:1px solid #1f2a19}.tpsw button{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 13px;border:0;border-radius:8px;background:none;color:#a9b59c;font:700 13px Inter,sans-serif;cursor:pointer}.tpsw button:hover{color:#fff}.tpsw button[aria-selected=true]{background:#25331d;color:#fff}.tpnew{font-size:10px;font-weight:800;background:#8fd14f;color:#10180a;border-radius:5px;padding:1px 5px}.tpf{display:block;width:100%;height:900px;border:0;background:transparent}
 /* ---- Esports tab v2 (D+, 18 Dec): now/next strip, compact months, roadmap, tournament cards ---- */
 #v-cal .evnext{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:4px 0 14px;padding:0;border:0;background:none;width:auto;max-width:none}
 #v-cal .e2now,#v-cal .e2nx{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;min-height:40px;padding:5px 8px 5px 12px;border-radius:10px;background:#121810;border:1px solid #222d1b;box-sizing:border-box}
@@ -2289,8 +2290,9 @@ html.cpt #v-comps>.bar,html.cpt #v-comps>.a21{display:none!important}
 <div class="cvt" id="cvt"></div>
 </section>
 <section id="v-cal" hidden>
-<div class="kxsw" id="kxsw" role="tablist" aria-label="Esports view"><button type="button" role="tab" data-m="rec" aria-selected="false"><i class="kxdot" id="kxdot" hidden></i>K/DA Cup Hub</button><button type="button" role="tab" data-m="cal" aria-selected="false">Calendar</button></div>
+<div class="kxsw" id="kxsw" role="tablist" aria-label="Esports view"><button type="button" role="tab" data-m="cal" aria-selected="false">Calendar</button><button type="button" role="tab" data-m="rec" aria-selected="false"><i class="kxdot" id="kxdot" hidden></i>K/DA Cup Hub</button><button type="button" role="tab" data-m="tpc" aria-selected="false">TPC Hub</button></div>
 <div id="kxrec" hidden><iframe id="kxf" title="K/DA Cup Hub" scrolling="no"></iframe><p class="kxload" id="kxload">Loading the K/DA Cup Hub…</p></div>
+<div id="kxtpc" hidden><div class="tpsw" id="tpsw" role="tablist" aria-label="TPC Hub"><button type="button" role="tab" data-t="std" aria-selected="false">TPC Standings</button><button type="button" role="tab" data-t="lad" aria-selected="false">TPC Ladder Stats<span class="tpnew">NEW</span></button></div><div id="tpw1"><iframe id="tpf1" class="tpf" title="TPC Standings" scrolling="no"></iframe><p class="kxload" id="tpl1">Loading TPC Standings…</p></div><div id="tpw2" hidden><iframe id="tpf2" class="tpf" title="TPC Ladder Stats" scrolling="no"></iframe><p class="kxload" id="tpl2">Loading TPC Ladder Stats…</p></div></div>
 <div id="kxcal">
 <div class="evnext" id="evnext" hidden></div>
 <div class="bar" role="group" aria-label="Highlight event type" id="evchips"></div>
@@ -3914,17 +3916,23 @@ addEventListener('load',()=>setTimeout(fitHeads,50));addEventListener('hashchang
 document.documentElement.classList.add('tl0');
 </script>
 <script>
-/* K/DA Cup recap in the Esports tab: recap first while the Cup is live (KX window, UTC) */
+/* Esports tab: Calendar | K/DA Cup Hub | TPC Hub; the Cup hub opens first while the Cup is live (KX window, UTC) */ /*tph1*/
 (()=>{const KX={s:Date.UTC(2026,11,18,0,0),e:Date.UTC(2026,11,21,9,0)};
-const vc=document.getElementById('v-cal'),sw=document.getElementById('kxsw'),rc=document.getElementById('kxrec'),cal=document.getElementById('kxcal'),f=document.getElementById('kxf');
-if(!vc||!sw||!f)return;const live=Date.now()>=KX.s&&Date.now()<KX.e;document.getElementById('kxdot').hidden=!live;
-let mode=(()=>{try{return sessionStorage.getItem('kxMode')}catch(e){}})()||(live?'rec':'cal');
-const load=()=>{if(mode==='rec'&&!vc.hidden&&!f.getAttribute('src'))f.src='recap.html?embed=1&v='+Math.floor(Date.now()/6e5);};
-const set=m=>{mode=m;try{sessionStorage.setItem('kxMode',m)}catch(e){}rc.hidden=m!=='rec';cal.hidden=m!=='cal';sw.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.m===m));load();};
+const $=i=>document.getElementById(i),vc=$('v-cal'),sw=$('kxsw'),rc=$('kxrec'),cal=$('kxcal'),f=$('kxf'),tp=$('kxtpc'),ts=$('tpsw'),F={std:$('tpf1'),lad:$('tpf2')},W={std:$('tpw1'),lad:$('tpw2')},LD={std:$('tpl1'),lad:$('tpl2')};
+if(!vc||!sw||!f||!tp)return;const live=Date.now()>=KX.s&&Date.now()<KX.e;$('kxdot').hidden=!live;
+const gs=k=>{try{return sessionStorage.getItem(k)}catch(e){}},ss=(k,v)=>{try{sessionStorage.setItem(k,v)}catch(e){}};
+let mode=gs('kxMode');if(!['cal','rec','tpc'].includes(mode))mode=live?'rec':'cal';let tm=gs('tpMode');if(!F[tm])tm='std';
+const V=Math.floor(Date.now()/6e5),URL={std:'recap.html?embed=1&only=season&v=',lad:'tpcladder.html?embed=1&v='};
+const load=()=>{if(vc.hidden)return;if(mode==='rec'&&!f.getAttribute('src'))f.src='recap.html?embed=1&v='+V;if(mode==='tpc'&&!F[tm].getAttribute('src'))F[tm].src=URL[tm]+V;};
+const set=m=>{mode=m;ss('kxMode',m);rc.hidden=m!=='rec';cal.hidden=m!=='cal';tp.hidden=m!=='tpc';sw.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.m===m));load();};
+const setT=t=>{tm=t;ss('tpMode',t);for(const k in W)W[k].hidden=k!==t;ts.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));load();};
 sw.addEventListener('click',e=>{const b=e.target.closest('button');if(b)set(b.dataset.m);});
+ts.addEventListener('click',e=>{const b=e.target.closest('button');if(b)setT(b.dataset.t);});
 new MutationObserver(load).observe(vc,{attributes:true,attributeFilter:['hidden']});
-addEventListener('message',e=>{if(e.source!==f.contentWindow)return;const d=e.data||{};if(d.bamboo==='kdh'){f.style.height=Math.ceil(d.h)+'px';document.getElementById('kxload').hidden=true;}});
-set(mode);})();
+addEventListener('message',e=>{const d=e.data||{};
+ if(e.source===f.contentWindow){if(d.bamboo==='kdh'){f.style.height=Math.ceil(d.h)+'px';$('kxload').hidden=true;}return;}
+ for(const k in F)if(e.source===F[k].contentWindow){if(d.h)F[k].style.height=Math.ceil(d.h)+'px',LD[k].hidden=true;if(d.bamboo==='tplsc')scrollTo({top:F[k].getBoundingClientRect().top+scrollY+d.y-70,behavior:'smooth'});}});
+setT(tm);set(mode);})();
 </script>
 <script>/* one-row header: keep the open tab in view when the tab strip scrolls */
 (()=>{const h=document.querySelector('.brand header.top');if(!h)return;const f=()=>setTimeout(()=>{if(h.scrollWidth<=h.clientWidth+2)return;const a=h.querySelector('[aria-current]');if(!a)return;const l=a.getBoundingClientRect().left-h.getBoundingClientRect().left+h.scrollLeft;h.scrollLeft=Math.max(0,l-40);},60);new MutationObserver(f).observe(h,{subtree:true,attributes:true,attributeFilter:['aria-current']});addEventListener('load',f);})();
