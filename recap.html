@@ -18,7 +18,7 @@
 
 body{margin:0;background:#0b0d0a;color:#e9eedf;font-family:Inter,system-ui,sans-serif}
 a{color:#c9d2bf}a:hover{color:#fff}
-.kd-ghp{display:none}@media (max-width:640px){.kd-kpig{grid-template-columns:1fr!important;flex-basis:100%!important}}.kda-row{cursor:pointer}.kda-row:hover{background:#151c11 !important}
+.kd-ghp{display:none}@media (max-width:640px){.kd-vod{position:static!important;margin-top:10px;padding:8px 14px 8px 10px!important;font-size:13px!important}.kd-kpig{grid-template-columns:1fr!important;flex-basis:100%!important}}.kda-row{cursor:pointer}.kda-row:hover{background:#151c11 !important}
 .kdtw:hover{opacity:1!important;color:#a970ff!important}
 .kda-pick{cursor:pointer}.kda-pick:hover{background:#1a2414 !important}
 .kdx-comp[data-link=y]{cursor:pointer}.kdx-comp[aria-expanded=false]:hover .kdx-bp{background:#8fd14f!important;color:#0b0d0a!important;border-color:#8fd14f!important}
@@ -84,7 +84,7 @@ body.kdx-embed #kdx>div{padding:4px 0 8px !important;max-width:none !important}
 <sc-if value="{{none}}" hint-placeholder-val="{{false}}"><div style="padding:60px 20px;text-align:center;border:1px dashed #2a3522;border-radius:14px;color:#a9b59c;font-size:15px">{{amer}}</div></sc-if>
 <sc-if value="{{has}}" hint-placeholder-val="{{true}}">
 <div style="display:flex;flex-wrap:wrap;gap:12px">
-<sc-if value="{{champ}}" hint-placeholder-val="{{false}}"><a href="{{champ}}" target="_blank" rel="noopener" title="Open full size" style="flex:1 1 100%;display:block;line-height:0"><img src="{{champ}}" alt="{{d.spot.n}}, K/DA Cup {{reg}} Champion" style="width:100%;height:auto;aspect-ratio:1600/580;border-radius:14px;border:1px solid #232a1d"></a></sc-if><sc-if value="{{noChamp}}" hint-placeholder-val="{{true}}">
+<sc-if value="{{champ}}" hint-placeholder-val="{{false}}"><div style="flex:1 1 100%;position:relative;line-height:0"><a href="{{champ}}" target="_blank" rel="noopener" title="Open full size" style="display:block;line-height:0"><img src="{{champ}}" alt="{{d.spot.n}}, K/DA Cup {{reg}} Champion" style="width:100%;height:auto;aspect-ratio:1600/580;border-radius:14px;border:1px solid #232a1d"></a><sc-if value="{{vod}}" hint-placeholder-val="{{false}}"><a href="{{vod}}" target="_blank" rel="noopener" class="kd-vod" style="position:absolute;left:3.2%;bottom:7%;display:inline-flex;align-items:center;gap:10px;padding:10px 16px 10px 12px;border-radius:12px;background:#231d33;border:1px solid #4d3f75;color:#ece6ff;text-decoration:none;font:800 14px Inter,sans-serif;line-height:1.1;box-shadow:0 6px 18px rgba(0,0,0,.3)"><span style="width:26px;height:26px;border-radius:50%;background:#6f58b8;display:inline-flex;align-items:center;justify-content:center"><svg width="12" height="12" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></span><span style="display:flex;flex-direction:column;gap:2px"><span>Watch the final game</span><span style="font-size:11px;font-weight:600;color:#a99bd1">{{vodlab}}</span></span></a></sc-if></div></sc-if><sc-if value="{{noChamp}}" hint-placeholder-val="{{true}}">
 <div style="flex:2 1 520px;display:flex;gap:16px;align-items:center;padding:16px 18px;border-radius:14px;background:linear-gradient(135deg,rgba(143,209,79,.16),rgba(143,209,79,.03));border:1px solid rgba(143,209,79,.5)">
 <img src="{{d.spot.cimg}}" alt="" style="width:76px;height:76px;border-radius:14px;border:2px solid #8fd14f;object-fit:cover;flex:none">
 <div style="display:flex;flex-direction:column;gap:5px;min-width:0;flex:1">
@@ -473,6 +473,8 @@ class Component extends DCLogic {
     const p = { ...p0, compsum: Object.entries(cs).map(([k, v]) => v > 1 ? `${k} ×${v}` : k).join(', ') };
     const boards = p0.boards.map(b => ({ ...b, units: b.units.map(u => ({ ...u, items: u.items.map(itm) })) }));
     const CHAMP = { APAC: 'kda/champ_apac_w2.webp' };   // champion graphic replaces the spotlight once the region's Cup is over (David 20 Dec)
+    const VOD = { APAC: ['https://www.twitch.tv/videos/2963876580?t=02h59m14s', 'Twitch VOD · Day 3 Game 5'] };
+    const vod = champ_ok => champ_ok && VOD[reg] ? VOD[reg] : ['', ''];
     const champ = d.day === 3 && /CHAMPION/.test(d.spot.lab || '') && CHAMP[reg] || '';
     const spotUnits = d.spot.best.units.slice(0, 9); const SPV = 'A';   // spotlight side panel: A go-to comps (David 20 Dec); B race / C hot last game kept as alternates
     const gh = d.day === 3 && st.view === 'd12' ? 'Day 2 games' : 'Day ' + d.day + ' games', hasShort = d.stand.some(s => s.short);
@@ -482,7 +484,7 @@ class Component extends DCLogic {
     const lgs = LS.map(g => { const on = g.k === lk; return { k: g.k, on: on ? 'true' : 'false', bg: on ? '#8fd14f' : 'transparent', fg: on ? '#0b0d0a' : '#a9b59c', bc: on ? '#8fd14f' : '#2a3522', pick: () => this.setState({ lg: g.k }) }; });
     const lg0 = LS.find(g => g.k === lk) || { lab: '', lobbies: [] };
     const lg = { ...lg0, lobbies: lg0.lobbies.map(l => ({ ...l, rows: l.rows.map(q => ({ ...q, go: () => this.setState({ view: 'stand', sel: q.n, open: false, mclosed: false }) })) })) };
-    return { champ, noChamp: !champ, kcols: champ ? 'repeat(4,1fr)' : '1fr 1fr', kflex: champ ? '1 1 100%' : '1 1 440px', spA: SPV === 'A', spB: SPV === 'B', spC: SPV === 'C', tabs, mt, reg, gh, gl: d12v ? (d.gl2 || []) : (d.gl || []), hasShort, vw, isStand: view === 'stand' || view === 'd12', isLob: view === 'lob', lgs, lg, sheet: SHEETS[reg], showReg: true, none: false, has: true, d, rows, dd, p, boards, spotUnits, open: !!st.open, toggle: () => this.setState({ open: !st.open }) };
+    return { champ, vod: vod(champ)[0], vodlab: vod(champ)[1], noChamp: !champ, kcols: champ ? 'repeat(4,1fr)' : '1fr 1fr', kflex: champ ? '1 1 100%' : '1 1 440px', spA: SPV === 'A', spB: SPV === 'B', spC: SPV === 'C', tabs, mt, reg, gh, gl: d12v ? (d.gl2 || []) : (d.gl || []), hasShort, vw, isStand: view === 'stand' || view === 'd12', isLob: view === 'lob', lgs, lg, sheet: SHEETS[reg], showReg: true, none: false, has: true, d, rows, dd, p, boards, spotUnits, open: !!st.open, toggle: () => this.setState({ open: !st.open }) };
   }
 }
 
