@@ -203,7 +203,7 @@ const REG=['APAC','EMEA','AMER'];
 const TC={S:'#ff6b6b',A:'#f2a33a',B:'#f2c230',C:'#8fd14f',H:'#6cb6ff',X:'#b48cff',New:'#6cb6ff'};
 const RC={CHALLENGER:'#f2c230',GRANDMASTER:'#ff6b6b',MASTER:'#c58cff',DIAMOND:'#6cb6ff',EMERALD:'#2fb35a',PLATINUM:'#4fc1b8',GOLD:'#d9a441',SILVER:'#9aa3ad'};
 const ORD=n=>n+(n%100>=11&&n%100<=13?'th':({1:'st',2:'nd',3:'rd'}[n%10]||'th'));
-let P=[],reg='APAC',sel={},sort='lp',scope='S',q='',bcAll=false;
+let SHOWM=true,P=[],reg='APAC',sel={},sort='lp',scope='S',q='',bcAll=false;
 const short=r=>{if(!r)return '';const [t,,lp]=r.split(' ');return ({CHALLENGER:'Chall',GRANDMASTER:'GM',MASTER:'Master'}[t]||t[0]+t.slice(1).toLowerCase())+' '+(lp||'')+' LP'};
 const TIERS=['CHALLENGER','GRANDMASTER','MASTER','DIAMOND','EMERALD','PLATINUM','GOLD'];
 const emb=(r,c)=>{const t=(r||'').split(' ')[0];return TIERS.includes(t)?`<img class="${c}" src="rank/${t.toLowerCase()}.webp" alt="${esc(t[0]+t.slice(1).toLowerCase())}" title="${esc(t[0]+t.slice(1).toLowerCase())}">`:''};
@@ -218,7 +218,7 @@ const mean=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
 
 function band(){
   const L=regP(),on=L.filter(p=>p.S&&p.S.g);
-  const ch=on.filter(p=>/^CHALL/.test(p.rank)).length, gm=on.filter(p=>/^GRAND/.test(p.rank)).length;
+  const ch=on.filter(p=>/^CHALL/.test(p.rank)).length, gm=on.filter(p=>/^GRAND/.test(p.rank)).length;const ms=on.filter(p=>/^MASTER/.test(p.rank)).length;
   const cnt={};on.forEach(p=>(p.S.comps||[]).forEach(c=>{if(c.c!=='Other boards'){cnt[c.c]=cnt[c.c]||[0,c.i];cnt[c.c][0]+=c.n}}));
   const tot=on.reduce((s,p)=>s+p.S.g,0);
   const top=Object.entries(cnt).sort((a,b)=>b[1][0]-a[1][0]).slice(0,4);
@@ -228,7 +228,7 @@ function band(){
   const f9=tot?on.reduce((x,p)=>x+p.S.l9*p.S.g,0)/tot:null,f9A=allT?allOn.reduce((x,p)=>x+p.S.l9*p.S.g,0)/allT:null;
   $('band').innerHTML=`<div><h1>${reg} Ladder Analysis</h1><p>Stat analysis of TPC players on ladder: recent form, playstyle and the comps they trust.</p></div>
   <div class="kp">
-   <div class="rkt"><div class="rkh"><img src="rank/challenger.webp" alt=""><div><b style="color:#f2c230">${ch}</b><small>Challenger</small></div></div><div class="rkh"><img src="rank/grandmaster.webp" alt=""><div><b style="color:#ff6b6b">${gm}</b><small>Grandmaster</small></div></div></div>
+   <div class="rkt"><div class="rkh"><img src="rank/challenger.webp" alt=""><div><b style="color:#f2c230">${ch}</b><small>Challenger</small></div></div><div class="rkh"><img src="rank/grandmaster.webp" alt=""><div><b style="color:#ff6b6b">${gm}</b><small>Grandmaster</small></div></div>${SHOWM?`<div class="rkh"><img src="rank/master.webp" alt=""><div><b style="color:#c58cff">${ms}</b><small>Master</small></div></div>`:''}</div>
    <div class="av2"><b style="color:${avc(av)}">${av?av.toFixed(2):'–'}</b><small><span>Avg place</span>${tot.toLocaleString()} Set 19 games</small></div>
    <div class="av2" title="Share of ${reg} pros' Set 19 boards with a 3-star unit. All TPC pros: ${rrA==null?'–':Math.round(rrA)+'%'}"><b style="color:#c9a7ff">${rr==null?'–':Math.round(rr)+'%'}</b><small><span>Reroll</span>3-star boards<br>TPC avg ${rrA==null?'–':Math.round(rrA)+'%'}</small></div>
    <div class="av2" title="Share of ${reg} pros' Set 19 boards that reached level 9+. All TPC pros: ${f9A==null?'–':Math.round(f9A)+'%'}"><b style="color:#7cc7ff">${f9==null?'–':Math.round(f9)+'%'}</b><small><span>Fast 9</span>level 9+ boards<br>TPC avg ${f9A==null?'–':Math.round(f9A)+'%'}</small></div>
