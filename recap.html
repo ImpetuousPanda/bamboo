@@ -472,7 +472,7 @@ class Component extends DCLogic {
     const cs = {}; p0.boards.forEach(b => cs[b.comp] = (cs[b.comp] || 0) + 1);
     const p = { ...p0, compsum: Object.entries(cs).map(([k, v]) => v > 1 ? `${k} ×${v}` : k).join(', ') };
     const boards = p0.boards.map(b => ({ ...b, units: b.units.map(u => ({ ...u, items: u.items.map(itm) })) }));
-    const CHAMP = { APAC: 'kda/champ_apac_w.webp' };   // champion graphic replaces the spotlight once the region's Cup is over (David 20 Dec)
+    const CHAMP = { APAC: 'kda/champ_apac_w2.webp' };   // champion graphic replaces the spotlight once the region's Cup is over (David 20 Dec)
     const champ = d.day === 3 && /CHAMPION/.test(d.spot.lab || '') && CHAMP[reg] || '';
     const spotUnits = d.spot.best.units.slice(0, 9); const SPV = 'A';   // spotlight side panel: A go-to comps (David 20 Dec); B race / C hot last game kept as alternates
     const gh = d.day === 3 && st.view === 'd12' ? 'Day 2 games' : 'Day ' + d.day + ' games', hasShort = d.stand.some(s => s.short);
