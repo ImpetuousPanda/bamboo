@@ -512,7 +512,7 @@ class Component extends DCLogic {
     const mt = [['comps','K/DA Cup Comps','Comps',1],['stand','Player Standings','Standings',0],['graphs','Data Graphs','Graphs',3],['tpc','TPC Standings','TPC',2]].map(([k, t, sh, ci]) => { const on = ci === 1; return { k, t, sh, on: on ? 'true' : 'false', bg: on ? '#8fd14f' : 'transparent', fg: on ? '#0b0d0a' : '#b4bda8', ic: on ? '#0b0d0a' : '#8fd14f', tf: on ? 'brightness(0)' : 'none', isC: k === 'comps', isS: k === 'stand', isG: k === 'graphs', isT: k === 'tpc' }; });
     const sty = st.sty || null; const dy0 = st.dy && DATA[reg + '|d' + st.dy] ? st.dy : 0; const dk = reg + (dy0 ? '|d' + dy0 : '');
     const dA = DATA[reg] && (dy0 ? { ...DATA[reg], ...DATA[dk] } : DATA[reg]); const dF = sty && DATA[dk + '|' + sty]; const d0 = dA && (dF ? { ...dA, ...dF } : dA);
-    const days = [0, 1, 2, 3].filter(x => !x || DATA[reg + '|d' + x]).map(x => { const on = x === dy0; return { l: x ? 'Day ' + x : 'All days', on: on ? 'true' : 'false', bg: on ? '#8fd14f' : 'transparent', fg: on ? '#0b0d0a' : '#a9b59c', pick: () => this.setState({ dy: x, open: null }) }; });
+    const days = [0, 1, 2, 3].filter(x => !x || DATA[reg + '|d' + x]).map(x => { const on = x === dy0; return { l: x ? 'D' + x : 'All', on: on ? 'true' : 'false', bg: on ? '#8fd14f' : 'transparent', fg: on ? '#0b0d0a' : '#a9b59c', pick: () => this.setState({ dy: x, open: null }) }; });
     const showDays = days.length > 2; const op = st.open || null;
     const sk0 = st.sk || 'g', sd0 = st.sd || (sk0 === 'a' ? 1 : -1);
     const num = v => parseFloat(String(v).replace('%', '')) || 0;
