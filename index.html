@@ -2727,16 +2727,18 @@ tbl.addEventListener('click',e=>{const nm=e.target.closest('.name');if(!nm||e.ta
 
 // table size: fit to the screen width by default (never below 50% so icons stay readable)
 const wrap=document.getElementById('wrap'),zw=document.getElementById('zw'),zlab=document.getElementById('zlab'),zfit=document.getElementById('zfit');
-let fit=true,sc=1;
+/*fitst*/const zmGet=k=>{try{const v=parseFloat(localStorage.getItem(k));return v>=.4&&v<=1.5?v:0;}catch(e){return 0;}};   // size picked by the visitor, 0 = automatic
+const zmSet=(k,v)=>{try{v?localStorage.setItem(k,v):localStorage.removeItem(k);}catch(e){}};
+let sc=zmGet('bamboo.zoom')||1,fit=!zmGet('bamboo.zoom');
 const natW=t=>t.getBoundingClientRect().width/(parseFloat(t.style.zoom)||1);   // table width at 100%
 const fitScale=()=>Math.max(.5,Math.min(1.25,Math.floor(wrap.clientWidth/natW(tbl)*100)/100));   // big monitors: grow up to 125% to use the width
 const setScale=s=>{sc=Math.round(Math.max(.4,Math.min(1.5,s))*100)/100;tbl.style.zoom=sc;   // real zoom, not a scaled bitmap: text and icons stay sharp at every size
   zw.style.width=zw.style.height='';zlab.textContent=Math.round(sc*100)+'%';
-  zfit.setAttribute('aria-pressed',fit);hide();};
+  zfit.setAttribute('aria-pressed',fit);if(!fit)zmSet('bamboo.zoom',sc);hide();};
 const refit=()=>{if(!fit)return;const s=fitScale();if(s>sc&&s-sc<=0.02)return;setScale(s);};   // only grow with 2%+ room: the open comp view changes the table's natural width a little with the scale, which made it flip 99%<->100% every frame
 document.getElementById('zin').addEventListener('click',()=>{fit=false;setScale(sc+.1);});
 document.getElementById('zout').addEventListener('click',()=>{fit=false;setScale(sc-.1);});
-zfit.addEventListener('click',()=>{fit=true;refit();});
+zfit.addEventListener('click',()=>{fit=true;zmSet('bamboo.zoom',0);refit();});
 // refit on real width changes only: a scale change can add/remove the page scrollbar, which changes the width,
 // which changes the scale... (that loop made the table shake at some window sizes)
 const calmFit=(el,fn)=>{let lastW=el.clientWidth,stamps=[];
@@ -2745,7 +2747,7 @@ const calmFit=(el,fn)=>{let lastW=el.clientWidth,stamps=[];
     if(Math.abs(w-lastW)<=24&&stamps.length>=2){lastW=w;return;}   // scrollbar-sized flip right after our own refits: keep the current size
     lastW=w;stamps.push(now);fn();};};
 const wro=new ResizeObserver(calmFit(wrap,refit));wro.observe(wrap);
-refit();
+fit?refit():setScale(sc);
 
 // filters
 const tf=new Set();let q='';   // selected tiers; empty = all
@@ -2816,12 +2818,13 @@ const renderItems=groups=>{igroups=groups;OPEN2=null;let j=0;const NW=groups.som
 };
 let ilist=[];
 const q2=document.getElementById('q2'),wrap2=document.getElementById('wrap2'),zw2=document.getElementById('zw2'),z2lab=document.getElementById('z2lab'),z2fit=document.getElementById('z2fit');
-let fit2=true,sc2=1;
-const setScale2=s=>{sc2=Math.round(Math.max(.4,Math.min(1.5,s))*100)/100;tbl2.style.zoom=sc2;zw2.style.width=zw2.style.height='';z2lab.textContent=Math.round(sc2*100)+'%';z2fit.setAttribute('aria-pressed',fit2);hide();};
+let sc2=zmGet('bamboo.zoom2')||1,fit2=!zmGet('bamboo.zoom2');
+const setScale2=s=>{sc2=Math.round(Math.max(.4,Math.min(1.5,s))*100)/100;tbl2.style.zoom=sc2;zw2.style.width=zw2.style.height='';z2lab.textContent=Math.round(sc2*100)+'%';z2fit.setAttribute('aria-pressed',fit2);if(!fit2)zmSet('bamboo.zoom2',sc2);hide();};
 const refit2=()=>{if(fit2&&tbl2.offsetWidth)setScale2(Math.max(.5,Math.min(1,Math.floor(wrap2.clientWidth/natW(tbl2)*100)/100)));};
 document.getElementById('z2in').addEventListener('click',()=>{fit2=false;setScale2(sc2+.1);});
 document.getElementById('z2out').addEventListener('click',()=>{fit2=false;setScale2(sc2-.1);});
-z2fit.addEventListener('click',()=>{fit2=true;refit2();});
+z2fit.addEventListener('click',()=>{fit2=true;zmSet('bamboo.zoom2',0);refit2();});
+if(!fit2)setScale2(sc2);
 new ResizeObserver(calmFit(wrap2,refit2)).observe(wrap2);
 // pinch with two fingers on a table = the − / + buttons (keeps the spot between your fingers in place)
 const pinch=(wrap,get,set,unfit)=>{let st=null;
@@ -4031,7 +4034,7 @@ const syncA21=()=>a21.querySelectorAll('button').forEach(b=>b.setAttribute('aria
 // Comp Tier List banner / bamboo logo: back to the default tier list (no search, all tiers, fitted, top of page)
 const resetComps=()=>{qi.value='';q='';tf.clear();favOnly=false;syncFavs();
   document.querySelectorAll('.chip[data-t]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.t?'false':'true'));
-  hide();apply();syncA21();fit=true;refit();scrollTo({top:0});};
+  hide();apply();syncA21();fit?refit():setScale(sc);scrollTo({top:0});};
 ['ban'].map(id=>document.getElementById(id)).concat([...document.querySelectorAll('.logo')]).forEach(el=>el.addEventListener('click',()=>{resetComps();requestAnimationFrame(resetComps);}));
 qi.addEventListener('input',syncA21);
 
