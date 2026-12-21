@@ -1687,6 +1687,17 @@ html.cpt .cpn{font-size:12.5px;min-height:30px}
 .xho.a{width:68px;height:76px;background:rgba(255,255,255,.4)}
 .xho.b{width:64px;height:72px;background:var(--xbg,#121212)}
 .cx-xv{--xbg:#121410}
+/*bdv1*/
+.bv svg{display:block;overflow:visible}
+.bv-c{fill:#1c1d1f;stroke:#34363a;stroke-width:1}
+.bv-u{cursor:help;outline:none}.bv-bg{fill:var(--k)}.bv-in{fill:none;stroke:rgba(0,0,0,.55);stroke-width:1}.bv-u text{fill:#fff;font:700 9px Inter,sans-serif}
+.bv-sh,.bv-st{pointer-events:none}.bv-u image{transition:filter .15s}.bv-u:hover image,.bv-u:focus-visible image{filter:brightness(1.18)}
+.bv-u:focus-visible .bv-bg{stroke:#fff;stroke-width:2}
+.bv-cr{fill:none;stroke:#fff;stroke-width:1.4}.bv-u.car{filter:drop-shadow(0 0 5px rgba(255,255,255,.4))}
+.bv-st{fill:#ffd24a;stroke:#1a1200;stroke-width:1.6;paint-order:stroke;stroke-linejoin:round}
+.bv-i{position:absolute;transform:translate(-50%,-50%);display:flex;gap:1px;padding:1px;border-radius:3px;background:#0c0d0e;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 2px 5px rgba(0,0,0,.6)}
+.bv .bv-i .xi,.bv .bv-i .xi .ic{width:13px;height:13px;border-radius:2px}.bv .bv-i .xi{overflow:hidden}
+/*bdv1-end*/
 
 /* artifact Dex */
 .adx{display:flex;gap:18px;align-items:flex-start;margin-top:6px}
@@ -4062,19 +4073,30 @@ const xtok=(i,t)=>Array.isArray(t)?xun(i,t):t.a?`<span class="xalt">${t.a.map(z=
 const hiArt=n=>{const A=D.art&&D.art[n];return A?`<img class="hart" src="${A.f.replace(/^art\//,'art160/')}" alt="" loading="lazy" decoding="async" onerror="this.remove()">`:'';};   // sharp 160px portrait over the 64px sprite icon
 const xun=(i,u,cls='')=>`<div class="xu ${cls}" tabindex="0" data-xb="${i}|${esc(u[0])}" style="--k:${CC[u[2]]||'#e05a8a'}"><div class="ic" style="${pos(u[1])}">${hiArt(u[0])}</div></div>`;
 const SUMHI={'Infernal Idol':'sum_idol.webp','Beach Pop Maracas':'sum_maracas.webp'};   // 128px summon portraits (MetaTFT champion art)
+/*bdv1*/   // comp boards drawn as one SVG: regular hexes, units use the exact same hex as the cell, items as HTML on top; stars only on 3-star units, 2-star is the default
+const BVP=8,BVS=XW/Math.sqrt(3),BVR=1.5*BVS,BVW=7.5*XW+2*BVP,BVH=(3*BVR+2*BVS+2*BVP).toFixed(2),BVX=BVS-1.6;   // padding, hex side, row step, size, drawn hex radius
+const bvC=(r,q)=>[BVP+XW/2+q*XW+(r%2?XW/2:0),BVP+BVS+r*BVR];
+const bvHex=(x,y,R,k)=>{const P=[0,1,2,3,4,5].map(i=>{const a=Math.PI/3*i-Math.PI/2;return [x+R*Math.cos(a),y+R*Math.sin(a)];}),t=k/R,f=n=>n.toFixed(2),L=(a,b)=>f(a[0]+(b[0]-a[0])*t)+' '+f(a[1]+(b[1]-a[1])*t);   // k = corner rounding
+  return P.map((p,i)=>(i?'L':'M')+L(p,P[(i+5)%6])+'Q'+f(p[0])+' '+f(p[1])+' '+L(p,P[(i+1)%6])).join('')+'Z';};
+const bvStar=(x,y,R)=>{let d='';for(let i=0;i<10;i++){const a=Math.PI/5*i-Math.PI/2,q=i%2?R*.47:R;d+=(i?'L':'M')+(x+q*Math.cos(a)).toFixed(2)+' '+(y+q*Math.sin(a)).toFixed(2);}return d+'Z';};
+let bvN=0;
+const bvBoard=(i,c,X)=>{const id='bv'+(++bvN)+'_',taken=new Set(X.b.map(b=>b.r+','+b.q)),keyU=[c.c[0],c.tk&&c.tk[0],c.k2&&c.k2[0]];let cells='',us='',its='',defs='';
+  for(let r=0;r<4;r++)for(let q=0;q<7;q++)if(!taken.has(r+','+q))cells+=`<path class="bv-c" d="${bvHex(...bvC(r,q),BVX-.5,3)}"/>`;
+  X.b.slice().sort((a,b)=>a.r-b.r).forEach((b,n)=>{const [x,y]=bvC(b.r,b.q),u=b.u,car=u&&c.c[0]===u[0],k=u?(CC[u[2]]||'#e05a8a'):'#7d8894',R=BVX,box=`x="${(x-R).toFixed(2)}" y="${(y-R).toFixed(2)}" width="${(2*R).toFixed(2)}" height="${(2*R).toFixed(2)}" clip-path="url(#${id+n})"`;
+    const A=u&&D.art&&D.art[u[0]],src=u?(A?A.f.replace(/^art\//,'art160/'):''):SUMHI[b.s]||'';
+    defs+=`<clipPath id="${id+n}"><path d="${bvHex(x,y,R-2.2,2.6)}"/></clipPath>`;
+    us+=`<g class="bv-u${car?' car':''}" tabindex="0" ${u?`data-xb="${i}|${esc(u[0])}"`:`data-tip="${esc(b.s)}|Summon"`} style="--k:${k}"><path class="bv-bg" d="${bvHex(x,y,R,3)}"/>`+
+      (src?`<image href="${src}" ${box} preserveAspectRatio="xMidYMid slice"/>`:`<text x="${x}" y="${y+3}" text-anchor="middle">${esc(u?u[0]:b.s)}</text>`)+
+      `<rect class="bv-sh" fill="url(#${id}s)" ${box}/><path class="bv-in" d="${bvHex(x,y,R-2.4,2.6)}"/>`+(car?`<path class="bv-cr" d="${bvHex(x,y,R+.6,3)}"/>`:'')+
+      (b.st>=3?`<g class="bv-st">${Array.from({length:b.st},(_,j)=>`<path d="${bvStar(x+(j-(b.st-1)/2)*9.6,y-20,5.1)}"/>`).join('')}</g>`:'')+`</g>`;
+    if(b.i&&b.i.length)its+=`<div class="bv-i" style="left:${x.toFixed(2)}px;top:${(y+16.5).toFixed(2)}px">${b.i.map(z=>z&&u&&keyU.includes(u[0])?XIT(z).replace('<div class="xi ','<div'+(car?impA(z[0]):'')+' data-cu="'+esc(c.n+'|'+u[0])+'" class="xi '):XIT(z)).join('')}</div>`;});
+  return `<div class="xbd bv" style="width:${BVW}px;height:${BVH}px"><svg viewBox="0 0 ${BVW} ${BVH}" width="${BVW}" height="${BVH}"><defs><linearGradient id="${id}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-opacity=".62"/><stop offset=".36" stop-opacity="0"/><stop offset=".62" stop-opacity="0"/><stop offset="1" stop-opacity=".6"/></linearGradient>${defs}</defs>${cells}${us}</svg>${its}</div>`;};
 const xvHTML=i=>{const c=D.comps[i],X=D.xv[i];IIX=IIOF(c);
   const keyRow=(lab,u,zs,attrs)=>{if(!u)return '';const z=zs&&zs[0],car=attrs.cls==='carry',xit=(x,cl='')=>{const h=XIT(x,cl);return x?h.replace('<div class="xi ','<div'+(car?impA(x[0]):'')+' data-cu="'+esc(c.n+'|'+u[0])+'" class="xi '):h};return `<div class="xk"><div class="xkp ${attrs.cls}" tabindex="0" ${attrs.a} style="--k:${CC[u[2]]||'#9aa3ad'}"><div class="ic" style="${pos(u[1])}">${hiArt(u[0])}</div></div>
     <div class="xkt"><div class="xkn"><b>${esc(u[0])}</b><small>${lab}</small></div><div class="xis">${z?z.bis.map(x=>xit(x)).join(''):''}${z&&z.alt.length?`<span class="xsep"></span>${z.alt.slice(0,3).map(x=>xit(x,'alt')).join('')}`:''}${z&&z.art&&z.art.length?`<span class="xsep"></span>${z.art.slice(0,2).map(x=>xit(x,'alt')).join('')}`:''}</div></div></div>`;};
   const keys=(c.tk?keyRow('Main tank',c.tk,c.tk[3],{cls:'key',a:`data-it="${i}" data-k="tk"`}):'')+keyRow('Main carry',[c.c[0],c.c[1],c.c[2]],c.it,{cls:'carry',a:`data-it="${i}"`})+
     (c.k2?keyRow('2nd carry',c.k2,c.k2[3],{cls:'key',a:`data-it="${i}" data-k="k2"`}):'');
-  let hexes='',xo1='',xo2='';for(let r=0;r<4;r++)for(let q=0;q<7;q++){const L=q*XW+(r%2?XW/2:0),T=r*XRS;hexes+=`<div class="xh" style="left:${L}px;top:${T}px"></div>`;
-    xo1+=`<div class="xho a" style="left:${L-6}px;top:${T-6}px"></div>`;xo2+=`<div class="xho b" style="left:${L-4}px;top:${T-4}px"></div>`;}
-  hexes=xo1+xo2+hexes;   // faint white line around the outside of the board: a slightly bigger light layer under a background-coloured layer
-  const units=X.b.map(b=>{const x=b.q*XW+(b.r%2?XW/2:0),y=b.r*XRS;
-    if(b.s){const hs=SUMHI[b.s];if(hs)return `<div class="xbu smh" style="left:${x}px;top:${y}px" tabindex="0" data-tip="${esc(b.s)}|Summon"><div class="xu" style="--k:#7d8894"><div class="ic"><img class="hart" src="${hs}" alt=""></div></div></div>`;
-      return `<div class="xbu sm" style="left:${x}px;top:${y}px" tabindex="0" data-tip="${esc(b.s)}|Summon"><span class="li" style="width:50px;height:58px;${lpos(LT.sum[b.s],58)};background-position-x:-${(LT.sum[b.s]%LT.cols)*58+4}px"></span></div>`;}
-    return `<div class="xbu" style="left:${x}px;top:${y}px">${xun(i,b.u,c.c[0]===b.u[0]?'car':'')}</div>`+(b.st>=2?`<div class="xst${b.st===2?" s2":""}" style="left:${x+XW/2}px;top:${y-3}px" title="${b.st}-star">${"★".repeat(b.st)}</div>`:'')+(b.i.length?`<div class="xbi" style="left:${x+XW/2}px;top:${y+XHX-21}px">${b.i.map(x=>x&&[c.c[0],c.tk&&c.tk[0],c.k2&&c.k2[0]].includes(b.u[0])?XIT(x).replace('<div class="xi ','<div'+(c.c[0]===b.u[0]?impA(x[0]):'')+' data-cu="'+esc(c.n+'|'+b.u[0])+'" class="xi '):xit(x)).join('')}</div>`:'');}).join('');
-  const board=`<div class="xbd" style="width:${7*XW+XW/2}px;height:${3*XRS+XHX+6}px">${hexes}${units}</div>`;
+  const board=bvBoard(i,c,X);
   const TRC={1:['#8b5a3c',1],3:['#8d9ca8',0],4:['#d9ab3f',0],5:['url(data:image/webp;base64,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) center/cover',0],6:['#b8692c',1]};
   const TRA=(X.tr||[]).filter(t=>t[2]>0);
   const traits=TRA.length?`<div class="xtrs" style="width:${7*XW+XW/2}px">${TRA.map(t=>{const k=TRC[t[2]]||TRC[1];
