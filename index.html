@@ -4452,7 +4452,7 @@ const save=()=>{try{localStorage.setItem('bamboo.music',JSON.stringify(M))}catch
 const el=document.createElement('aside');el.id='tmx';el.setAttribute('aria-label','Trait music player');
 el.innerHTML=`<div class="tmx-box"><div class="tmx-v"></div><button type="button" class="tmx-s" title="Music controls" aria-label="Music controls">${sv(NT,15)}<span></span></button><div class="tmx-ctl"><div class="tmx-now"><b aria-live="polite"></b><small></small></div><div class="tmx-m" role="menu" aria-label="Trait" hidden>${G.map((g,i)=>`<button type="button" role="menuitemradio" data-g="${i}">${ico(g[1])}<span>${esc(g[0])}</span></button>`).join('')}</div><button type="button" class="tmx-dd" aria-haspopup="menu" aria-expanded="false"></button><div class="tmx-r"><button type="button" class="tmx-pl"></button><button type="button" class="tmx-nx" aria-label="Next song" title="Next song">${sv('<path d="M5 5v14l10-7z" fill="currentColor"/><path d="M19 5v14"/>')}</button><button type="button" class="tmx-sh" aria-label="Shuffle" title="Shuffle: random songs from every trait">${sv('<path d="M3 7h3.5c5 0 6 10 11 10H21M3 17h3.5c1.7 0 2.9-1.2 3.9-2.7M13.6 9.7C14.6 8.2 15.8 7 17.5 7H21M18.5 4.5 21 7l-2.5 2.5M18.5 14.5 21 17l-2.5 2.5"/>')}</button><button type="button" class="tmx-mu"></button><div class="tmx-k" role="slider" tabindex="0" aria-label="Volume" aria-valuemin="0" aria-valuemax="100" title="Volume: drag or scroll"></div><span class="tmx-kv"></span></div></div></div><button type="button" class="tmx-ico" aria-label="Trait music" title="Trait music">${sv(NT,21)}</button>`;
 document.body.appendChild(el);const $=q=>el.querySelector(q),V=$('.tmx-v'),menu=$('.tmx-m'),dd=$('.tmx-dd'),knob=$('.tmx-k');
-let cur=null,run=false,F=null,ready=false,drag=null,inside=false,idle=0;
+/*tmx3*/let T=0,rs=false,wt=0,cur=null,run=false,F=null,ready=false,drag=null,inside=false,idle=0;
 const cmd=(f,...a)=>{if(F&&F.contentWindow)F.contentWindow.postMessage(JSON.stringify({event:'command',func:f,args:a}),'*')};
 const vol=()=>{cmd('setVolume',M.v);cmd(M.m||!M.v?'mute':'unMute')};
 const paint=()=>{const tp=run&&S[cur]&&G[S[cur].g][2]?G[S[cur].g][0]:'';if(tp!==window.TMX_P){window.TMX_P=tp;dispatchEvent(new CustomEvent('tmxplay',{detail:tp}))}el.classList.toggle('has',!!F);el.classList.toggle('run',run);const s=S[cur],g=G[M.g];
@@ -4465,18 +4465,19 @@ const menuTo=o=>{menu.hidden=!o;dd.setAttribute('aria-expanded',o);if(o){const c
 const shut=()=>{const f=el.contains(document.activeElement);menuTo(false);el.classList.remove('open');if(f)document.activeElement.blur()};
 const arm=()=>{clearTimeout(idle);idle=setTimeout(()=>{if(!el.classList.contains('open'))return;if(inside||drag)return arm();shut()},4000)};
 const open=()=>{el.classList.add('open');arm()};
-const play=i=>{cur=i;const s=S[i];M.g=s.g;save();run=true;ready=false;if(F)F.remove();F=document.createElement('iframe');F.title=s.t+' on YouTube';F.allow='autoplay; encrypted-media';F.referrerPolicy='strict-origin-when-cross-origin';
- F.src='https://www.youtube-nocookie.com/embed/'+s.id+'?autoplay=1&playsinline=1&rel=0&enablejsapi=1&origin='+encodeURIComponent(location.origin);const f=F;f.addEventListener('load',()=>f.contentWindow&&f.contentWindow.postMessage(JSON.stringify({event:'listening',id:1}),'*'));V.appendChild(f);paint()};
+const keep=()=>{try{if(cur==null)sessionStorage.removeItem('bamboo.musicNow');else sessionStorage.setItem('bamboo.musicNow',JSON.stringify({id:S[cur].id,t:T,run:run||rs}))}catch(e){}};
+const play=(i,at=0)=>{T=at;rs=false;clearTimeout(wt);cur=i;const s=S[i];M.g=s.g;save();run=true;ready=false;if(F)F.remove();F=document.createElement('iframe');F.title=s.t+' on YouTube';F.allow='autoplay; encrypted-media';F.referrerPolicy='strict-origin-when-cross-origin';
+ F.src='https://www.youtube-nocookie.com/embed/'+s.id+'?autoplay=1&playsinline=1&rel=0&enablejsapi=1&origin='+encodeURIComponent(location.origin)+(at?'&start='+Math.floor(at):'');const f=F;f.addEventListener('load',()=>f.contentWindow&&f.contentWindow.postMessage(JSON.stringify({event:'listening',id:1}),'*'));V.appendChild(f);paint()};
 const next=()=>{if(M.s){let i;do i=Math.floor(Math.random()*S.length);while(i===cur);return play(i)}
  const L=S.map((s,i)=>i).filter(i=>S[i].g===M.g);play(L[(L.indexOf(cur)+1)%L.length])};
 const setV=v=>{M.v=Math.max(0,Math.min(100,Math.round(v)));M.m=false;save();vol();paint();arm()};
 addEventListener('message',e=>{if(!F||e.source!==F.contentWindow||!/^https:\/\/www\.youtube(-nocookie)?\.com$/.test(e.origin))return;let d;try{d=JSON.parse(e.data)}catch(x){return}if(!d)return;
- if(!ready){ready=true;vol()}const s=d.event==='onStateChange'?d.info:d.info&&d.info.playerState;if(typeof s!=='number')return;
- if(s===0)next();else if(s===1||s===2){const r=s===1;if(r)vol();if(r!==run){run=r;paint()}}});
+ if(!ready){ready=true;vol()}if(d.info&&d.info.currentTime>0)T=d.info.currentTime;const s=d.event==='onStateChange'?d.info:d.info&&d.info.playerState;if(typeof s!=='number')return;
+ if(s===0)next();else if(s===1||s===2){const r=s===1;if(r){rs=false;clearTimeout(wt)}if(r)vol();if(r!==run){run=r;paint()}}});
 el.classList.toggle('fresh',fresh);
 $('.tmx-ico').addEventListener('click',()=>{if(fresh){fresh=false;M.seen=1;save();el.classList.remove('fresh')}open();$('.tmx-pl').focus({preventScroll:true})});
 $('.tmx-s').addEventListener('click',()=>{open();$('.tmx-pl').focus({preventScroll:true})});
-$('.tmx-pl').addEventListener('click',()=>{if(!F)return M.s?next():play(S.findIndex(s=>s.g===M.g));run=!run;cmd(run?'playVideo':'pauseVideo');paint()});
+$('.tmx-pl').addEventListener('click',()=>{if(!F)return cur!=null?play(cur,T):M.s?next():play(S.findIndex(s=>s.g===M.g));rs=false;clearTimeout(wt);run=!run;cmd(run?'playVideo':'pauseVideo');paint()});
 $('.tmx-nx').addEventListener('click',next);$('.tmx-sh').addEventListener('click',()=>{M.s=!M.s;save();paint();if(M.s&&!run)next()});
 $('.tmx-mu').addEventListener('click',()=>{if(!M.v){M.v=50;M.m=false}else M.m=!M.m;save();vol();paint()});
 dd.addEventListener('click',()=>menuTo(menu.hidden));
@@ -4490,5 +4491,11 @@ el.addEventListener('mouseenter',()=>{inside=true;clearTimeout(idle)});el.addEve
 el.addEventListener('keydown',e=>{arm();if(e.key==='Escape'){if(!menu.hidden){menuTo(false);dd.focus()}else shut()}});
 document.addEventListener('pointerdown',e=>{if(!el.contains(e.target))shut();else if(!menu.hidden&&!menu.contains(e.target)&&!dd.contains(e.target))menuTo(false)});
 const mq=matchMedia('(min-width:1000px) and (min-height:521px)');mq.addEventListener('change',()=>{if(!mq.matches&&run){run=false;cmd('pauseVideo');paint()}});
-paint()})();</script></body>
+paint();
+addEventListener('pagehide',keep);setInterval(()=>{if(run)keep()},2000);
+const wake=e=>{if(!rs){if(!F||run)off();return}if(!el.contains(e.target)){vol();cmd('playVideo')}},off=()=>['click','keydown'].forEach(k=>removeEventListener(k,wake,true));
+const back=()=>{let q=null;try{q=JSON.parse(sessionStorage.getItem('bamboo.musicNow')||'null')}catch(e){}const i=q?S.findIndex(s=>s.id===q.id):-1;if(i<0)return;const at=Math.max(0,+q.t||0),nv=performance.getEntriesByType('navigation')[0];
+ if(!q.run||!mq.matches||!nv||nv.type!=='reload'){cur=i;T=at;M.g=S[i].g;paint();return}
+ play(i,at);rs=true;['click','keydown'].forEach(k=>addEventListener(k,wake,true));wt=setTimeout(()=>{if(rs){run=false;paint()}},4000)};
+if(document.readyState==='loading')addEventListener('DOMContentLoaded',back);else back()})();</script></body>
 </html>
