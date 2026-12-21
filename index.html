@@ -2408,7 +2408,7 @@ const LV={'Lvl 9':'#bf9000','Lvl 8':'#674ea7','Lvl 7':'#1c4587','Lvl 6':'#274e13
 const TB={S:'#e57373',A:'#f0a95e',B:'#f2cd5c',C:'#8fc276',H:'#6fa8dc',X:'#9a88cf'};
 const CC={1:'#9aa3ad',2:'#2fb35a',3:'#2f80ed',4:'#b44fd8',5:'#e3a92b',6:'#ff6b4a',7:'#5fe3f0'};
 const WB={Yes:'#6aa84f',Potential:'#ffd966',Conditional:'#f6b26b',No:'#e06666'};
-const pos=k=>`background-size:${D.cols*100}% ${D.rows*100}%;background-position:${(k%D.cols)/(D.cols-1)*100}% ${Math.floor(k/D.cols)/(D.rows-1)*100}%`;
+const pos=k=>`background-size:${D.cols*100}% ${D.rows*100}%;background-position:${(k%D.cols)/(D.cols-1)*100}% ${Math.floor(k/D.cols)/(D.rows-1)*100}%`;/*rdx*/const RDS=new Map();Object.values(D.ii||{}).forEach(x=>{if(x[0]==='Radiant'||x[0]==='Artifact')RDS.set(x[1],x[0]);});(()=>{const t=document.createElement('div');t.className='ic';t.style.cssText='position:absolute;visibility:hidden;left:-99px';document.body.appendChild(t);const b=getComputedStyle(t).backgroundImage;t.remove();if(b&&b!=='none')document.documentElement.style.setProperty('--rdimg',b+','+b);})();const posR=k=>{const p=pos(k);const t=k==null?null:RDS.get(k);if(!t||!D.fr||D.fr[t]==null)return p;const f=pos(D.fr[t]),g=(s,n)=>s.match(new RegExp(n+':([^;]+)'))[1];return `background-image:var(--rdimg);background-size:${g(p,'background-size')},${g(p,'background-size')};background-position:${g(f,'background-position')},${g(p,'background-position')}`;};
 const ic=(k,c)=>`<div class="ic" style="${pos(k)}${c&&CC[c]?`;box-shadow:inset 0 0 0 2px ${CC[c]}`:''}"></div>`;
 const tipc=(tip,inner,cls='')=>`<div class="c ${cls}" tabindex="0" data-tip="${esc(tip)}" aria-label="${esc(tip)}">${inner}</div>`;
 // tier movement markers (since the baseline in tier_track.json)
@@ -2447,7 +2447,7 @@ const ladBlock=c=>{const v=LWS&&LWS.c[c.n];if(!v)return '';const [w,p,g,wn,a,t4,
   const bars=dist?`<div class="xld" aria-label="Placement spread">${dist.map((n,k)=>`<span title="${k+1}${['st','nd','rd'][k]||'th'}: ${n} games (${dt?Math.round(100*n/dt):0}%)"><i class="${k<4?'t4':''}" style="height:${Math.max(4,Math.round(100*n/dm))}%"></i><small>${k+1}</small></span>`).join('')}</div>`:'';
   let spark='';if(tr&&tr.length>1){const W=120,H=34,ys=tr.map(t=>t[1]),lo=Math.min(...ys,T.a)-.1,hi2=Math.max(...ys,T.a)+.1,X=k=>Math.round(k*(W-4)/(tr.length-1))+2,Y=y=>Math.round(2+(y-lo)/(hi2-lo)*(H-4));
     spark=`<div class="xltr"><svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Average placement by day"><line x1="0" x2="${W}" y1="${Y(T.a)}" y2="${Y(T.a)}" stroke="#3a4a32" stroke-dasharray="3 3"/><polyline fill="none" stroke="#8fd14f" stroke-width="2" stroke-linejoin="round" points="${tr.map((t,k)=>X(k)+','+Y(t[1])).join(' ')}"/></svg><small>Avg place by day</small></div>`;}
-  const bi=n=>D.ii&&D.ii[n]?`<span class="ic" tabindex="0" data-tip="${esc(n)}"${impA(n)} style="${pos(D.ii[n][1])}"></span>`:`<span class="xlbn">${esc(n)}</span>`;
+  const bi=n=>D.ii&&D.ii[n]?`<span class="ic" tabindex="0" data-tip="${esc(n)}"${impA(n)} style="${posR(D.ii[n][1])}"></span>`:`<span class="xlbn">${esc(n)}</span>`;
   const KB=v[13]||{},BW=(KB[v[10]||c.c[0]]||{}).ak;
   const builds=bb&&bb.length?`<div class="xlb"><h5>Best ${esc(v[10]||c.c[0])} builds${BW!=null?` <small>vs ${f2(BW)} avg</small>`:''}</h5>${bb.map(([its,n,av])=>`<div class="xlb1">${its.map(bi).join('')}<b class="${BW!=null?DCL(av,BW):cls(av)}">${BW!=null?DLT(av,BW):f2(av)}</b><small>${n} games</small></div>`).join('')}</div>`:'';
   const _kb0=0,kbu=[c.c[0],c.k2&&c.k2[0]].filter((u,k,A)=>u&&KB[u]&&A.indexOf(u)===k);
@@ -2764,7 +2764,7 @@ const showCompsOf=(el,touch)=>{const u=el.dataset.un,cs=compsOf(u);tip.className
 let OPEN2=null;
 const DLT=(x,b)=>x==null?'–':b==null?Number(x).toFixed(2):(d=>(Math.abs(d)<0.005?'±0':(d<0?'−':'+')+Math.abs(d).toFixed(2)))(x-b),DCL=(x,b)=>x==null||b==null?'':x-b<=-0.1?'up':x-b>=0.1?'dn':'';
 const unitDet=u=>{const e=LWS.u[u],T=LWS.tot,f2=x=>x==null?'–':Number(x).toFixed(2),cl=x=>x==null?'':x<=T.a-0.15?'up':x>=T.a+0.15?'dn':'';
-  const ii=n=>D.ii&&D.ii[n]?`<span class="ic" tabindex="0" data-tip="${esc(n)}"${(UIM(u)[n]?` data-imp="${UIM(u)[n][1]}|${UIM(u)[n][3]}"`:'')} style="${pos(D.ii[n][1])}"></span>`:`<span class="x2nm">${esc(n)}</span>`;
+  const ii=n=>D.ii&&D.ii[n]?`<span class="ic" tabindex="0" data-tip="${esc(n)}"${(UIM(u)[n]?` data-imp="${UIM(u)[n][1]}|${UIM(u)[n][3]}"`:'')} style="${posR(D.ii[n][1])}"></span>`:`<span class="x2nm">${esc(n)}</span>`;
   const span=e.span==='3d'?'Last 3 days':'Whole patch';
   const AW=e.aw!=null?e.aw:null,AA=e.a!=null?e.a:null,AK=e.ak!=null?e.ak:null;
   const s3=e.s3?`<div class="x2s3"><b>3★ ${esc(u)}</b><span><b>${e.s3[0]}%</b> of boards</span>${e.s3[1]!=null?(AA!=null?`<span><b class="${DCL(e.s3[1],AA)}">${DLT(e.s3[1],AA)}</b> vs ${esc(u)}'s avg when 3★</span>`:`<span><b class="${cl(e.s3[1])}">${f2(e.s3[1])}</b> avg when 3★</span>`):''}</div>`:'';
@@ -3099,7 +3099,7 @@ function apWire(v){
     v.addEventListener('pointerout',e=>{if(e.pointerType==='touch')return;const d=e.target.closest('.mx-dot[data-apd]');if(d&&!d.contains(e.relatedTarget)){hide();return;}const u=e.target.closest('[data-apu]');if(u&&!u.contains(e.relatedTarget)){const r=u.closest('[data-apa]');if(r&&r.contains(e.relatedTarget))apShowA(r);else hide();return;}const r=e.target.closest('[data-apa]');if(r&&!r.contains(e.relatedTarget))hide();});
     v.addEventListener('focusin',e=>{const u=e.target.closest('[data-apu]');if(u){apShow(u);return;}const d=e.target.closest('.mx-dot[data-apd]');if(d)apShowD(d);});}}
 // ---- artifact builds on hover (ImpetuousPanda 19 Dec): D.artb {a:{art:{unit:[n,[[o1,o2],games,avg],...]}}, u:{unit:[[i1,i2,i3],games,avg]}, ic:{item:sprite}}
-const abxI=(n,cls)=>{const p=D.ii&&D.ii[n]?D.ii[n][1]:(D.artb&&D.artb.ic||{})[n];return `<span class="ic${cls?' '+cls:''}" title="${esc(n)}" style="${p!=null?pos(p):'background:#2a2a2a'}"></span>`;};
+const abxI=(n,cls)=>{const p=D.ii&&D.ii[n]?D.ii[n][1]:(D.artb&&D.artb.ic||{})[n];return `<span class="ic${cls?' '+cls:''}" title="${esc(n)}" style="${p!=null?posR(p):'background:#2a2a2a'}"></span>`;};
 const APK_T=['S','A+','A','B'];let apkA=null;/*apk*/
 const apkHas=(a,u)=>!!(D.artb&&D.artb.a&&D.artb.a[a.n]&&D.artb.a[a.n][u]);
 const apkPU=u=>{const A=D.artp.au[u];return `<span class="apk-pu" style="--k:${(A&&CC[A[0][2]])||'#777'}"><span class="ic" style="${A?pos(A[0][1]):''}"></span></span>`;};
@@ -3564,7 +3564,7 @@ const DXL=()=>(D.lws&&D.lws.u)||{};
 const dxAll=(()=>{let c=null;return()=>c||(c=Object.keys(D.art||{}).filter(n=>(D.art[n].c||9)<=5).map(n=>({n,c:D.art[n].c,A:D.art[n],X:DX[n]||{},I:DXU[n]})));})();
 const dxAvg=n=>{const l=DXL()[n];return l&&l.a?l.a:null;};
 const dxCls=a=>a==null?'g0':a<DXB-0.15?'g1':a<DXB+0.15?'g2':'g3';   // green / neutral / red around the data's average (4.10 / 4.40 for tracked players, 4.35 / 4.65 for whole lobbies)
-const dxIc=(n,i,s)=>i==null?`<span class="ic s${s}" style="background:#1f2a19"></span>`:`<span class="ic s${s}" tabindex="0" data-tip="${esc(n)}" style="${pos(i)}"></span>`;
+const dxIc=(n,i,s)=>i==null?`<span class="ic s${s}" style="background:#1f2a19"></span>`:`<span class="ic s${s}" tabindex="0" data-tip="${esc(n)}" style="${posR(i)}"></span>`;
 const dxIt=(n,s)=>{if(!n)return'';const i=D.ii[n]?D.ii[n][1]:null,t=ART_T[n]&&D.ii[n]&&D.ii[n][0]==='Artifact'?ART_T[n]:'';
   return t?`<span class="dx-at">${dxIc(n,i,s)}<em style="background:${ATC[t]||'#999'}">${esc(t)}</em></span>`:dxIc(n,i,s);};
 const dxImg=(u,w)=>`<img src="${esc((w<=160?u.A.f.replace(/^art\//,'art160/'):u.A.f))}" alt="" loading="lazy">`;
@@ -3709,7 +3709,7 @@ function cxParts(i){   // header + body of a comp's Dex view; also used by the L
     ${tiles}</div>`;
   let body;
   if(X)body='<div class="xv cx-xv"><div class="xvin cx-a" style="--lv:'+(LV[c.l]||'#555')+'"></div><div class="xvin cx-b" style="--lv:'+(LV[c.l]||'#555')+'"></div><div class="xvin cx-c"></div></div>';
-  else{const it=(xs)=>xs.filter(Boolean).map(x=>`<span class="ic s34" tabindex="0" data-tip="${esc(x[0])}" style="${pos(x[2])}"></span>`).join('');
+  else{const it=(xs)=>xs.filter(Boolean).map(x=>`<span class="ic s34" tabindex="0" data-tip="${esc(x[0])}" style="${posR(x[2])}"></span>`).join('');
     body=`<div class="cx-fb"><div class="dx-card"><h3>Board</h3><div class="dx-il">${c.un.map(u=>`<span class="ic s44" tabindex="0" data-tip="${esc(u[0])}" style="${pos(u[1])};box-shadow:0 0 0 2px ${CC[u[2]]||'#777'}"></span>`).join('')}</div>${c.fx&&c.fx.length?`<span class="dx-k">Flex</span><div class="dx-il">${c.fx.map(u=>`<span class="ic s34" tabindex="0" data-tip="${esc(u[0])}" style="${pos(u[1])}"></span>`).join('')}</div>`:''}
       <span class="dx-k">Core items</span><div class="dx-il">${it(c.core)}</div><span class="dx-k">Special items</span><div class="dx-il">${it(c.sp)}</div>
       <span class="dx-k">Best augments</span><div class="dx-il">${[...c.a.filter(Boolean),...(c.xa||[]).slice(0,5)].map(a=>`<span class="ic s34" tabindex="0" data-tip="${esc(a[0])}|${esc(a[1])} augment" style="${pos(a[2])}"></span>`).join('')}</div></div>
@@ -3987,7 +3987,7 @@ const XM=()=>innerWidth<760;
 /*phcx*/const openCXM=i=>{hide();let m=document.getElementById('xvm');if(m)m.remove();const c=D.comps[i];
   const S=(h,body,cl)=>`<section class="xms${cl?' '+cl:''}">${h?`<h4>${h}</h4>`:''}${body}</section>`;
   const ui=(u,cl,ring)=>`<span class="ic ${cl}" tabindex="0" data-tip="${esc(u[0])}" style="${pos(u[1])}${ring?`;box-shadow:0 0 0 2px ${CC[u[2]]||'#777'}`:''}"></span>`;
-  const it=xs=>(xs||[]).filter(Boolean).map(x=>`<span class="ic xmcx-i" tabindex="0" data-tip="${esc(x[0])}" style="${pos(x[2])}"></span>`).join('');
+  const it=xs=>(xs||[]).filter(Boolean).map(x=>`<span class="ic xmcx-i" tabindex="0" data-tip="${esc(x[0])}" style="${posR(x[2])}"></span>`).join('');
   const xa1=a=>`<div class="xa1" tabindex="0" data-tip="${esc(a[0])}|${esc(a[1])} augment"><div class="ic" style="${pos(a[2])}"></div><span>${esc(a[0])}</span></div>`;
   const lad=ladBlock(c),mu=muBlock(c),sp=it(c.sp),xa=c.xa||[],tps=TIPS.map((t,k)=>t[7]===c.n?k:-1).filter(k=>k>=0);
   const html=`<div class="xmcx-soon"><span aria-hidden="true">🐼</span><div><b>+ Info update coming soon</b><small>Board, when to play and variations for this comp are on the way.</small></div></div>`
