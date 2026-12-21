@@ -4413,7 +4413,7 @@ new MutationObserver(run).observe(v,{childList:true,subtree:true});run();})();</
 /* units of the playing trait bounce with their bars for the whole song: for everyone, also with system animations off (ImpetuousPanda 21 Dec) */
 #dxlist .lp-pw.lvp-m{animation:lvpHop .6s ease-in-out infinite}
 .dx-spl.lvp-m{animation:lvpHopB .6s ease-in-out infinite!important;translate:none}
-@keyframes lvpHop{45%{transform:translateY(-6px) scale(1.08)}}
+@keyframes lvpHop{45%{transform:translateY(-3px) scale(1.04)}}
 @keyframes lvpHopB{45%{transform:translateY(-6px) scale(1.015)}}</style><script>/*lvp1*/(()=>{const dv=document.getElementById('dexv'),R=document.documentElement;if(!dv)return;
 let seen=null,last=0,q=0,raf=0,P=null,trait='',fx=0,lfx=0;
 const calm=matchMedia('(prefers-reduced-motion:reduce)'),FX=[1,2,3,4],roll=not=>{const l=FX.filter(x=>x!==not&&!(calm.matches&&x===3));return l[Math.floor(Math.random()*l.length)];};   // random effect, never the same twice in a row
