@@ -4362,7 +4362,6 @@ new MutationObserver(run).observe(v,{childList:true,subtree:true});run();})();</
 .lvp-eq i{flex:1;height:100%;border-radius:3px 3px 0 0;transform:scaleY(.4);transform-origin:50% 100%;background:linear-gradient(0deg,var(--c),color-mix(in srgb,var(--c) 45%,#fff))}
 @property --ix{syntax:"<number>";inherits:false;initial-value:0}@property --iy{syntax:"<number>";inherits:false;initial-value:0}
 @property --lvpr{syntax:"<angle>";inherits:false;initial-value:0deg}
-@media (prefers-reduced-motion:no-preference){
 .lvp-eq i{animation:lvpEq var(--d,1s) ease-in-out var(--w,0s) infinite alternate}
 @keyframes lvpEq{0%{transform:scaleY(.1)}35%{transform:scaleY(.7)}60%{transform:scaleY(.3)}100%{transform:scaleY(.95)}}
 .dx-spl{transition:transform .22s ease-out,box-shadow .22s ease-out}
@@ -4407,9 +4406,14 @@ new MutationObserver(run).observe(v,{childList:true,subtree:true});run();})();</
 #dxlist .lp-pw.lvp-4 img{animation:lvpLit 1s ease-in-out var(--dl)}
 @keyframes lvpLit{50%{filter:brightness(1.45);box-shadow:0 0 0 2px var(--c),0 0 18px var(--c)}}
 @keyframes lvpGlow{0%,100%{box-shadow:0 0 14px 0 color-mix(in srgb,var(--c) 30%,transparent)}50%{box-shadow:0 0 54px 6px color-mix(in srgb,var(--c) 70%,transparent)}}
+/* system animations off: light effects and music bars only, nothing tilts, floats or drifts */
+@media (prefers-reduced-motion:reduce){
+.dx-spl,.dx-spl.lvp-hv{transform:none!important;translate:none!important}
+.dx-spl.lvp-1,.dx-spl.lvp-2,#dxlist .lp-pw.lvp-w{animation:none!important}
+#dxlist .dx-row:hover .lp-pw img{transform:none!important}
 }</style><script>/*lvp1*/(()=>{const dv=document.getElementById('dexv'),R=document.documentElement;if(!dv)return;
 let seen=null,last=0,q=0,raf=0,P=null,trait='',fx=0,lfx=0;
-const FX=[1,2,3,4],roll=not=>{const l=FX.filter(x=>x!==not);return l[Math.floor(Math.random()*l.length)];};   // random effect, never the same twice in a row
+const calm=matchMedia('(prefers-reduced-motion:reduce)'),FX=[1,2,3,4],roll=not=>{const l=FX.filter(x=>x!==not&&!(calm.matches&&x===3));return l[Math.floor(Math.random()*l.length)];};   // random effect, never the same twice in a row
 const put=(p,f)=>FX.forEach(x=>p.classList.toggle('lvp-'+x,x===f));
 const has=n=>!!trait&&((window.TMX_U||{})[n]||[]).includes(trait);
 const eq=(p,n,on)=>{let e=p.querySelector(':scope>.lvp-eq');if(!on){if(e)e.remove();return;}if(e)return;e=document.createElement('span');e.className='lvp-eq';e.setAttribute('aria-hidden','true');
