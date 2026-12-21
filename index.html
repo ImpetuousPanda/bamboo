@@ -4372,7 +4372,7 @@ new MutationObserver(run).observe(v,{childList:true,subtree:true});run();})();</
 #dxlist .lp-pw{--dl:calc(var(--i,0)*.08s)}
 #dxlist .dx-row:hover .lp-pw img{transform:scale(1.07)}
 #dxlist .lp-pw.lvp-w{animation:lvpHop .6s ease-in-out var(--dl)}
-@keyframes lvpHop{50%{transform:translateY(-4px) scale(1.07)}}
+@keyframes lvpHop{50%{transform:translateY(-6px) scale(1.1)}}
 /* 1 calm tilt */
 .dx-spl.lvp-1{animation:lvpDrift 8s ease-in-out infinite;transform:perspective(900px) rotateX(calc(var(--my,0)*var(--deg)*-1 - var(--iy)*var(--id))) rotateY(calc(var(--mx,0)*var(--deg) + var(--ix)*var(--id)));box-shadow:0 20px 38px -10px color-mix(in srgb,var(--c) 40%,#000)}
 .dx-spl.lvp-1{--deg:12deg;--id:5deg}
@@ -4406,10 +4406,10 @@ new MutationObserver(run).observe(v,{childList:true,subtree:true});run();})();</
 #dxlist .lp-pw.lvp-4 img{animation:lvpLit 1s ease-in-out var(--dl)}
 @keyframes lvpLit{50%{filter:brightness(1.45);box-shadow:0 0 0 2px var(--c),0 0 18px var(--c)}}
 @keyframes lvpGlow{0%,100%{box-shadow:0 0 14px 0 color-mix(in srgb,var(--c) 30%,transparent)}50%{box-shadow:0 0 54px 6px color-mix(in srgb,var(--c) 70%,transparent)}}
-/* system animations off: light effects and music bars only, nothing tilts, floats or drifts */
+/* system animations off: light effects, music bars and the list bounce; nothing tilts, floats or drifts */
 @media (prefers-reduced-motion:reduce){
 .dx-spl,.dx-spl.lvp-hv{transform:none!important;translate:none!important}
-.dx-spl.lvp-1,.dx-spl.lvp-2,#dxlist .lp-pw.lvp-w{animation:none!important}
+.dx-spl.lvp-1,.dx-spl.lvp-2{animation:none!important}
 #dxlist .dx-row:hover .lp-pw img{transform:none!important}
 }</style><script>/*lvp1*/(()=>{const dv=document.getElementById('dexv'),R=document.documentElement;if(!dv)return;
 let seen=null,last=0,q=0,raf=0,P=null,trait='',fx=0,lfx=0;
@@ -4424,15 +4424,15 @@ function mount(){
   if(s!==seen){seen=s;fx=roll(fx);const t=performance.now();if(t-last>300)s.classList.add('lvp-in');last=t;}   // clicking through units quickly: no intro
   const m=has((dv.querySelector('.dx-nm h2')||{}).textContent);eq(s,22,m);put(s,m?0:fx);}   // music of the unit's trait replaces the effect
 // list icons: still, except one pass down the list (about 3.2s) every 32s = about 10% of the time; while music plays the pass is a small wave
-const REST=28800,PASS=3200;
-function pass(){const on=!document.hidden&&R.classList.contains('dexm')&&!!dv.offsetParent,ps=on?[...dv.querySelectorAll('#dxlist .lp-pw')]:[];
-  if(!ps.length){setTimeout(pass,3000);return;}
+const REST=28800,PASS=3200;let tm=0;   // the bounce also plays right when a trait's song starts
+const icons=()=>[...dv.querySelectorAll('#dxlist .lp-pw')],go=ms=>{clearTimeout(tm);tm=setTimeout(pass,ms);},still=()=>icons().forEach(p=>{put(p,0);p.classList.remove('lvp-w');});
+function pass(){const on=!document.hidden&&R.classList.contains('dexm')&&!!dv.offsetParent,ps=on?icons():[];if(!ps.length)return go(3000);
   if(trait)ps.forEach(p=>p.classList.add('lvp-w'));else{lfx=roll(lfx);ps.forEach(p=>put(p,lfx));}
-  setTimeout(()=>{dv.querySelectorAll('#dxlist .lp-pw').forEach(p=>{put(p,0);p.classList.remove('lvp-w');});setTimeout(pass,REST);},PASS);}
-setTimeout(pass,4000);
+  clearTimeout(tm);tm=setTimeout(()=>{still();go(REST);},PASS);}
+go(4000);
 const later=()=>{if(!q)q=requestAnimationFrame(()=>{q=0;mount();});};
 new MutationObserver(later).observe(dv,{childList:true,subtree:true});
-addEventListener('tmxplay',e=>{trait=e.detail||'';later();});
+addEventListener('tmxplay',e=>{const t=e.detail||'';if(t===trait)return;trait=t;still();go(t?400:REST);later();});
 dv.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const s=e.target.closest('.dx-spl');if(!s){rest();return;}P={s,x:e.clientX,y:e.clientY};if(!raf)raf=requestAnimationFrame(()=>{raf=0;if(!P)return;const s=P.s;
   let x=0,y=0,o=s;while(o){x+=o.offsetLeft;y+=o.offsetTop;o=o.offsetParent;}x-=scrollX;y-=scrollY;const c=v=>Math.max(-1,Math.min(1,v)).toFixed(3);
   s.classList.add('lvp-hv');s.style.setProperty('--mx',c((P.x-x)/s.offsetWidth*2-1));s.style.setProperty('--my',c((P.y-y)/s.offsetHeight*2-1));});});
