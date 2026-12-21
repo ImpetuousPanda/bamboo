@@ -4040,7 +4040,7 @@ document.documentElement.classList.add('tl0');
 /* Esports tab: Calendar | K/DA Cup Hub | TPC Hub; the Cup hub opens first while the Cup is live (KX window, UTC) */ /*tph1*/
 (()=>{const KX={s:Date.UTC(2026,11,18,0,0),e:Date.UTC(2026,11,22,10,0)};
 const $=i=>document.getElementById(i),vc=$('v-cal'),sw=$('kxsw'),rc=$('kxrec'),cal=$('kxcal'),f=$('kxf'),tp=$('kxtpc'),ts=$('tpsw'),F={std:$('tpf1'),lad:$('tpf2')},W={std:$('tpw1'),lad:$('tpw2')},LD={std:$('tpl1'),lad:$('tpl2')};
-if(!vc||!sw||!f||!tp)return;const live=Date.now()>=KX.s&&Date.now()<KX.e;$('kxdot').hidden=!live;
+if(!vc||!sw||!f||!tp)return;const live=Date.now()>=KX.s&&Date.now()<KX.e;$('kxdot').hidden=true;/*nolive: Cup over, hub stays default until KX.e*/
 const gs=k=>{try{return sessionStorage.getItem(k)}catch(e){}},ss=(k,v)=>{try{sessionStorage.setItem(k,v)}catch(e){}};
 let mode=gs('kxMode');if(!['cal','rec','tpc'].includes(mode))mode=live?'rec':'cal';let tm=gs('tpMode');if(!F[tm])tm='std';
 const V=Math.floor(Date.now()/6e5),URL={std:'recap.html?embed=1&only=season&v=',lad:'tpcladder.html?embed=1&v='};
