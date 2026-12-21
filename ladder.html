@@ -451,7 +451,7 @@ function charts(){if(document.getElementById('lG').hidden)return;const b=base();
    o+=`<g class="bb" data-n="${sx(c.n)}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="${s.a<b?GOOD:BAD}" fill-opacity=".5"/>${D.pos['c:'+c.carry]!=null?`<foreignObject x="${(x-r).toFixed(1)}" y="${(y-r).toFixed(1)}" width="${(2*r).toFixed(1)}" height="${(2*r).toFixed(1)}"><div xmlns="http://www.w3.org/1999/xhtml" class="fob"><i class="ic" style="${pos('c:'+c.carry)}"></i></div></foreignObject>`:''}<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="none" stroke="${s.a<b?GOOD:BAD}" stroke-width="2.5"/><title>${sx(c.n)}: ${f2(s.a)} avg, ${s.g.toLocaleString('en')} games, ${(100*s.wins/W).toFixed(1)}% win share</title>${lab.has(c.n)?place(x,y,r,c.n):''}</g>`});
   g1.innerHTML=`<svg viewBox="0 0 ${w} ${h}">${o}</svg>`;}}
  // 2 placement spread
- {const rs=D.comps.filter(c=>NOX(c)&&X(c).g>=SC(100)).sort((x,y)=>X(y).g-X(x).g).slice(0,12),w=Math.round(Math.min(560,Math.max(320,g2.clientWidth||560))),L=w<450?104:170,cw=(w-L)/8,h=26+rs.length*26;let o='';
+ {const rs=D.comps.filter(c=>NOX(c)&&X(c).g>=SC(100)).sort((x,y)=>X(y).g-X(x).g).slice(0,17),w=Math.round(Math.min(560,Math.max(320,g2.clientWidth||560))),L=w<450?104:170,cw=(w-L)/8,h=26+rs.length*26;let o='';
   for(let j=0;j<8;j++)o+=`<text x="${L+j*cw+cw/2-2}" y="14" text-anchor="middle">${j+1}${['st','nd','rd'][j]||'th'}</text>`;
   rs.forEach((c,i)=>{const d=WD(c),t=d.reduce((a,v)=>a+v,0)||1,y=22+i*26;o+=`<g class="ck" data-n="${sx(c.n)}">${clbl(c,y+11,L-6,w<450)}`;
    d.forEach((v,j)=>{const p=v/t,op=Math.min(1,Math.max(.07,(p-.05)/.16));o+=`<rect x="${L+j*cw}" y="${y}" width="${cw-4}" height="22" fill="${j<4?GOOD:BAD}" fill-opacity="${op.toFixed(2)}"><title>${sx(c.n)} ${j+1}: ${(100*p).toFixed(1)}%</title></rect><text x="${L+j*cw+cw/2-2}" y="${y+15}" text-anchor="middle" style="font-size:10.5px;fill:${op>.55?'#0b0d0a':'var(--txt)'}">${Math.round(100*p)}</text>`});o+='</g>'});
@@ -487,9 +487,9 @@ function charts(){if(document.getElementById('lG').hidden)return;const b=base();
  {const RG=['EUW','NA','VN','KR'],t=TT(),T=t.g||1,ps=D.comps.filter(c=>NOX(c)&&X(c).g>=SC(2000));
   g6.innerHTML=ps.length<4?'<p>Not enough games yet.</p>':RG.map(r=>{const tr=(t.reg[r]||{}).g||1,l=ps.map(c=>{const rg=((X(c).reg||{})[r]||{}).g||0;return [c,(rg/tr)/(X(c).g/T)]}).sort((a,b)=>b[1]-a[1]);
    const row=([c,v],cl)=>`<div class="rr" data-n="${sx(c.n)}">${ic('c:'+c.carry,c.carry)}<span>${sx(c.n)}</span><b class="${cl}">×${v.toFixed(1)}</b></div>`;
-   return `<div><h3>${r}</h3><small>Plays more</small>${l.slice(0,3).map(x=>row(x,'up')).join('')}<small>Plays less</small>${l.slice(-3).reverse().map(x=>row(x,'dn')).join('')}</div>`}).join('');}
+   return `<div><h3>${r}</h3><small>Plays more</small>${l.slice(0,5).map(x=>row(x,'up')).join('')}<small>Plays less</small>${l.slice(-5).reverse().map(x=>row(x,'dn')).join('')}</div>`}).join('');}
  // 4 region grid
- {const RG=['EUW','NA','VN','KR'],t=TT(),rs=D.comps.filter(c=>NOX(c)&&X(c).g>=SC(100)).sort((x,y)=>X(y).g-X(x).g).slice(0,14),w=Math.round(Math.min(900,Math.max(330,g4.clientWidth||900))),N=w<600,L=N?112:220,cw=(w-L)/4,h=30+rs.length*28;let o='';
+ {const RG=['EUW','NA','VN','KR'],t=TT(),rs=D.comps.filter(c=>NOX(c)&&X(c).g>=SC(100)).sort((x,y)=>X(y).g-X(x).g).slice(0,19),w=Math.round(Math.min(900,Math.max(330,g4.clientWidth||900))),N=w<600,L=N?112:220,cw=(w-L)/4,h=30+rs.length*28;let o='';
   RG.forEach((r,j)=>o+=`<text x="${L+j*cw+cw/2}" y="16" text-anchor="middle" style="font-weight:700">${r}${N?'':` <tspan style="font-weight:400">(${f2((t.reg[r]||{}).a)})</tspan>`}</text>`);
   rs.forEach((c,i)=>{const y=26+i*28;o+=`<g class="ck" data-n="${sx(c.n)}">${clbl(c,y+12,L-8,N)}`;
    RG.forEach((r,j)=>{const x=(X(c).reg||{})[r]||{},bb=(t.reg[r]||{}).a;if(!x.g||x.a==null){o+=`<text x="${L+j*cw+cw/2}" y="${y+16}" text-anchor="middle">–</text>`;return}
