@@ -474,7 +474,7 @@ class Component extends DCLogic {
     const cs = {}; p0.boards.forEach(b => cs[b.comp] = (cs[b.comp] || 0) + 1);
     const p = { ...p0, compsum: Object.entries(cs).map(([k, v]) => v > 1 ? `${k} ×${v}` : k).join(', ') };
     const boards = p0.boards.map(b => ({ ...b, units: b.units.map(u => ({ ...u, items: u.items.map(itm) })) }));
-    const CHAMP = { APAC: 'kda/champ_apac_w2.webp', EMEA: 'kda/champ_emea_w.webp' };   // champion graphic replaces the spotlight once the region's Cup is over (David 20 Dec)
+    const CHAMP = { APAC: 'kda/champ_apac_w2.webp', EMEA: 'kda/champ_emea_w.webp', AMER: 'kda/champ_amer_w.webp' };   // champion graphic replaces the spotlight once the region's Cup is over (David 20 Dec)
     const VOD = { APAC: ['https://www.twitch.tv/videos/2963876580?t=02h59m14s', 'Twitch VOD · Day 3 Game 5'], EMEA: ['https://www.twitch.tv/videos/2964046052?t=02h34m33s', 'Twitch VOD · Day 3 Game 5'] };
     const vod = champ_ok => champ_ok && VOD[reg] ? VOD[reg] : ['', ''];
     const champ = d.day === 3 && /CHAMPION/.test(d.spot.lab || '') && CHAMP[reg] || '';
