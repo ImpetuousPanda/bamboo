@@ -193,7 +193,7 @@ select{display:none}
   </div>
 </main>
 
-<script>
+<script>/*rdx2*/const RDA=new Set(["Aegis of Dawn","Aegis of Dusk","Blighting Jewel","Cappa Juice","Dawncore","Death's Defiance","Eternal Pact","Fishbones","Flickerblades","Forbidden Idol","Gambler's Blade","Gold Collector","Hellfire Hatchet","Horizon Focus","Hullcrusher","Infinity Force","Lich Bane","Lightshield Crest","Luden's Tempest","Manazane","Mittens","Mogul's Mail","Rapid Firecannon","Seeker's Armguard","Silvermere Dawn","Sniper's Focus","Statikk Shiv","Talisman of Ascension","The Indomitable","Titanic Hydra","Void Gauntlet","Wit's End","Zhonya's Paradox"]);const iiP=k=>`${(k%16)/15*100}% ${Math.floor(k/16)/30*100}%`;const iiS=(t,k)=>{const f=(t=>/^Radiant /.test(t)?259:RDA.has(t)?260:-1)(t);return f<0?`background-position:${iiP(k)}`:`background-image:url(icons.webp),url(icons.webp);background-size:1600% 3100%,1600% 3100%;background-position:${iiP(f)},${iiP(k)}`;};
 {
 const $=i=>document.getElementById(i);
 const EMB=/[?&]embed=1/.test(location.search);if(EMB)document.body.classList.add('emb');
@@ -313,7 +313,7 @@ function profile(){
       ${slider('Avg level','Level 7','Level 9',z.lvl-7,A.lvl-7,2.5,x=>(x+7).toFixed(2),0,`level 9+ on ${z.l9}% of boards, level 7 or lower on ${z.l7}%`)}
     </div>
     <div class="card"><h3>Signature carries <small>most itemized unit per board</small></h3><div class="car">
-      ${z.carries.slice(0,5).map(([u,n,k,its])=>`<div class="cr">${k?`<img class="u" src="art160/${esc(k)}.webp" alt="">`:'<span></span>'}<div><div class="nm">${esc(u)}</div><div class="its">${its.map(([it,c,ik])=>ik>=0?`<span class="ii" role="img" aria-label="${esc(it)}" title="${esc(it)} · ${c} times" style="background-position:${(ik%16)/15*100}% ${Math.floor(ik/16)/30*100}%"></span>`:`<span class="ab" title="${esc(it)}">${esc(it.split(' ').map(w=>w[0]).join('').slice(0,2))}</span>`).join('')}</div></div><div class="gm">${n} boards<br>${Math.round(100*n/z.g)}%</div></div>`).join('')}
+      ${z.carries.slice(0,5).map(([u,n,k,its])=>`<div class="cr">${k?`<img class="u" src="art160/${esc(k)}.webp" alt="">`:'<span></span>'}<div><div class="nm">${esc(u)}</div><div class="its">${its.map(([it,c,ik])=>ik>=0?`<span class="ii" role="img" aria-label="${esc(it)}" title="${esc(it)} · ${c} times" style="${iiS(it,ik)}"></span>`:`<span class="ab" title="${esc(it)}">${esc(it.split(' ').map(w=>w[0]).join('').slice(0,2))}</span>`).join('')}</div></div><div class="gm">${n} boards<br>${Math.round(100*n/z.g)}%</div></div>`).join('')}
     </div></div></div>
     <div class="card"><h3>Best comps <small>${scope==='P'?'vs ladder = their avg minus the Master+ 19.2b avg (green beats ladder)':'switch to Patch 19.2 to compare with the ladder'}</small></h3>
     <div class="scroll"><table><thead><tr><th>Comp</th><th>Games</th><th>Avg</th><th class="hide-s">Top 4</th>${scope==='P'?'<th>vs ladder</th>':''}<th>Win</th></tr></thead><tbody>
