@@ -2429,8 +2429,8 @@ html.cpt #v-comps>.bar,html.cpt #v-comps>.a21{display:none!important}
 <button class="chip rchip" type="button" data-r="ad" aria-pressed="false" title="AD ranged"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 3.5L21 3l-.5 3.5-9.8 9.8-3-3z" fill="#f0954a" stroke="#ffd2a8" stroke-width="1" stroke-linejoin="round"/><path d="M6 12.5l5.5 5.5M8.2 15.8l-4.7 4.7" stroke="#c9a27a" stroke-width="2.4" stroke-linecap="round"/><circle cx="3.6" cy="20.4" r="1.4" fill="#f0954a"/></svg>AD</button>
 <button class="chip rchip" type="button" data-r="ap" aria-pressed="false" title="AP ranged"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L15.5 8.5" stroke="#8a7ad8" stroke-width="2.6" stroke-linecap="round"/><circle cx="17.5" cy="6.5" r="3.6" fill="#6fb7ff" stroke="#cfe6ff" stroke-width="1"/><circle cx="16.4" cy="5.4" r="1" fill="#fff"/><path d="M3.6 20.4l1.8-1.8" stroke="#6fb7ff" stroke-width="3" stroke-linecap="round"/></svg>AP</button>
 </div>
-<label for="q2" style="position:absolute;left:-9999px">Search units, roles or items</label>
-<span class="sqw"><input id="q2" type="search" placeholder="Search unit, role, item" autocomplete="off"><button type="button" class="sqx" aria-label="Clear search" tabindex="-1">✕</button></span>
+<label for="q2" style="position:absolute;left:-9999px">Search units, traits, roles or items</label>
+<span class="sqw"><input id="q2" type="search" placeholder="Search unit, trait, item" autocomplete="off"><button type="button" class="sqx" aria-label="Clear search" tabindex="-1">✕</button></span>
 <div class="qshow" id="qs2" aria-live="polite" hidden></div>
 <button class="chip share" type="button" title="Copy a link to this view, with your search and filters"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg><span>Share</span></button>
 <div class="zoom" role="group" aria-label="Table size">
@@ -2763,7 +2763,11 @@ const qNames=()=>{const m=new Map(),TR=new Set(D.comps.map(c=>c.tr&&c.tr[0]).fil
     m.set(NZ(n),{n,type,st:(ic.getAttribute('style')||'').replace(/width:[^;]*;?|height:[^;]*;?/g,'')});});
   Object.values(UNITS).forEach(u=>{if(u[1]!=null)m.set(NZ(u[0]),{n:u[0],type:'Unit',st:pos(u[1]).replace(/width:[^;]*;?|height:[^;]*;?/g,'')});});
   return m;};
-const NZ=x=>String(x||'').toLowerCase().replace(/[\/'’`.\-]/g,'');   // search ignores / ' . - so kda = K/DA, ksante = K'Sante
+const NZ=x=>String(x||'').toLowerCase().replace(/[\/'’`.\-]/g,'');/*dxts*/
+const TRZ=x=>String(x||'').toLowerCase().replace(/&/g,'n').replace(/[^a-z0-9]/g,'');
+const trHit=(t,q)=>{const z=TRZ(q),w=t.split(' ');return !!z&&(TRZ(t)===z||(z.length>2&&w.some((_,i)=>TRZ(w.slice(i).join(' ')).startsWith(z))));};   // trait name vs search
+const trOf=(n,q)=>(((D.art||{})[n]||{}).t||[]).filter(t=>trHit(t[0],q));   // a champion's traits that match
+   // search ignores / ' . - so kda = K/DA, ksante = K'Sante
 const showQ=(id,qq)=>{const box=document.getElementById(id);if(!box)return;qq=NZ((qq||'').trim());
   const was=box.hidden;if(qq.length<2){box.hidden=true;if(!was&&id==='qs1'&&typeof placeSoon==='function')placeSoon();return;}
   const m=qNames();let hit=m.get(qq);
@@ -2840,7 +2844,7 @@ document.querySelectorAll('.rchip').forEach(b=>b.addEventListener('click',()=>{c
   syncRoles();applyItems();}));
 const applyItems=()=>{const qq=NZ(q2.value.trim());showQ('qs2',q2.value);let n=0;const vis=[];
   ilist.forEach((z,i)=>{const names=[z.u[0],z.role,...['bis','alt','rad','art','emb'].flatMap(k=>z[k].filter(Boolean).map(x=>x[0]))].map(NZ);
-    const ok=(!rf.size||rf.has(rgroup(z.role)))&&(!qq||names.some(x=>x.includes(qq)));if(ok)n++;vis[i]=ok;
+    const ok=(!rf.size||rf.has(rgroup(z.role)))&&(!qq||names.some(x=>x.includes(qq))||trOf(z.u[0],q2.value).length>0);if(ok)n++;vis[i]=ok;
     tbl2.querySelectorAll(`.row[data-j="${i}"]`).forEach(r=>r.classList.toggle('gone',!ok));
     tbl2.querySelectorAll(`.row[data-j="${i}"] [data-tip]`).forEach(c=>c.classList.toggle('hit2',!!qq&&ok&&NZ(c.dataset.tip.split('|')[0]).includes(qq)));});
   let j=0;igroups.forEach((g,gi)=>{const k=g.filter(()=>vis[j++]).length;tbl2.querySelectorAll(`[data-ig="${gi}"]`).forEach(el=>el.classList.toggle('gone',!k));});
@@ -3679,7 +3683,7 @@ const dxCW=(n,cls,inner)=>DXCN.has(n)?`<button type="button" class="${cls} dx-go
 const dxTier=t=>TB[t]||(t==='New'?'#8fd14f':'#777');
 function dxList(){
   const q=dxQ.trim().toLowerCase(),all=dxAll();
-  const pool=q?all.filter(u=>u.n.toLowerCase().includes(q)):all.filter(u=>u.g===dxCost);
+  const pool=q?all.filter(u=>u.n.toLowerCase().includes(q)||NZ(u.n).includes(NZ(q)||q)||trOf(u.n,q).length):all.filter(u=>u.g===dxCost);
   const by=(a,b)=>(dxAvg(a.n)??9)-(dxAvg(b.n)??9)||a.n.localeCompare(b.n);
   const costs=q?[1,2,3,4,5]:[dxCost];
   let h='';
@@ -3689,7 +3693,7 @@ function dxList(){
       h+=`<button type="button" class="dx-row" data-dxu="${esc(u.n)}" aria-pressed="${u.n===dxSel}" style="--c:${CC[u.c]};--k:${CC[u.c]}"><span class="lp-pw">${dxImg(u,160)}</span><span class="dx-rn"><b>${esc(u.n)}</b><small>${l?l.n.toLocaleString()+' boards':'no ladder data'}</small></span><span class="dx-bis">${bis}</span><span class="dx-av ${dxCls(a)}">${a!=null?a.toFixed(2):'—'}</span></button>`;});});
   const el=document.getElementById('dxlist');if(el)el.innerHTML=h||'<p class="dx-note" style="padding:12px">No unit matches that search.</p>';
   setTimeout(()=>[...document.querySelectorAll('#dxlist .dx-row')].slice(0,8).forEach(r=>dxPre(r.dataset.dxu)),150);
-  const qn=document.getElementById('dxqn');if(qn){qn.hidden=!q;if(q)qn.innerHTML=`<span><b style="color:#f3efe0">${pool.length}</b> results across all costs</span><button type="button" data-dxclear>Clear</button>`;}
+  const qn=document.getElementById('dxqn');if(qn){qn.hidden=!q;const tm=q&&pool.length?trOf(pool[0].n,q).find(t=>pool.every(u=>trOf(u.n,q).some(x=>x[0]===t[0]))):null;if(q)qn.innerHTML=`<span${tm?' style="display:flex;align-items:center;gap:6px"':''}>${tm&&tm[1]!=null?`<span class="ic s22" style="${pos(tm[1])}"></span>`:''}<span><b style="color:#f3efe0">${pool.length}</b> ${tm?`${esc(tm[0])} champion${pool.length===1?'':'s'}`:`result${pool.length===1?'':'s'} across all costs`}</span></span><button type="button" data-dxclear>Clear</button>`;}
   document.querySelectorAll('#dexv .dx-tabs button').forEach(b=>b.setAttribute('aria-pressed',String(!q&&+b.dataset.dxc===dxCost)));
 }
 function dxRank(k,v){if(v==null)return null;const vs=dxAll().map(u=>(u.X.st||{})[k]).filter(x=>x!=null);return {r:Math.min(vs.length,vs.filter(x=>x>v).length+1),n:vs.length};}
@@ -3736,7 +3740,7 @@ function dxDetail(){
 }
 function dxRender(){if(!document.getElementById('dexv').dataset.b){const v=document.getElementById('dexv');v.dataset.b='1';
     v.innerHTML=`<aside class="dx-side" aria-label="Units"><div class="dx-top"><div class="dx-tabs" role="group" aria-label="Unit cost">${[1,2,3,4,5].map(k=>`<button type="button" data-dxc="${k}" aria-label="${k} cost" aria-pressed="false" style="--c:${CC[k]}">${k}</button>`).join('')}</div>
-    <label for="dxq" style="position:absolute;left:-9999px">Search all units</label><input id="dxq" class="dx-q" type="search" placeholder="Search all units" autocomplete="off"><div class="dx-qn" id="dxqn" hidden></div></div><div class="dx-list" id="dxlist"></div></aside><div class="dx-main" id="dxmain"></div>`;}
+    <label for="dxq" style="position:absolute;left:-9999px">Search units or traits</label><input id="dxq" class="dx-q" type="search" placeholder="Search a unit or trait" autocomplete="off"><div class="dx-qn" id="dxqn" hidden></div></div><div class="dx-list" id="dxlist"></div></aside><div class="dx-main" id="dxmain"></div>`;}
   const q=dxQ.trim().toLowerCase();
   if(!dxSel||(!q&&DX&&Math.min((D.art[dxSel]||{}).c,5)!==dxCost)){const us=dxAll().filter(u=>u.g===dxCost).sort((a,b)=>(dxAvg(a.n)??9)-(dxAvg(b.n)??9));dxSel=us.length?us[0].n:null;}
   dxList();dxDetail();}
