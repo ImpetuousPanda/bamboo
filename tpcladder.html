@@ -305,7 +305,7 @@ function boardsRow(p,c,cols){
     return `<div class="bd"><div class="bdh"><span class="pc" style="background:${bg};color:${fg}">${pl}</span><b>Lvl ${lv}</b><span class="dt">${dt.getDate()} ${dt.toLocaleString('en',{month:'short'})} · ${esc(pt)}</span></div><div class="bus">${[...us].sort((x,y)=>x[3]-y[3]||y[2]-x[2]).map(([k,n,st,co,its])=>`<div class="bu"><span class="st">${'★'.repeat(st)}</span>${k?`<img src="art160/${esc(k)}.webp" alt="${esc(n)}" title="${esc(n)}" loading="lazy" style="border-color:${CCOL[co]||'#3a4a2e'}">`:`<span class="ph" title="${esc(n)}"></span>`}<div class="bi">${its.map(ic).join('')}</div></div>`).join('')}</div></div>`};
   return `<tr class="cbx"><td colspan="${cols}"><div class="cbh">${L.length?`Last ${L.length} ${L.length===1?'game':'games'} on ${esc(c)}, newest first`:'No boards on this patch'}</div><div class="cbg">${L.map(card).join('')}</div></td></tr>`;
 }
-function loadCB(p){if(CBD[p.n])return;CBD[p.n]='l';fetch(`tpcb/${slug(p.n)}.json?v=${AT}`).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{CBD[p.n]=d}).catch(()=>{CBD[p.n]='e'}).then(()=>{if(cbOpen.startsWith(p.n+'|')){profile();postH()}})}
+function loadCB(p){if(CBD[p.n])return;CBD[p.n]='l';fetch(`tpcb/${slug(p.n)}.json?v=${AT}a`).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{CBD[p.n]=d}).catch(()=>{CBD[p.n]='e'}).then(()=>{if(cbOpen.startsWith(p.n+'|')){profile();postH()}})}
 function profile(){
   const p=P.find(x=>x.n===sel[reg]);
   if(!p){$('pf').innerHTML='';return}
