@@ -26,3 +26,10 @@ html:lang(ja) body{line-break:strict;word-break:normal}html:lang(ko) body{word-b
 html:lang(ja) .sg b{font-size:13px}
 
 @media (max-width:700px){html[lang]:not([lang=en]) .pntt{flex-wrap:wrap;white-space:normal;min-width:0}html[lang]:not([lang=en]) .pntt span{white-space:normal;min-width:0}}
+/* desktop: round globe between the Feedback pill and the music button (i18n.js moves #lgs out of the header); phones keep it in the header */
+@media (min-width:760px){.lgs.lgfl{position:fixed;z-index:249;right:18px;bottom:18px;margin:0}
+ .lgfl .lgs-b{justify-content:center;width:46px;height:46px;padding:0;border-color:#34452a;border-radius:50%;background:#11160e;color:#8fd14f;box-shadow:0 8px 24px #000a}.lgfl .lgs-b svg{width:20px;height:20px}.lgfl .lgs-b b{display:none}
+ body:has(.lgfl) #fdbk .fdbk-b,body:has(.lgfl) #fdbk .fdbk-p{right:74px}}
+@media (min-width:1000px) and (min-height:521px){body:has(#tmx) .lgs.lgfl{right:74px}body:has(#tmx.run) .lgs.lgfl{right:232px}body:has(#tmx.open) .lgs.lgfl{visibility:hidden}
+ body:has(#tmx):has(.lgfl) #fdbk .fdbk-b,body:has(#tmx):has(.lgfl) #fdbk .fdbk-p{right:130px}body:has(#tmx.run):has(.lgfl) #fdbk .fdbk-b,body:has(#tmx.run):has(.lgfl) #fdbk .fdbk-p{right:288px}}
+@media (min-width:760px) and (max-width:1399px){#lgbar{bottom:76px}}
