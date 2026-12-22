@@ -33,3 +33,6 @@ html:lang(ja) .sg b{font-size:13px}
 @media (min-width:1000px) and (min-height:521px){body:has(#tmx) .lgs.lgfl{right:74px}body:has(#tmx.run) .lgs.lgfl{right:232px}body:has(#tmx.open) .lgs.lgfl{visibility:hidden}
  body:has(#tmx):has(.lgfl) #fdbk .fdbk-b,body:has(#tmx):has(.lgfl) #fdbk .fdbk-p{right:130px}body:has(#tmx.run):has(.lgfl) #fdbk .fdbk-b,body:has(#tmx.run):has(.lgfl) #fdbk .fdbk-p{right:288px}}
 @media (min-width:760px) and (max-width:1399px){#lgbar{bottom:76px}}
+/* German and Turkish: longer labels on phones */
+@media (max-width:700px){html:lang(tr) .hd>span:not(.n){font-size:8px;letter-spacing:0}html:lang(tr) .ladt{padding:1px 3px;font-size:8px;letter-spacing:0}html:lang(de) .tpt{letter-spacing:.05em}}
+html:lang(tr) .kdx-ch,html:lang(tr) .kdx-ch *{letter-spacing:0;font-size:9.5px}html:lang(de) .kdx-ch .kdx-so{letter-spacing:0}

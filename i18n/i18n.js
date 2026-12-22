@@ -3,7 +3,7 @@
    the translation takes them in the same order, or by position with {1} {2}. Text without a translation stays in English.
    Names and texts stay English in the data and in data-* attributes, because the page uses them as keys. */
 (()=>{
-const L=window.BLANG||'en',P=window.I18NP||{n:{},p:{},d:{}},LANGS={en:'English',ja:'日本語',ko:'한국어',vi:'Tiếng Việt',es:'Español',fr:'Français',pt:'Português'};
+const L=window.BLANG||'en',P=window.I18NP||{n:{},p:{},d:{}},LANGS={en:'English',ja:'日本語',ko:'한국어',vi:'Tiếng Việt',es:'Español',fr:'Français',pt:'Português',de:'Deutsch',tr:'Türkçe'};
 const I=window.I18N={lang:L,on:L!=='en',data:D=>D,t:s=>s,alias:s=>s,wd:()=>[...'MTWTFSS'],raw:e=>e?e.textContent.trim():undefined,q:L==='en'?'':'&lang='+L,eo:'',miss:new Set()};
 const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);return localStorage.getItem(k)===v}catch(e){return null}};
 const set=l=>{const u=new URL(location.href);u.searchParams.delete('lang');try{sessionStorage.removeItem('bamboo.lang')}catch(e){}
@@ -11,7 +11,8 @@ const set=l=>{const u=new URL(location.href);u.searchParams.delete('lang');try{s
 /* the bar that offers the visitor's language: on a first visit when the browser prefers one of ours, and when Chrome starts translating the page
    (it puts the class translated-ltr or translated-rtl on <html>, and its target language in lang) */
 const BAR={ja:['Bambooは日本語で利用できます。','日本語に切り替える','閉じる'],ko:['Bamboo를 한국어로 볼 수 있습니다.','한국어로 보기','닫기'],vi:['Bamboo có bản tiếng Việt.','Chuyển sang tiếng Việt','Đóng'],
-  es:['Bamboo está disponible en español.','Cambiar a español','Cerrar'],fr:['Bamboo est disponible en français.','Passer en français','Fermer'],pt:['O Bamboo está disponível em português.','Mudar para português','Fechar']};
+  es:['Bamboo está disponible en español.','Cambiar a español','Cerrar'],fr:['Bamboo est disponible en français.','Passer en français','Fermer'],pt:['O Bamboo está disponível em português.','Mudar para português','Fechar'],de:['Bamboo gibt es auch auf Deutsch.','Auf Deutsch umstellen','Schließen'],
+  tr:['Bamboo Türkçe olarak da kullanılabilir.','Türkçeye geç','Kapat']};
 const base=l=>String(l||'').toLowerCase().split('-')[0];
 const bar=(l,why)=>{if(!BAR[l]||l===L||LS('bamboo.langbar.'+why))return;const o=document.getElementById('lgbar');if(o)o.remove();const [t,go,x]=BAR[l],b=document.createElement('div');b.id='lgbar';b.className='notranslate';b.lang=l;b.translate=false;b.dataset.noi18n='';
   b.setAttribute('role','region');b.setAttribute('aria-label',LANGS[l]);b.innerHTML=`<span>${t}</span><button type="button" class="lgb-go">${go}</button><button type="button" class="lgb-x" aria-label="${x}" title="${x}">×</button>`;
@@ -65,13 +66,14 @@ const tr=s=>{if(cache.has(s))return cache.get(s);let r=one(s);
   if(r==null&&window.I18NLOG)I.miss.add(s);cache.set(s,r);return r};
 I.t=s=>tr(s)||s;I.eo=`<span class="eo" data-noi18n>${I.t('English only')}</span>`;
 /* search boxes: a local name typed by the visitor finds the English one. alias(english) = "english local" */
-const bare=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').normalize('NFC');   // typed without accents works too
-I.alias=s=>P.n[s]?[s,P.n[s],bare(P.n[s])].join(' '):s;
+const bare=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').replace(/ı/g,'i').replace(/ß/g,'ss').normalize('NFC');   // typed without accents works too
+I.alias=s=>P.n[s]?[s,P.n[s],bare(P.n[s]),...(L==='tr'?[P.n[s].toLocaleLowerCase('tr')]:[])].join(' '):s;
 const doneT=new WeakMap(),src=new WeakMap();
 /* the English text of an element, for code that looks something up by the text on screen */
 I.raw=e=>{if(!e)return;let o='';const g=x=>{o+=src.has(x)&&doneT.get(x)===x.data?src.get(x):x.data};if(e.nodeType===3)g(e);else{const w=document.createTreeWalker(e,4);while(w.nextNode())g(w.currentNode)}return o.trim()};
 const node=x=>{const s=x.data;if(doneT.get(x)===s||!WORD.test(s))return;const p=x.parentElement;if(!p||p.closest(SKIP))return;
-  const t=s.replace(/\s+/g,' ').trim(),r=p.closest('.prl')&&PL['nav:'+low(t)]||tr(t);   // the phone's icon bar has short words
+  const t=s.replace(/\s+/g,' ').trim(),r=p.closest('.prl')&&PL['nav:'+low(t)]||(t==="Tactician's Crown"&&p.closest('#v-cal')?t:tr(t));   // the phone's icon bar has short words
+  if(L==='tr'&&p.childNodes.length===1&&(!p.lang||p.dataset.en)){if(r==null||r===t){p.lang='en';p.dataset.en=1}else if(p.dataset.en){p.removeAttribute('lang');delete p.dataset.en}}   // Turkish capitals (i → İ) only for Turkish words
   if(r!=null&&r!==t){src.set(x,s);x.data=s.match(/^\s*/)[0]+r+s.match(/\s*$/)[0]}doneT.set(x,x.data)};
 const AT=['placeholder','title','aria-label'],doneA=new WeakMap();
 const attrs=e=>{for(const a of AT){const v=e.getAttribute(a);if(!v||!WORD.test(v))continue;const d=doneA.get(e)||{};if(d[a]===v)continue;if(!e.closest(SKIP)){const r=tr(v.replace(/\s+/g,' ').trim());if(r!=null)e.setAttribute(a,r)}d[a]=e.getAttribute(a);doneA.set(e,d)}};
