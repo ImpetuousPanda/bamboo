@@ -20,7 +20,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 .back{display:block;max-width:1320px;margin:10px auto 0;padding:0 16px;color:#8fd14f;font-weight:700;text-decoration:none;font-size:14px}
 body.emb .back{display:none}body.emb .wrap{max-width:none;padding:0}
 .upd{font-size:12.5px;color:var(--dim)}
-.ii{width:24px;height:24px;border-radius:5px;border:1px solid #33402b;background-image:url(icons.webp);background-size:1600% 3100%;display:inline-block}
+.ii{width:24px;height:24px;border-radius:5px;border:1px solid #33402b;background-image:url(icons.webp?v=c2b8c95c);background-size:1600% 3200%;display:inline-block}
 .note{background:#1d1608;border-bottom:1px solid #3a2e10;color:#e8d9a8;font-size:13px;padding:7px 0}
 /* site header (mock) */
 .top{background:var(--p1);border-bottom:1px solid var(--ln)}
@@ -134,7 +134,7 @@ tr.cbx>td{padding:0;text-align:left;white-space:normal;background:#0b0e09;box-sh
 .bus{display:flex;gap:4px;flex-wrap:wrap}.bu{display:flex;flex-direction:column;align-items:center;gap:1px;width:36px}
 .bu .st{font-size:8px;line-height:8px;height:8px;color:#f2c230;letter-spacing:-1px}.bu img,.bu .ph{width:32px;height:32px;border-radius:7px;object-fit:cover;border:2px solid #3a4a2e;background:#1a2016}
 .bu .bi{display:flex;gap:1px;height:11px}.bu .bi span{width:11px;height:11px;border-radius:2px;background-color:#1c2119;display:inline-block}
-.bi .m{background-image:url(icons.webp);background-size:1600% 3100%}
+.bi .m{background-image:url(icons.webp?v=c2b8c95c);background-size:1600% 3200%}
 @media(max-width:600px){.cbg{grid-template-columns:1fr}.bd{border-right:0;padding:9px 8px}.bus{gap:2px}.bu{width:30px}.bu img,.bu .ph{width:28px;height:28px;border-radius:6px}.bu .bi span{width:9px;height:9px}.bu .bi{height:9px}}/*cbx-end*/
 .car{display:flex;flex-direction:column;gap:8px}
 .cr{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:10px;align-items:center}
@@ -299,7 +299,7 @@ function boardsRow(p,c,cols){
   if(!d||d==='l')return `<tr class="cbx"><td colspan="${cols}"><div class="cbh">Loading boards…</div></td></tr>`;
   if(d==='e')return `<tr class="cbx"><td colspan="${cols}"><div class="cbh">Could not load boards.</div></td></tr>`;
   let L=d[c]||[];if(scope==='P')L=L.filter(b=>b[3]==='19.2'||b[3]==='19.2b');
-  const ic=([nm,i])=>i>=0?`<span class="m" title="${esc(nm)}" style="background-position:${(i%16)/15*100}% ${Math.floor(i/16)/30*100}%"></span>`:i<=-2?`<span title="${esc(nm)}" style="background-image:url(tpcbx.webp?v=${AT});background-size:${BXN*100}% 100%;background-position:${BXN>1?(-2-i)/(BXN-1)*100:0}% 0"></span>`:`<span title="${esc(nm)}"></span>`;
+  const ic=([nm,i])=>i>=0?`<span class="m" title="${esc(nm)}" style="background-position:${(i%16)/15*100}% ${Math.floor(i/16)/31*100}%"></span>`:i<=-2?`<span title="${esc(nm)}" style="background-image:url(tpcbx.webp?v=${AT});background-size:${BXN*100}% 100%;background-position:${BXN>1?(-2-i)/(BXN-1)*100:0}% 0"></span>`:`<span title="${esc(nm)}"></span>`;
   const card=b=>{const [pl,lv,t,pt,us]=b,[bg,fg]=chip(pl),dt=new Date(t*1000);
     return `<div class="bd"><div class="bdh"><span class="pc" style="background:${bg};color:${fg}">${pl}</span><b>Lvl ${lv}</b><span class="dt">${dt.getDate()} ${dt.toLocaleString('en',{month:'short'})} · ${esc(pt)}</span></div><div class="bus">${[...us].sort((x,y)=>x[3]-y[3]||y[2]-x[2]).map(([k,n,st,co,its])=>`<div class="bu"><span class="st">${'★'.repeat(st)}</span>${k?`<img src="art160/${esc(k)}.webp" alt="${esc(n)}" title="${esc(n)}" loading="lazy" style="border-color:${CCOL[co]||'#3a4a2e'}">`:`<span class="ph" title="${esc(n)}"></span>`}<div class="bi">${its.map(ic).join('')}</div></div>`).join('')}</div></div>`};
   return `<tr class="cbx"><td colspan="${cols}"><div class="cbh">${L.length?`Last ${L.length} ${L.length===1?'game':'games'} on ${esc(c)}, newest first`:'No boards on this patch'}</div><div class="cbg">${L.map(card).join('')}</div></td></tr>`;
@@ -339,7 +339,7 @@ function profile(){
       ${slider('Avg level','Level 7','Level 9',z.lvl-7,A.lvl-7,2.5,x=>(x+7).toFixed(2),0,`level 9+ on ${z.l9}% of boards, level 7 or lower on ${z.l7}%`)}
     </div>
     <div class="card"><h3>Signature carries <small>most itemized unit per board</small></h3><div class="car">
-      ${z.carries.slice(0,5).map(([u,n,k,its])=>`<div class="cr">${k?`<img class="u" src="art160/${esc(k)}.webp" alt="">`:'<span></span>'}<div><div class="nm">${esc(u)}</div><div class="its">${its.map(([it,c,ik])=>ik>=0?`<span class="ii" role="img" aria-label="${esc(it)}" title="${esc(it)} · ${c} times" style="background-position:${(ik%16)/15*100}% ${Math.floor(ik/16)/30*100}%"></span>`:`<span class="ab" title="${esc(it)}">${esc(it.split(' ').map(w=>w[0]).join('').slice(0,2))}</span>`).join('')}</div></div><div class="gm">${n} boards<br>${Math.round(100*n/z.g)}%</div></div>`).join('')}
+      ${z.carries.slice(0,5).map(([u,n,k,its])=>`<div class="cr">${k?`<img class="u" src="art160/${esc(k)}.webp" alt="">`:'<span></span>'}<div><div class="nm">${esc(u)}</div><div class="its">${its.map(([it,c,ik])=>ik>=0?`<span class="ii" role="img" aria-label="${esc(it)}" title="${esc(it)} · ${c} times" style="background-position:${(ik%16)/15*100}% ${Math.floor(ik/16)/31*100}%"></span>`:`<span class="ab" title="${esc(it)}">${esc(it.split(' ').map(w=>w[0]).join('').slice(0,2))}</span>`).join('')}</div></div><div class="gm">${n} boards<br>${Math.round(100*n/z.g)}%</div></div>`).join('')}
     </div></div></div>
     <div class="card"><h3>Best comps <small>${scope==='P'?'vs ladder = their avg minus the Master+ 19.2b avg (green beats ladder)':'switch to Patch 19.2 to compare with the ladder'}</small></h3>
     <div class="scroll"><table><thead><tr><th>Comp</th><th>Games</th><th>Avg</th><th class="hide-s">Top 4</th>${scope==='P'?'<th>vs ladder</th>':''}<th>Win</th></tr></thead><tbody>
