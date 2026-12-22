@@ -1606,12 +1606,14 @@ html.cdx #a21,html.cdx #v-comps>.hint,html.cdx #wrap,html.cdx #cpt,html.cdx #emp
 .xv.cx-xv{position:static;z-index:auto;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:start}
 .cx-xv .xvin{--xz:1.16;display:flex;flex-direction:column;align-items:stretch;gap:18px;background:none;border:0;box-shadow:none;padding:0;min-width:0}
 .cx-xv .xvin.cx-c{grid-column:1/-1}
+.cx-xv .xvin>.xcol.xaugs{zoom:var(--xz)}.cx-xv .xvin>.xcol.cx-lc{zoom:calc(var(--xz)*1.2)}.cx-xv .xvin>.xcol.xkeys{zoom:calc(var(--xz)*.96)}   /* key units 20% smaller (David 22 Dec) */
 .cx-xv .xvin>.xcol{background:#121410;border:1px solid #1f2a19;border-radius:20px;padding:20px;box-sizing:border-box;min-width:0;width:auto!important;max-width:none!important;overflow:visible}
 .cx-xv .xvin>.xcol.cx-mu{zoom:1.16}
 .cx-xv .xvin>.xcol{align-self:stretch!important}
 .cx-xv .cx-mu .mub{margin:0;padding:0;border:0}
 .cx-xv .cx-mu .mub>h4{margin-top:0!important;display:block}
 .cx-xv .cx-mu .mug{grid-template-columns:1fr 1fr;gap:14px}
+.cx-xv .cx-b .cx-mu .mq,.cx-fb .cx-mu .mq{grid-template-columns:repeat(auto-fill,minmax(74px,1fr))}
 .cx-xv .xclose{display:none}
 .cx-tog{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:9px;width:100%;margin-top:14px;padding-top:12px;border-top:1px solid #2a3027;color:#cfcbbc;font:900 11px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;transition:color .15s}
 .cx-tog:hover{color:#b6e38a}
@@ -1661,15 +1663,15 @@ html.cdx #a21,html.cdx #v-comps>.hint,html.cdx #wrap,html.cdx #cpt,html.cdx #emp
 .cx-soon>span{font-size:40px;line-height:1}
 .cx-soon b{display:block;font:700 20px 'Space Grotesk',Inter,sans-serif;color:#b6e38a}
 .cx-soon small{font-size:13px;color:#a9b59c}
-@media (max-width:1500px){.xv.cx-xv{display:flex;flex-direction:column;gap:18px}.cx-xv .xvin{display:contents}.cx-xv .xbcol{order:1}.cx-xv .xkeys{order:2}.cx-xv .xvars{order:3}.cx-xv .cx-lc{order:4}.cx-xv .cx-mu{order:5}.cx-xv .xaugs{order:6}.cx-xv .dyk{order:7}}
+@media (max-width:1500px){.xv.cx-xv{display:flex;flex-direction:column;gap:18px}.cx-xv .xvin{display:contents}.cx-xv .xbcol{order:1}.cx-xv .xaugs{order:2}.cx-xv .xkeys{order:3}.cx-xv .xvars{order:4}.cx-xv .cx-lc{order:5}.cx-xv .cx-mu{order:6}.cx-xv .dyk{order:7}}
 @media (max-width:1100px){.cx-xv .xbd{zoom:1}}
-.cx-fb{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto 1fr;align-items:start;row-gap:18px}
-.cx-fb>.dx-card:first-child{grid-column:1;grid-row:2}
-.cx-fb>.cx-soon{grid-column:1;grid-row:1;padding:16px 20px}
-.cx-fb>.cx-lad{grid-column:2;grid-row:1/3}
+.cx-fb{align-items:start}
+.cx-fb>.cx-soon{padding:16px 20px}
+.cx-fl{display:flex;flex-direction:column;gap:18px;min-width:0}
+.cx-fb .cx-mu .mub{margin:0;padding:0;border:0}
 .cx-fb .xkb{display:grid!important}
 .cx-soon>span{font-size:32px}.cx-soon b{font-size:17px}
-@media (max-width:1100px){.cx-fb{grid-template-columns:1fr}.cx-fb>.dx-card:first-child,.cx-fb>.cx-soon,.cx-fb>.cx-lad{grid-column:1;grid-row:auto}.cx-fb>.cx-soon{order:-1}}
+@media (max-width:1100px){.cx-fb{grid-template-columns:minmax(0,1fr)}.cx-fl{display:contents}.cx-fb .cx-lad{order:1}.cx-fb .cx-mu{order:2}}
 html.cpt .cpc{width:116px;gap:5px;padding:9px 4px 8px}
 html.cpt .cptop{gap:5px}
 html.cpt .cpp>.ic{width:72px;height:72px;border-radius:8px}
@@ -3971,23 +3973,26 @@ function cxParts(i){   // header + body of a comp's Dex view; also used by the L
   let body;
   if(X)body='<div class="xv cx-xv"><div class="xvin cx-a" style="--lv:'+(LV[c.l]||'#555')+'"></div><div class="xvin cx-b" style="--lv:'+(LV[c.l]||'#555')+'"></div><div class="xvin cx-c"></div></div>';
   else{const ag=a=>`<span class="ic s34" tabindex="0" data-tip="${esc(a[0])}|${esc(a[1])} augment" style="${pos(a[2])}"></span>`,it=(xs)=>xs.filter(Boolean).map(x=>`<span class="ic s34" tabindex="0" data-tip="${esc(x[0])}" style="${posR(x[2])}"></span>`).join('');
-    body=`<div class="cx-fb"><div class="dx-card"><h3>Board</h3><div class="dx-il">${c.un.map(u=>`<span class="ic s44" tabindex="0" data-tip="${esc(u[0])}" style="${pos(u[1])};box-shadow:0 0 0 2px ${CC[u[2]]||'#777'}"></span>`).join('')}</div>${c.fx&&c.fx.length?`<span class="dx-k">Flex</span><div class="dx-il">${c.fx.map(u=>`<span class="ic s34" tabindex="0" data-tip="${esc(u[0])}" style="${pos(u[1])}"></span>`).join('')}</div>`:''}
-      <span class="dx-k">Core items</span><div class="dx-il">${it(c.core)}</div><span class="dx-k">Special items</span><div class="dx-il">${it(c.sp)}</div>${emTop(c).length?`<span class="dx-k">Emblems</span>${emPairs(c)}`:''}
-      <span class="dx-k">Best augments</span><div class="dx-il">${c.a.filter(Boolean).map(ag).join('')}</div>${c.xa&&c.xa.length?`<span class="dx-k">More augments</span><div class="dx-il">${c.xa.map(ag).join('')}</div>`:''}</div>
-      <div class="dx-card cx-lad">${ladBlock(c)||'<span class="dx-note">No ladder data yet</span>'}${muBlock(c)}</div><div class="cx-soon"><span aria-hidden="true">🐼</span><div><b>+ Info update coming soon</b><small>Board and when to play for this comp are on the way.</small></div></div></div>`;}
+    const mu=muBlock(c);
+    body=`<div class="cx-fb"><div class="cx-soon"><span aria-hidden="true">🐼</span><div><b>+ Info update coming soon</b><small>Board and when to play for this comp are on the way.</small></div></div>
+      <div class="cx-fl"><div class="dx-card"><h3>Board</h3><div class="dx-il">${c.un.map(u=>`<span class="ic s44" tabindex="0" data-tip="${esc(u[0])}" style="${pos(u[1])};box-shadow:0 0 0 2px ${CC[u[2]]||'#777'}"></span>`).join('')}</div>${c.fx&&c.fx.length?`<span class="dx-k">Flex</span><div class="dx-il">${c.fx.map(u=>`<span class="ic s34" tabindex="0" data-tip="${esc(u[0])}" style="${pos(u[1])}"></span>`).join('')}</div>`:''}</div>
+      <div class="dx-card"><h3>Best augments</h3><div class="dx-il">${c.a.filter(Boolean).map(ag).join('')}</div>${c.xa&&c.xa.length?`<span class="dx-k">More augments</span><div class="dx-il">${c.xa.map(ag).join('')}</div>`:''}</div>
+      <div class="dx-card cx-lad">${ladBlock(c)||'<span class="dx-note">No ladder data yet</span>'}</div></div>
+      <div class="cx-fl"><div class="dx-card"><h3>Core items</h3><div class="dx-il">${it(c.core)}</div><span class="dx-k">Special items</span><div class="dx-il">${it(c.sp)}</div>${emTop(c).length?`<span class="dx-k">Emblems</span>${emPairs(c)}`:''}</div>${mu?`<div class="dx-card cx-mu">${mu}</div>`:''}</div>`;}
   return [cxVW(i,hd),body];}
 function cxFill(el,i){const c=D.comps[i],X=D.xv&&D.xv[i];
   if(X){const t=document.createElement('div');t.innerHTML=xvHTML(i);const g=q=>t.querySelector('.xvin>'+q),A=el.querySelector('.cx-a'),B=el.querySelector('.cx-b'),C=el.querySelector('.cx-c');
     const bc=g('.xbcol'),va=g('.xvars'),ke=g('.xkeys'),au=g('.xaugs'),dy=g('.dyk');
     const kb=bc&&bc.querySelector('.xkb');if(kb)kb.insertAdjacentHTML('beforebegin',cxTog('items','Item stats','most common builds and item rates'));
-    const mu=au&&au.querySelector('.mub');   // matchups: their own card under the board
+    const mu=au&&au.querySelector('.mub');   // matchups: their own card, last in the right column
     const h=au&&[...au.querySelectorAll('h4')].find(x=>/also good/i.test(I18N.raw(x)));
     if(h){const g2=au.querySelector('.xag2'),rest=c.xa||[];   // Dex layout: the 10 best shown, the rest behind "More augments"; the List table keeps 5
       if(rest.length)h.outerHTML=cxTog('augs','More augments','',rest.length,rest.slice(0,6).map(a=>`<span class="ic" style="${pos(a[2])}"></span>`).join(''));
       else{h.remove();if(g2)g2.remove();}}
     const ld=bc&&bc.querySelector('.xlad');   // ladder block: its own card, so the board has room
-    if(bc)A.appendChild(bc);if(ld){const m=document.createElement('div');m.className='xcol cx-lc';m.appendChild(ld);A.appendChild(m);}if(mu){const m=document.createElement('div');m.className='xcol cx-mu';m.appendChild(mu);A.appendChild(m);}
-    [va,ke,au].forEach(n=>{if(n&&n.children.length)B.appendChild(n);});if(dy)C.appendChild(dy);}
+    const put=(p,n)=>{if(n&&n.children.length)p.appendChild(n);},card=(p,n,k)=>{if(n){const m=document.createElement('div');m.className='xcol '+k;m.appendChild(n);p.appendChild(m);}};
+    put(A,bc);put(A,au);card(A,ld,'cx-lc');put(B,va);put(B,ke);card(B,mu,'cx-mu');   // David 22 Dec: augments under the board (same size and spacing as before), ladder data and matchups last in their columns
+    if(dy)C.appendChild(dy);}
 }
 function cxDetail(){
   const el=document.getElementById('cxmain');if(cxSel==null){el.innerHTML='';return;}
