@@ -4014,7 +4014,16 @@ document.querySelectorAll('.vmode button[data-vm]').forEach(b=>b.addEventListene
   v.addEventListener('pointerout',e=>{if(e.pointerType==='touch')return;const p=pick(e);if(p&&!p[0].contains(e.relatedTarget))hide();});
   v.addEventListener('focusin',e=>{const p=pick(e);if(p&&!p[0].classList.contains('dx-row'))p[1](p[0]);});})();
 DXPH.addEventListener('change',()=>{const a=cxAuto;cxMode(cxOn,false);cxAuto=a;});
-addEventListener('hashchange',()=>{if(cxAuto&&HB()!=='comps'){let d=false;try{d=localStorage.getItem('bamboo.cview3')==='on';}catch(e){}cxMode(d,false);if(!d){let f=false;try{f=localStorage.getItem('bamboo.view2')==='full';}catch(e){}cptSet(!f,false);}}});   // a comp click opened Dex: leaving the tier list restores the saved view
+const cxSaved=()=>{if(cxAuto){let d=false;try{d=localStorage.getItem('bamboo.cview3')==='on';}catch(e){}cxMode(d,false);if(!d){let f=false;try{f=localStorage.getItem('bamboo.view2')==='full';}catch(e){}cptSet(!f,false);}}};   // a comp click opened Dex: leaving the tier list restores the saved view
+addEventListener('hashchange',()=>{if(!['','comps','comp-items'].includes(HB()))cxSaved();});   // not for "Every unit's itemization": Back returns to the open comp
+/*ciback*/   // Back from a comp's "Every unit's itemization" returns to the expanded comp it was opened from (Dex, list view or phone sheet), at the same scroll spot
+let ciRet=null;
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a)return;const h=a.getAttribute('href');
+  if(h.startsWith('#comp-items')){const m=document.getElementById('xvm');ciRet={from:HB()||'comps',y:scrollY,i:m?+m.querySelector('.xmfav').dataset.f:null,t:m?m.scrollTop:0};}
+  else if(h==='#comps'&&HB()==='comp-items'&&a.closest('.brand')){ciRet=null;cxSaved();if(xvOpen!=null){pinI=null;closeXV();}}},true);   // Tierlist tab or logo: the plain tier list
+addEventListener('hashchange',()=>{if(HB()==='comp-items')return;const r=ciRet;ciRet=null;if(!r||(HB()||'comps')!==r.from)return;
+  if(r.i!=null&&XM()){openXVM(r.i);const m=document.getElementById('xvm');if(m)m.scrollTop=r.t;}
+  requestAnimationFrame(()=>requestAnimationFrame(()=>scrollTo({top:r.y,behavior:'instant'})));});
 setTimeout(()=>cxMode(cxOn,false),0);
 const cibar=document.getElementById('cibar');
 const LDV=['v-comps','v-items','v-cal','v-collab','v-patch','v-gp','v-loot','v-artp','v-tips'];
@@ -4324,7 +4333,7 @@ const openXVM=i=>{if(!(D.xv&&D.xv[i]))return openCXM(i);hide();let m=document.ge
 document.addEventListener('click',e=>{const b=e.target.closest('.xvgo');if(b){e.preventDefault();openXVM(+b.dataset.xvi);}});
 addEventListener('message',e=>{const d=e.data||{};if(d.bamboo!=='kdcomp')return;const f=document.getElementById('kxf');if(!f||e.source!==f.contentWindow)return;const i=D.comps.findIndex(c=>c.n===d.n);if(i>=0&&(XM()||(D.xv&&D.xv[i])))openXVM(i);});
 // phone: leaving the tier list (e.g. "Every unit's itemization" in the comp sheet) closes the open comp sheet (ImpetuousPanda 18 Dec)
-addEventListener('hashchange',()=>{const m=document.getElementById('xvm');if(m&&HB()!=='comps'){const x=m.querySelector('.xmx');if(x)x.click();else{m.remove();document.documentElement.classList.remove('xmopen');}}});
+addEventListener('hashchange',()=>{const m=document.getElementById('xvm');if(m&&(HB()||'comps')!=='comps'){const x=m.querySelector('.xmx');if(x)x.click();else{m.remove();document.documentElement.classList.remove('xmopen');}}});
 const toggleXV=i=>{if(XM()){openXVM(+i);return;}const was=xvOpen;cptHold=String(was)!==String(i);closeXV();cptHold=false;if(String(was)===String(i)){pinI=null;apply();return;}
   const el=document.createElement('div');el.id='xv';
   el.className='xv xv-cx';el.innerHTML='<button class="xclose" type="button" aria-label="Close" title="Close">✕</button>'+cxParts(+i).join('');cxFill(el,+i);   // carbon copy of the Dex view, for every comp (ImpetuousPanda 18 Dec)
@@ -4338,9 +4347,9 @@ tbl.addEventListener('click',e=>{const vb=e.target.closest('#xv [data-cxv]');if(
   requestAnimationFrame(()=>{if(document.getElementById('xv')!==el)return;el.innerHTML='<button class="xclose" type="button" aria-label="Close" title="Close">✕</button>'+cxParts(k).join('');cxFill(el,k);cxOpenSync();});});
 tbl.addEventListener('click',e=>{const tg=e.target.closest('#xv [data-cxtog]');if(!tg)return;const k=tg.dataset.cxtog;cxOpen[k]=!cxOpen[k];try{localStorage.setItem('bamboo.cxopen',JSON.stringify(cxOpen));}catch(x){}cxOpenSync();});
 // desktop: a click anywhere outside the open comp view (and outside that comp's own row) closes it; Escape too
-document.addEventListener('click',e=>{if(xvOpen==null||XM()||e.pointerType==='touch')return;
+document.addEventListener('click',e=>{if(xvOpen==null||XM()||e.pointerType==='touch'||HB()==='comp-items')return;
   if(e.target.closest('#xv,#tip')||e.target.closest(`.row[data-i="${xvOpen}"]`))return;pinI=null;closeXV();apply();});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&xvOpen!=null){pinI=null;closeXV();apply();}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&xvOpen!=null&&HB()!=='comp-items'){pinI=null;closeXV();apply();}});
 const showXB=el=>{const [i,n]=el.dataset.xb.split('|'),X=D.xv[i],zs=X.bu[n],u=(()=>{for(const b of X.b.concat(...(X.vb||[]).map(v=>v.b)))if(b.u&&b.u[0]===n)return b.u;for(const v of X.v)for(const x of v.o.concat(v.n))if(x[0]===n)return x;})();
   if(zs&&showArt(el,n,zs,''))return;
   tip.className='units';
