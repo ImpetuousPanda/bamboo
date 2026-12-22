@@ -3776,7 +3776,7 @@ const HB=()=>location.hash.slice(1).split('?')[0];   // view part of the address
 const costsFromHash=()=>{const h=HB();if(!/-cost$/.test(h))return [];
   const cs=Object.keys(CW).filter(c=>h.slice(0,-5).split('-').includes(CW[c]));return cs;};
 let shownKey=null;
-let lastView='comps';   // view to return to when the calendar button is clicked again
+let lastView='comps';   // view the Back link of "Every unit's itemization" returns to
 const compItems=name=>{const c=D.comps.find(x=>x.n===name);if(!c)return null;
   const by={};[1,2,3,4,5].forEach(k=>(D['items'+k]||[]).forEach(z=>{if(!by[z.u[0]])by[z.u[0]]=z;}));
   const seen=new Set(),miss=[],pick=(u,tag)=>{if(!u||!u[0]||seen.has(u[0]))return null;seen.add(u[0]);const z=by[u[0]];if(!z){miss.push(u[0]);return null;}return Object.assign({},z,{ctag:tag});};
@@ -4087,7 +4087,7 @@ const ci=HB()==='comp-items'?compItems(decodeURIComponent((location.hash.split('
 {const cb=document.querySelector('nav .costs')||document.querySelector('.costs'),ib=document.querySelector('#v-items .bar');if(cb&&ib){cb.classList.add('tcosts');cb.querySelectorAll('.vbtn').forEach(b=>{b.style.setProperty('--c',CC[+b.dataset.c]||'#888');b.setAttribute('aria-label',b.dataset.c+' cost');});cb.setAttribute('aria-label','Unit costs shown in the table');ib.insertBefore(cb,ib.firstChild);}}
 document.querySelectorAll('.vbtn').forEach(b=>b.addEventListener('click',()=>{const cs=new Set(costsFromHash());
   cs.has(b.dataset.c)?cs.delete(b.dataset.c):cs.add(b.dataset.c);
-  const key=['1','2','3','4','5'].filter(c=>cs.has(c)).join('');location.hash=key?VH(key):'comps';}));
+  const key=['1','2','3','4','5'].filter(c=>cs.has(c)).join('');if(key)location.hash=VH(key);}));   // the last cost stays on
 addEventListener('hashchange',route);
 // very wide screens, comps view: move Unit Itemization into the empty space above the table,
 // between the end of the search / 2-1 strip and the zoom buttons
@@ -4103,12 +4103,13 @@ const placeUI=()=>{const v=document.querySelector('.views'),hint=document.queryS
   v.style.left=(L-m.left)+'px';v.style.width=Math.min(R-L,760)+'px';v.style.top=(bar2.top-m.top)+'px';};
 const placeSoon=()=>requestAnimationFrame(()=>{placeUI();requestAnimationFrame(placeUI);});
 addEventListener('resize',placeSoon);addEventListener('hashchange',placeSoon);addEventListener('load',placeSoon);document.fonts&&document.fonts.ready.then(placeSoon);
-document.getElementById('uib').addEventListener('click',e=>{if(costsFromHash().length){e.preventDefault();location.hash='comps';}});   // clicked again while open: back to the tier list
-['calb','calm'].forEach(id=>document.getElementById(id).addEventListener('click',e=>{if(HB()==='esports'){e.preventDefault();location.hash=lastView;}}));
-['colb','colm'].forEach(id=>document.getElementById(id).addEventListener('click',e=>{if(HB()==='collab'){e.preventDefault();location.hash=lastView;}}));
+// a header tab clicked again while its page is open does nothing (ImpetuousPanda 22 Dec; it used to go back to the tier list)
+document.getElementById('uib').addEventListener('click',e=>{if(costsFromHash().length)e.preventDefault();});
+['calb','calm'].forEach(id=>document.getElementById(id).addEventListener('click',e=>{if(HB()==='esports')e.preventDefault();}));
+['colb','colm'].forEach(id=>document.getElementById(id).addEventListener('click',e=>{if(HB()==='collab')e.preventDefault();}));
 // leaving the Collab tab clears its unit search
 let _wasCollab=HB()==='collab';addEventListener('hashchange',()=>{const now=HB()==='collab';if(_wasCollab&&!now&&q3.value){q3.value='';applyCollab();}_wasCollab=now;});
-['patb','patm'].forEach(id=>document.getElementById(id).addEventListener('click',e=>{if(HB()==='patch'){e.preventDefault();location.hash=lastView;}}));
+['patb','patm'].forEach(id=>document.getElementById(id).addEventListener('click',e=>{if(HB()==='patch')e.preventDefault();}));
 
 // item names in each portrait's build(s), for search + yellow outline
 // emblems in builds never count for search (only emblems shown in the comp's Special column do)
