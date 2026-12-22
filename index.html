@@ -3373,7 +3373,7 @@ var cptOn=false,cptBackY=null,cptHold=false,cptReady=false;
 var CPT_TC={S:'#e06666',A:'#f6b26b',B:'#ffd966',C:'#93c47d',H:'#6fa8dc',X:'#8e7cc3'};
 try{cptOn=localStorage.getItem('bamboo.view2')!=='full'&&localStorage.getItem('bamboo.cview3')!=='on';}catch(e){cptOn=true;}
 // ---- compact tier list = the landing view (ImpetuousPanda 18 Dec): featured strip that cycles Comp of the patch / Trending / New every 20s,
-//      patch + most-played panels, All / Fast 8 / Reroll / Favourites filter, one column per tier. Click a comp = Dex (desktop) / comp sheet (phone)
+//      patch + most-played panels, All / Flex / Reroll / Favourites filter, one column per tier. Click a comp = Dex (desktop) / comp sheet (phone)
 const CPT_NEW=(D.newc&&D.newc.length?D.newc:['Aphelios Slayers']);   // "New" slot: set by ImpetuousPanda
 const CPT_TL={S:'OP',A:'Strong',B:'Solid',C:'Conditional',H:'Hero augment',X:'Situational'};
 let cptMode='all',cptSlide=0,cptTimer=null;try{cptMode=localStorage.getItem('bamboo.cmode')||'all';}catch(e){}
@@ -3454,7 +3454,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElement
 function cptDraw(){vbClose();if(!cptReady||!cptOn)return;const box=document.getElementById('cpt');
   const ok=c=>cptMode==='fav'?favs.has(c.n):cptMode==='f8'?cptLv(c)>=8:cptMode==='rr'?cptLv(c)<8:true;
   const CPN=D.comps.filter(c=>!CXVK.has(c.n)),n8=CPN.filter(c=>cptLv(c)>=8).length;
-  const fl=`<div class="lp-fl" role="group" aria-label="Show comps">${[['all','All',CPN.length],['f8','Fast 8',n8],['rr','Reroll',CPN.length-n8],['fav','★ Favourites',favs.size]].map(([k,l,n])=>`<button type="button" data-lpm="${k}" aria-pressed="${cptMode===k}">${l} <small>${n}</small></button>`).join('')}${cpuHTML()}</div>`;
+  const fl=`<div class="lp-fl" role="group" aria-label="Show comps">${[['all','All',CPN.length],['f8','Flex',n8],['rr','Reroll',CPN.length-n8],['fav','★ Favourites',favs.size]].map(([k,l,n])=>`<button type="button" data-lpm="${k}" aria-pressed="${cptMode===k}">${l} <small>${n}</small></button>`).join('')}${cpuHTML()}</div>`;
   const ic=k=>`<span class="ic" style="${pos(k)}"></span>`;
   const cqs=groups.map(([t,g])=>[t,g.filter(([c,i])=>vis[i]!==false&&ok(c))]).filter(([t,v])=>!q||v.length);/*tlqc*/const cols=cqs.map(([t,v])=>{
     return `<div class="lp-col" style="--t:${TB[t]||'#888'}"><div class="lp-ch"><b>${esc(t)}</b><div><span>${CPT_TL[t]||''}</span><small>${v.length} comp${v.length===1?'':'s'}</small></div></div><div class="lp-li">${v.map(([c,i])=>{const A=D.art&&D.art[c.c[0]];

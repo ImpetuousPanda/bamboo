@@ -72,7 +72,7 @@ const doneT=new WeakMap(),src=new WeakMap();
 /* the English text of an element, for code that looks something up by the text on screen */
 I.raw=e=>{if(!e)return;let o='';const g=x=>{o+=src.has(x)&&doneT.get(x)===x.data?src.get(x):x.data};if(e.nodeType===3)g(e);else{const w=document.createTreeWalker(e,4);while(w.nextNode())g(w.currentNode)}return o.trim()};
 const node=x=>{const s=x.data;if(doneT.get(x)===s||!WORD.test(s))return;const p=x.parentElement;if(!p||p.closest(SKIP))return;
-  const t=s.replace(/\s+/g,' ').trim(),r=p.closest('.prl')&&PL['nav:'+low(t)]||(t==="Tactician's Crown"&&p.closest('#v-cal')?t:tr(t));   // the phone's icon bar has short words
+  const t=s.replace(/\s+/g,' ').trim(),r=p.closest('.prl')&&PL['nav:'+low(t)]||p.closest('.lp-fl')&&PL['play:'+low(t)]||(t==="Tactician's Crown"&&p.closest('#v-cal')?t:tr(t));   // the phone's icon bar has short words; Flex on the tier list filter is a play style, elsewhere a swap-in unit
   if(L==='tr'&&p.childNodes.length===1&&(!p.lang||p.dataset.en)){if(r==null||r===t){p.lang='en';p.dataset.en=1}else if(p.dataset.en){p.removeAttribute('lang');delete p.dataset.en}}   // Turkish capitals (i → İ) only for Turkish words
   if(r!=null&&r!==t){src.set(x,s);x.data=s.match(/^\s*/)[0]+r+s.match(/\s*$/)[0]}doneT.set(x,x.data)};
 const AT=['placeholder','title','aria-label'],doneA=new WeakMap();
