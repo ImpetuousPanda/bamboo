@@ -2026,6 +2026,21 @@ html.cdx #v-comps>.bar>.dxbk:focus-visible{outline:2px solid var(--bam);outline-
 /* Dex: slim, right under the Compact / Dex / List switch */
 #cpudx{display:none}html.cdx #cpudx{display:flex;height:26px;margin:0 0 -8px}#cpudx .cpu-b{height:26px;padding:0 11px!important;border-radius:8px!important;font-size:12px!important;gap:7px}#cpudx .cpu-b svg{width:14px;height:14px}#cpudx .cpu-b svg.cv{width:11px;height:11px}
 @media (max-width:759px){.cpu-w,html.cdx #cpudx{display:none}}/*cpupd-end*/
+/*varbtn*/#cpt .lp-ln .lp-vb{all:unset;box-sizing:border-box;cursor:pointer;margin-left:auto;height:20px;display:inline-flex;align-items:center;gap:4px;padding:0 6px;border-radius:6px;background:rgba(10,14,8,.6);border:1px solid #3f5a2c;color:#b6d98f;font:800 11px/1 Inter,sans-serif;white-space:nowrap;position:relative}
+#cpt .lp-ln .lp-vb+.lp-tr{margin-left:4px}
+#cpt .lp-vb::after{content:'';position:absolute;inset:-7px -3px}
+#cpt .lp-vb svg{width:13px;height:13px;flex:none}
+#cpt .lp-ln .lp-vb:hover,#cpt .lp-ln .lp-vb[aria-expanded=true]{background:#8fd14f;border-color:#8fd14f;color:#0b0d0a}
+#cpt .lp-ln .lp-vb:focus-visible{outline:2px solid #fff;outline-offset:1px}
+#vbp{position:absolute;z-index:60;box-sizing:border-box;padding:6px;border-radius:12px;background:#12170f;border:1px solid #3f5a2c;box-shadow:0 14px 34px rgba(0,0,0,.65);display:flex;flex-direction:column;gap:4px}
+#vbp button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:9px;padding:6px;border-radius:9px;min-height:46px}
+#vbp button:hover,#vbp button:focus-visible{background:#1f281a}#vbp button:focus-visible{outline:2px solid #8fd14f}
+#vbp img{width:36px;height:36px;border-radius:9px;object-fit:cover;object-position:center 20%;box-shadow:0 0 0 2px var(--k);flex:none}
+#vbp div{min-width:0;flex:1}#vbp b{display:block;font:700 13px/1.2 Inter,sans-serif;color:#f3efe0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#vbp .vi{display:flex;gap:3px;margin-top:4px}#vbp .vi .ic{width:18px;height:18px;border-radius:5px;display:inline-block;flex:none}
+#vbp em{font:800 13px/1 Inter,sans-serif;font-style:normal;flex:none}
+@media (max-width:759px){#cpt .lp-ln .lp-vb{height:18px;padding:0 5px;gap:3px;font-size:10.5px}#cpt .lp-vb svg{width:11px;height:11px}#cpt .lp-ln .lp-vb{padding:0 3px;gap:2px}#cpt .lp-ln .lp-vb+.lp-tr{margin-left:2px}#cpt .lp-ln:has(.lp-vb){gap:2px}#cpt .lp-vb::after{inset:-8px}}
+/*varbtn-end*/
 /*tlqc*/.lp-cols.lpq{grid-template-columns:repeat(var(--n),minmax(0,1fr));max-width:calc((100% + 10px) * var(--n) / 6 - 10px)}@media (max-width:1300px){.lp-cols.lpq{grid-template-columns:repeat(var(--n3),minmax(0,1fr));max-width:calc((100% + 10px) * var(--n3) / 3 - 10px)}}@media (max-width:759px){.lp-cols.lpq{grid-template-columns:1fr;max-width:none}}/*tlqc-end*/
 /*phcx*/#xvm .xmcx-row{display:flex;flex-wrap:wrap;gap:8px}#xvm .xmcx-u{width:48px;height:48px;border-radius:9px;flex:none}#xvm .xmcx-f{width:40px;height:40px;border-radius:8px;flex:none}#xvm .xmcx-i{width:38px;height:38px;border-radius:7px;flex:none}#xvm .xmcx-k{display:block;margin:14px 0 8px;font-size:10.5px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:#8d9781}#xvm .xmcx-k:first-child{margin-top:0}#xvm .xmcx-soon{display:flex;align-items:center;gap:12px;margin:14px 0 2px;padding:12px 14px;border-radius:14px;border:1px dashed #3a4a32;background:#10140d}#xvm .xmcx-soon>span{font-size:26px;line-height:1}#xvm .xmcx-soon b{display:block;font:700 15px 'Space Grotesk',Inter,sans-serif;color:#b6e38a}#xvm .xmcx-soon small{display:block;font-size:12px;color:#a9b59c;margin-top:2px}#xvm .xmcx .xall{margin-top:14px}#xvm .xmcx-none{font-size:13px;color:#8d9781}
 /*pnt1*/.pnt{display:flex;align-items:center;gap:12px;margin:14px 0 20px;font-family:Inter,sans-serif}.pntc{display:flex;align-items:center;gap:12px;min-width:250px;padding:11px 18px 11px 11px;border-radius:14px;border:1px solid #1f2a19;background:#11160e;cursor:pointer;transition:border-color .15s,box-shadow .15s}.pntc:hover{border-color:#34452a}.pntc:focus-visible{outline:2px solid var(--c);outline-offset:2px}.pnti{flex:none;width:38px;height:38px;border-radius:10px;display:grid;place-items:center;padding:9px;color:var(--c);background:color-mix(in srgb,var(--c) 14%,#0d110b);border:1px solid color-mix(in srgb,var(--c) 32%,transparent)}.pnti svg{width:100%;height:100%}.pntt{display:flex;align-items:center;gap:8px;font:800 17px 'Space Grotesk',Inter,sans-serif;color:#fff;white-space:nowrap}.pntt em{font:800 11px Inter,sans-serif;font-style:normal;padding:1px 7px;border-radius:999px;background:#1c2519;color:#b9c4b1}.pntc.on .pntt em{background:var(--c);color:#111}.pntc small{display:block;font:600 12px Inter,sans-serif;color:#8b947f;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pntc.on{border-color:var(--c);box-shadow:0 0 0 1px var(--c),0 10px 28px -14px color-mix(in srgb,var(--c) 60%,transparent);background:linear-gradient(160deg,color-mix(in srgb,var(--c) 13%,#11160e),#0f130c 65%)}.pnt .pnvw{margin-left:auto}.pnt[data-on=changes] .pnvw{visibility:hidden}@media(max-width:700px){.pnt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 14px}.pntc{min-width:0;padding:9px 10px;gap:8px;border-radius:12px}.pnti{display:none}.pntt{font-size:14px;gap:5px}.pntt em{font-size:10.5px;padding:0 6px}.pntc small{display:none}.pnt .pnvw{grid-column:1/-1;margin:0;justify-self:start}.pnt[data-on=changes] .pnvw{display:none}}
@@ -3396,7 +3411,23 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cpuOn)cpuSet(false)
   x.addEventListener('pointerout',e=>{const el=e.target.closest('[data-tip]');if(el&&!el.contains(e.relatedTarget))hide();});
   setTimeout(cpuDraw);})();
 /*cpupd-end*/
-function cptDraw(){if(!cptReady||!cptOn)return;const box=document.getElementById('cpt');
+/*varbtn*/
+const VBI='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M8 1.8 14.2 5 8 8.2 1.8 5z"/><path d="M1.8 8.2 8 11.4l6.2-3.2M1.8 11.2 8 14.4l6.2-3.2"/></svg>';let vbOpen=null;
+const vbImg=k=>{const A=D.art&&D.art[D.comps[k].c[0]];return A?`<img src="${esc(A.f.replace(/^art\//,'art160/'))}" alt="">`:'';};
+function vbHTML(i){const g=cxGroups()[i];if(!g||g[0]!==i||g.length<2)return '';const v=g.slice(1),n=v.length;
+  return `<button type="button" class="lp-vb" data-vb="${i}" aria-expanded="false" aria-haspopup="true" aria-label="${n} variation${n>1?'s':''} of ${esc(D.comps[i].n)}">${VBI}+${n}</button>`;}
+function vbClose(){const p=document.getElementById('vbp');if(p)p.remove();document.querySelectorAll('.lp-vb[aria-expanded=true]').forEach(b=>b.setAttribute('aria-expanded','false'));}
+document.addEventListener('click',e=>{const b=e.target.closest('.lp-vb'),r=e.target.closest('#vbp [data-vbo]');
+  if(r){e.stopPropagation();const k=+r.dataset.vbo;vbClose();vbOpen(k);return;}
+  if(!b){vbClose();return;}
+  e.stopPropagation();const was=b.getAttribute('aria-expanded')==='true';vbClose();if(was)return;hide();b.setAttribute('aria-expanded','true');
+  const card=b.closest('.cpc').getBoundingClientRect(),p=document.createElement('div');p.id='vbp';p.setAttribute('role','group');p.setAttribute('aria-label','Variations');
+  p.innerHTML=cxGroups()[+b.dataset.vb].slice(1).map(k=>{const c=D.comps[k],a=cxAvg(c);return `<button type="button" data-vbo="${k}" style="--k:${CCL(c)}">${vbImg(k)}<div><b>${esc(c.n)}</b><span class="vi">${(c.core||[]).filter(Boolean).slice(0,3).map(x=>`<span class="ic" style="${pos(x[2])}"></span>`).join('')}</span></div>${a!=null?`<em class="${dxCls(a)}">${a.toFixed(2)}</em>`:''}</button>`;}).join('');
+  document.body.append(p);const w=Math.max(card.width,232);p.style.width=w+'px';p.style.left=Math.max(8,Math.min(card.left,innerWidth-w-8))+scrollX+'px';
+  const up=card.bottom+4+p.offsetHeight>innerHeight&&card.top-4-p.offsetHeight>0;p.style.top=(up?card.top-4-p.offsetHeight:card.bottom+4)+scrollY+'px';},true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('vbp')){const b=document.querySelector('.lp-vb[aria-expanded=true]');vbClose();if(b)b.focus();}});
+/*varbtn-end*/
+function cptDraw(){vbClose();if(!cptReady||!cptOn)return;const box=document.getElementById('cpt');
   const ok=c=>cptMode==='fav'?favs.has(c.n):cptMode==='f8'?cptLv(c)>=8:cptMode==='rr'?cptLv(c)<8:true;
   const CPN=D.comps.filter(c=>!CXVK.has(c.n)),n8=CPN.filter(c=>cptLv(c)>=8).length;
   const fl=`<div class="lp-fl" role="group" aria-label="Show comps">${[['all','All',CPN.length],['f8','Fast 8',n8],['rr','Reroll',CPN.length-n8],['fav','★ Favourites',favs.size]].map(([k,l,n])=>`<button type="button" data-lpm="${k}" aria-pressed="${cptMode===k}">${l} <small>${n}</small></button>`).join('')}${cpuHTML()}</div>`;
@@ -3404,7 +3435,7 @@ function cptDraw(){if(!cptReady||!cptOn)return;const box=document.getElementById
   const cqs=groups.map(([t,g])=>[t,g.filter(([c,i])=>vis[i]!==false&&ok(c))]).filter(([t,v])=>!q||v.length);/*tlqc*/const cols=cqs.map(([t,v])=>{
     return `<div class="lp-col" style="--t:${TB[t]||'#888'}"><div class="lp-ch"><b>${esc(t)}</b><div><span>${CPT_TL[t]||''}</span><small>${v.length} comp${v.length===1?'':'s'}</small></div></div><div class="lp-li">${v.map(([c,i])=>{const A=D.art&&D.art[c.c[0]];
       return `<div class="cpc lp-it${favs.has(c.n)?' lpfav':''}" style="--k:${CCL(c)}" data-u="${i}" tabindex="0" role="button" aria-label="${esc(c.n)}, open comp"><span class="lp-pw" style="--k:${CCL(c)}" title="${esc(c.l||'')} comp">${A?`<img class="lp-pt" src="${esc(A.f.replace(/^art\//,'art160/'))}" alt="" loading="lazy">`:`<span class="lp-pt">${ic(c.c[1])}</span>`}</span>
-        <button type="button" class="lp-fv" data-lpf="${esc(c.n)}" aria-pressed="${favs.has(c.n)}" aria-label="${favs.has(c.n)?'Remove':'Add'} ${esc(c.n)} ${favs.has(c.n)?'from':'to'} favourites">${favs.has(c.n)?'★':'☆'}</button><div class="lp-tx"><b>${favs.has(c.n)?'<i class="lp-star">★</i>':''}${esc(c.n)}</b><div class="lp-ln">${(c.core||[]).filter(Boolean).slice(0,3).map(x=>`<span data-tip="${esc(x[0])}|${esc(x[1])}">${ic(x[2])}</span>`).join('')}${c.tr?`<span class="lp-tr" data-tip="${esc(c.tr[0])}|Trait">${ic(c.tr[1])}</span>`:''}</div></div></div>`;}).join('')||'<p class="lp-none">—</p>'}</div></div>`;}).join('');
+        <button type="button" class="lp-fv" data-lpf="${esc(c.n)}" aria-pressed="${favs.has(c.n)}" aria-label="${favs.has(c.n)?'Remove':'Add'} ${esc(c.n)} ${favs.has(c.n)?'from':'to'} favourites">${favs.has(c.n)?'★':'☆'}</button><div class="lp-tx"><b>${favs.has(c.n)?'<i class="lp-star">★</i>':''}${esc(c.n)}</b><div class="lp-ln">${(c.core||[]).filter(Boolean).slice(0,3).map(x=>`<span data-tip="${esc(x[0])}|${esc(x[1])}">${ic(x[2])}</span>`).join('')}${vbHTML(i)}${c.tr?`<span class="lp-tr" data-tip="${esc(c.tr[0])}|Trait">${ic(c.tr[1])}</span>`:''}</div></div></div>`;}).join('')||'<p class="lp-none">—</p>'}</div></div>`;}).join('');
   box.innerHTML=cptStrip()+fl+`<div class="lp-cols${q?' lpq':''}" style="--n:${cqs.length};--n3:${Math.min(3,cqs.length)}">${cols}</div>`;cptCycle();}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-lpk]');if(b){cptGo(+b.dataset.lpk);cptCycle();return;}
   const m=e.target.closest('[data-lpm]');if(m){cptMode=m.dataset.lpm;try{localStorage.setItem('bamboo.cmode',cptMode);}catch(x){}cptDraw();}});
@@ -3427,6 +3458,7 @@ document.querySelectorAll('.vmode button[data-vm]').forEach(b=>b.addEventListene
     if(lastPT==='touch'||matchMedia('(hover:none)').matches){showUnits(card,true);return;}
     // no expanded view: jump to its row in the full list
     cptSet(false,false);requestAnimationFrame(()=>{const r=tbl.querySelector(`.row[data-i="${i}"]`);if(r){const top=r.getBoundingClientRect().top+scrollY-110;scrollTo({top,behavior:'instant'});pinI=String(i);apply();}});};
+  vbOpen=i=>open({dataset:{u:i}});
   box.addEventListener('pointerdown',e=>{lastPT=e.pointerType;},true);
   box.addEventListener('click',e=>{const card=e.target.closest('.cpc');if(card){e.stopPropagation();open(card);}});   // stop: the page's click-outside handler would close the view we just opened
   box.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('cpc')){e.preventDefault();open(e.target);}});
