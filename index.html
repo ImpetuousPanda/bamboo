@@ -2478,10 +2478,10 @@ html:not(.cdx):not(.cpt) #v-comps>.bar>.sqw input{text-overflow:ellipsis}@media 
 @media (min-width:901px) and (max-width:1380px){html.cdx .cx-tiles,html.cdx .cx-tiles:has(.ctt){grid-template-columns:repeat(4,minmax(0,1fr)) auto;width:100%}#cxlist .cx-row .dx-rn b{font-size:14px!important}}
 @media (min-width:901px) and (max-width:1280px){.cx-xv .mq .mq1,.cx-xv .mq .mq1.b{gap:6px}.cx-xv .mq .mqn{font-size:11px}.cx-xv .mq .mqv{font-size:13px!important}.cx-xv .mq .mqi,.cx-xv .mq .mqi .ic{width:28px!important;height:28px!important}}
 .lp-sh{margin:8px 0 0 2px;font:700 12px Inter,sans-serif;color:#a9b59c}.lp-sh:first-child{margin-top:0}@media (max-width:759px){.lp-li>.lp-sh{grid-column:1/-1}}
-/* Compact card: trait icon right after the items and bigger, variations button at the end (David, 23 Dec) */
-#cpt .lp-ln .lp-tr{margin-left:27px}#cpt .lp-ln .lp-tr .ic{width:24px;height:24px;margin:-2px 0}
-@media (min-width:1301px) and (max-width:1560px){#cpt .lp-ln .lp-tr{margin-left:18px}}
-@media (max-width:759px){#cpt .lp-ln .lp-tr{margin-left:6px}#cpt .lp-ln .lp-tr .ic{width:20px;height:20px}}
+/* Compact card: items, variations button near the middle, big trait icon on the right with some margin (David, 23 Dec) */
+#cpt .lp-ln .lp-vb{margin-left:22px}#cpt .lp-ln .lp-tr{margin-left:auto;margin-right:12px}#cpt .lp-ln .lp-tr .ic{width:28px;height:28px;margin:-4px 0}
+@media (min-width:1301px) and (max-width:1560px){#cpt .lp-ln .lp-vb{margin-left:14px}#cpt .lp-ln .lp-tr{margin-right:9px}}
+@media (max-width:759px){#cpt .lp-ln .lp-vb{margin-left:5px}#cpt .lp-ln .lp-tr{margin-right:2px}#cpt .lp-ln .lp-tr .ic{width:20px;height:20px;margin:-1px 0}}
 /*tlcl-end*/</style><style>/*adch*/
 @media (min-width:760px){
 .adx{display:grid!important;grid-template-columns:380px minmax(0,1fr) 380px;align-items:start}
@@ -3578,7 +3578,7 @@ function cptDraw(){vbClose();if(!cptReady||!cptOn)return;const box=document.getE
   const cqs=groups.map(([t,g])=>[t,g.filter(([c,i])=>vis[i]!==false&&ok(c))]).filter(([t,v])=>!q||v.length);/*tlqc*/const cols=cqs.map(([t,v])=>{
     return `<div class="lp-col" style="--t:${TB[t]||'#888'}"><div class="lp-ch"><b>${esc(t)}</b><div><span>${CPT_TL[t]||''}</span></div></div><div class="lp-li">${v.map(([c,i],k)=>{const A=D.art&&D.art[c.c[0]];
       return `${c.hero&&!(k&&v[k-1][0].hero)?'<h4 class="lp-sh">Hero augment</h4>':''}<div class="cpc lp-it${favs.has(c.n)?' lpfav':''}" style="--k:${CCL(c)}" data-u="${i}" tabindex="0" role="button" aria-label="${esc(c.n)}, open comp"><span class="lp-pw" style="--k:${CCL(c)}" title="${esc(c.l||'')} comp">${A?`<img class="lp-pt" src="${esc(A.f.replace(/^art\//,'art160/'))}" alt="" loading="lazy">`:`<span class="lp-pt">${ic(c.c[1])}</span>`}</span>
-        <button type="button" class="lp-fv" data-lpf="${esc(c.n)}" aria-pressed="${favs.has(c.n)}" aria-label="${favs.has(c.n)?'Remove':'Add'} ${esc(c.n)} ${favs.has(c.n)?'from':'to'} favourites">${favs.has(c.n)?'★':'☆'}</button><div class="lp-tx"><b>${favs.has(c.n)?'<i class="lp-star">★</i>':''}${esc(c.n)}</b><div class="lp-ln">${(c.core||[]).filter(Boolean).slice(0,3).map(x=>`<span data-tip="${esc(x[0])}|${esc(x[1])}">${ic(x[2])}</span>`).join('')}${c.tr?`<span class="lp-tr" data-tip="${esc(c.tr[0])}|Trait">${ic(c.tr[1])}</span>`:''}${vbHTML(i)}</div></div></div>`;}).join('')||'<p class="lp-none">—</p>'}</div></div>`;}).join('');
+        <button type="button" class="lp-fv" data-lpf="${esc(c.n)}" aria-pressed="${favs.has(c.n)}" aria-label="${favs.has(c.n)?'Remove':'Add'} ${esc(c.n)} ${favs.has(c.n)?'from':'to'} favourites">${favs.has(c.n)?'★':'☆'}</button><div class="lp-tx"><b>${favs.has(c.n)?'<i class="lp-star">★</i>':''}${esc(c.n)}</b><div class="lp-ln">${(c.core||[]).filter(Boolean).slice(0,3).map(x=>`<span data-tip="${esc(x[0])}|${esc(x[1])}">${ic(x[2])}</span>`).join('')}${vbHTML(i)}${c.tr?`<span class="lp-tr" data-tip="${esc(c.tr[0])}|Trait">${ic(c.tr[1])}</span>`:''}</div></div></div>`;}).join('')||'<p class="lp-none">—</p>'}</div></div>`;}).join('');
   box.innerHTML=cptStrip()+fl+`<div class="lp-cols${q?' lpq':''}" style="--n:${cqs.length};--n3:${Math.min(3,cqs.length)}">${cols}</div>`;cptCycle();}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-lpk]');if(b){cptGo(+b.dataset.lpk);cptCycle();return;}
   const m=e.target.closest('[data-lpm]');if(m){cptMode=m.dataset.lpm;try{localStorage.setItem('bamboo.cmode',cptMode);}catch(x){}cptDraw();}});
