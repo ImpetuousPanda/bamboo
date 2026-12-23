@@ -3531,7 +3531,7 @@ var CPT_TC={S:'#e06666',A:'#f6b26b',B:'#ffd966',C:'#93c47d',H:'#6fa8dc',X:'#8e7c
 try{cptOn=localStorage.getItem('bamboo.view2')!=='full'&&localStorage.getItem('bamboo.cview3')!=='on';}catch(e){cptOn=true;}
 // ---- compact tier list = the landing view (ImpetuousPanda 18 Dec): featured strip that cycles Comp of the patch / Trending / New every 20s,
 //      patch + most-played panels, All / Flex / Reroll / Favourites filter, one column per tier. Click a comp = Dex (desktop) / comp sheet (phone)
-const CPT_NEW=(D.newc&&D.newc.length?D.newc:['Aphelios Slayers']);   // "New" slot: set by ImpetuousPanda
+const CPT_NEW=(D.newc&&D.newc.length?D.newc:['Aphelios Slayers','Dig on This Jazz']);   // "New" slot: set by ImpetuousPanda. Several comps share the one New tab and take turns, one per round
 const CPT_TL={S:'OP',A:'Strong',B:'Solid',C:'Conditional',X:'Situational'};
 let cptMode='all',cptSlide=0,cptTimer=null;try{cptMode=localStorage.getItem('bamboo.cmode')||'all';}catch(e){}
 const cptLv=c=>parseInt(String(c.l||'').replace(/\D/g,''))||0;
@@ -3551,17 +3551,21 @@ function cptSide(){const P=(D.patches||[])[0]||{},ch=(P.sections||[]).flatMap(s=
   const art=n=>{const c=D.comps.find(x=>x.n===n),A=c&&D.art&&D.art[c.c[0]];return A?A.f.replace(/^art\//,'art160/'):'';};
   return `<div class="lp-side">${ch.length?`<a class="lp-bx" href="#patch"><h3>Patch ${esc(P.ver||'')}<span>All changes →</span></h3><div class="lp-nf">${ch.map(x=>`<div><span class="ic" style="${pos(x.p)}"></span><span><b>${esc(x.n)}</b><small class="${x.d==='buff'?'up':''}">${x.d==='buff'?'▲ BUFF':'▼ NERF'}</small></span></div>`).join('')}</div></a>`:''}
     ${T&&top.length?`<a class="lp-bx" href="#ladder"><h3>Most played · share of boards<span>Ladder →</span></h3><div class="lp-shl">${top.map(([n,v])=>`<span title="${esc(n)}"><em style="background-image:url('${art(n)}')"></em>${(100*v[2]/T).toFixed(1)}%</span>`).join('')}</div></a>`:''}</div>`;}
-function cptStrip(){const F=cptFeat();if(!F.length)return '';if(cptSlide>=F.length)cptSlide=0;
+const cptTurn={};   // which slide a tab with several comps shows; starts at random so each gets its share of first views
+const cptTabs=()=>{const F=cptFeat(),K=[...new Set(F.map(f=>f.k))];return K.map(k=>F.map((f,i)=>f.k===k?i:-1).filter(i=>i>=0));};
+const cptAt=t=>{const g=cptTabs()[t]||[];if(cptTurn[t]==null)cptTurn[t]=Math.floor(Math.random()*g.length);return g[cptTurn[t]%g.length];};
+function cptStrip(){const F=cptFeat(),CTABS=cptTabs();if(!F.length)return '';if(cptSlide>=CTABS.length)cptSlide=0;const at=cptAt(cptSlide);
   const sl=(f,k)=>{const c=D.comps[f.i],A=D.art&&D.art[c.c[0]],src=A?A.f:'';
-    return `<div class="lp-fb${k===cptSlide?' on':''}" data-k="${k}">${src?`<div class="lp-bl" style="background-image:url('${src}')"></div><img class="lp-po" src="${src}" alt="" loading="lazy">`:''}${/*lphx*/(c.un||[]).length?(()=>{const U=c.un.slice(0,8),h=Math.ceil(U.length/2),cell=u=>`<span class="lp-hxc" style="--c:${CC[u[2]]||'#888'}"><span class="ic" data-tip="${esc(u[0])}" style="${pos(u[1])}"></span></span>`;return `<div class="lp-hx" style="--k:${CC[(c.c||[])[2]]||'#8fd14f'}"><small>Core board</small><div class="lp-hxr">${U.slice(0,h).map(cell).join('')}</div><div class="lp-hxr">${U.slice(h).map(cell).join('')}</div></div>`;})():''}
+    return `<div class="lp-fb${k===at?' on':''}" data-k="${k}">${src?`<div class="lp-bl" style="background-image:url('${src}')"></div><img class="lp-po" src="${src}" alt="" loading="lazy">`:''}${/*lphx*/(c.un||[]).length?(()=>{const U=c.un.slice(0,8),h=Math.ceil(U.length/2),cell=u=>`<span class="lp-hxc" style="--c:${CC[u[2]]||'#888'}"><span class="ic" data-tip="${esc(u[0])}" style="${pos(u[1])}"></span></span>`;return `<div class="lp-hx" style="--k:${CC[(c.c||[])[2]]||'#8fd14f'}"><small>Core board</small><div class="lp-hxr">${U.slice(0,h).map(cell).join('')}</div><div class="lp-hxr">${U.slice(h).map(cell).join('')}</div></div>`;})():''}
       <div class="lp-in"><div><h2>${esc(c.n)}</h2><p>${f.why}</p></div>
       <div class="lp-row"><span class="lp-pill" style="--t:${TB[c.t]||'#888'}">${esc(c.t)} TIER</span><span class="lp-pill d">${esc(c.l)}</span>${c.tr?`<span class="lp-pill d"><span class="ic" style="${pos(c.tr[1])}"></span>${esc(c.tr[0])}</span>`:''}
       <span class="lp-its">${(c.core||[]).filter(Boolean).slice(0,3).map(x=>`<span class="ic" data-tip="${esc(x[0])}|${esc(x[1])}" style="${pos(x[2])}"></span>`).join('')}</span>
       <button type="button" class="lp-go cpc" data-u="${f.i}">Open comp →</button></div></div></div>`;};
-  return `<div class="lp-top"><div class="lp-feat" id="lpfeat"><div class="lp-tabs" role="tablist">${F.map((f,k)=>`<button type="button" role="tab" aria-selected="${k===cptSlide}" class="${k===cptSlide?'on':''}" data-lpk="${k}"><i></i>${esc(f.k)}<u></u></button>`).join('')}</div><div class="lp-fbs">${F.map(sl).join('')}</div></div>${cptSide()}</div>`;}
-function cptGo(k){const f=document.getElementById('lpfeat');if(!f)return;const T=[...f.querySelectorAll('[data-lpk]')],S=[...f.querySelectorAll('.lp-fb')];if(!S.length)return;cptSlide=(k+S.length)%S.length;
-  T.forEach((b,i)=>{const on=i===cptSlide;b.classList.toggle('on',on);b.setAttribute('aria-selected',String(on));});S.forEach((s,i)=>s.classList.toggle('on',i===cptSlide));}
-function cptCycle(){clearInterval(cptTimer);cptTimer=setInterval(()=>{const f=document.getElementById('lpfeat');if(!f||!cptOn||document.hidden||f.classList.contains('paused')||HB()!=='comps')return;cptGo(cptSlide+1);},20000);}
+  return `<div class="lp-top"><div class="lp-feat" id="lpfeat"><div class="lp-tabs" role="tablist">${CTABS.map(g=>F[g[0]]).map((f,k)=>`<button type="button" role="tab" aria-selected="${k===cptSlide}" class="${k===cptSlide?'on':''}" data-lpk="${k}"><i></i>${esc(f.k)}<u></u></button>`).join('')}</div><div class="lp-fbs">${F.map(sl).join('')}</div></div>${cptSide()}</div>`;}
+function cptGo(k){const f=document.getElementById('lpfeat');if(!f)return;const T=[...f.querySelectorAll('[data-lpk]')],S=[...f.querySelectorAll('.lp-fb')];if(!S.length)return;cptSlide=(k+T.length)%T.length;
+  if(cptTurn[cptSlide]!=null)cptTurn[cptSlide]++;const at=cptAt(cptSlide);
+  T.forEach((b,i)=>{const on=i===cptSlide;b.classList.remove('on');if(on)void b.offsetWidth;b.classList.toggle('on',on);b.setAttribute('aria-selected',String(on));});S.forEach((s,i)=>s.classList.toggle('on',i===at));}
+function cptCycle(){clearInterval(cptTimer);cptTimer=setInterval(()=>{const f=document.getElementById('lpfeat');if(!f||!cptOn||document.hidden||f.classList.contains('paused')||(HB()||'comps')!=='comps')return;cptGo(cptSlide+1);},20000);}
 /*cpupd*/// "Comp Updates" button next to Favourites (Compact, desktop): tier moves, new / removed comps and edits inside comps, last 7 days. D.cu comes from comps/tools_compupd/comp_log.py
 let cpuOn=false,cpuSeen='';try{cpuSeen=localStorage.getItem('bamboo.cuseen')||'';}catch(e){}
 const cpuAll=()=>(D.cu||[]).filter(e=>Date.now()-new Date(e.d+'T00:00:00')<7*864e5);
