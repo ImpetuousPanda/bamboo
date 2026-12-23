@@ -2678,14 +2678,14 @@ html.cpt #v-comps>.bar,html.cpt #v-comps>.a21{display:none!important}
 .apk-u{background:none;border-top:1px solid #1d231a;border-radius:0;padding:11px 0 0;margin-top:2px}.apk-u .ic{width:28px;height:28px}.apk-u .ic:first-of-type{margin-left:6px}
 .adx-tiles>div{background:none;border:0;padding:0}.adx-tiles b{font-size:22px}.adx-tiles small{font-size:12px;font-weight:600}
 .adx-bt{background:none}.adx-bn{overflow:visible}.adx-br{grid-template-columns:30px 88px 1fr 50px 40px}.adx-br .ap-u{width:30px;height:30px}
-.adc-row .ap-u{width:44px;height:44px}.adc-ab .ap-ic{width:28px;height:28px}
+.adc-row .ap-u{width:44px;height:44px}
 .adc-x{border-left:0;margin-left:4px}.adc-xk{text-transform:none;letter-spacing:0;font-size:11.5px;font-weight:600}.adc-xk span{white-space:nowrap}.adc-xr{grid-template-columns:24px minmax(0,1fr) 40px 56px 40px}
 #apv .apvm .ap-card{position:relative;border:0;background:none;padding:0}
 .vm{height:480px;margin-top:4px}.vm-p .ap-ic.sm{width:36px;height:36px}.vm-p i{right:-2px;bottom:-1px;font-size:10px}
 .vm-q{text-transform:none;letter-spacing:0;font-size:13px;color:#7d8873}
 .vm-h{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:4px 0 18px;padding-bottom:12px;border-bottom:1px solid #23291e}.vm-h h2{margin:0;font:700 30px 'Space Grotesk',Inter,sans-serif;letter-spacing:-.03em;color:#f3efe0}
 .vm-k{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:#a9b59c}.vm-k i{font:700 16px 'Space Grotesk',Inter,sans-serif;min-width:30px;height:28px;border-radius:7px;display:grid;place-items:center;color:#0b0d0a;background:var(--tc)}
-.adc-ab.top .ap-ic{box-shadow:0 0 0 2px #f08a3c}.adc-arts{gap:5px}.adc-v{flex:none;width:58px;text-align:right}.adc-v b{display:block;font-size:15px;line-height:1.2}.adc-v small{font-size:11px;color:#8a937f;white-space:nowrap}
+.adc-arts{align-items:center;gap:4px}.adc-ab:not(.top){opacity:.6}.adc-ab:not(.top):hover{opacity:1}.adc-ab:not(.top) .ap-ic{width:22px;height:22px}.adc-ab.top{margin-left:10px}.adc-ab.top .ap-ic{width:42px;height:42px;box-shadow:0 0 0 2px #f08a3c}.adc-v{flex:none;width:58px;text-align:right}.adc-v b{display:block;font-size:15px;line-height:1.2}.adc-v small{font-size:11px;color:#8a937f;white-space:nowrap}
 /* card header C */
 #apv .hdC .ap-dh{flex-direction:column;gap:12px;padding-top:10px;text-align:center}.hdC .ap-hi{display:flex;align-items:center;justify-content:center;gap:26px;width:100%}
 .hdC .ap-hi::before,.hdC .ap-hi::after{content:"";height:2px;flex:1;max-width:190px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--tc))}.hdC .ap-hi::after{background:linear-gradient(270deg,transparent,var(--tc))}
@@ -3517,22 +3517,21 @@ const adxOn=()=>!ADX_PH.matches;
 const adxAvg=a=>a.ls&&a.ls.g>=150?a.ls.a:null;
 // ---- champion list beside the artifact card (ImpetuousPanda 20 Dec) /*adch*/
 // Order and tiers (ImpetuousPanda 23 Dec): the champion's best artifact counts, "the biggest peaks in broken interactions", not an average over all its artifacts.
-// Score of a pair = 3/4 how much better the champion places with it than usual, 1/4 its avg place compared with all artifact holders.
-// ADC_MIN+ games, and a small sample is pulled toward "no change" (as if 50 more games had gone as usual), so a lucky streak doesn't lead the list
-const ADC_TC={'0':'#6b7462',S:'#e57373',A:'#f0a95e',B:'#f2cd5c',C:'#8fd14f','–':'#6b7462'},ADC_MIN=50;
+// Order = how much better the champion places with that artifact than usual; its avg place is only shown.
+// Only the change counts, no avg place and no weighting by games (ImpetuousPanda 23 Dec); a pair needs ADC_MIN+ games
+const ADC_TC={'0':'#6b7462',S:'#e57373',A:'#f0a95e',B:'#f2cd5c',C:'#8fd14f','–':'#6b7462'},ADC_MIN=100;
 let adcQ='',adcOpen=null,adcL=null;
-function adcData(){if(adcL)return adcL;const m={};let G=0,S=0;
-  D.artp.a.forEach(a=>{const U=a.ls&&a.ls.u;if(!U)return;for(const u in U){if(!D.artp.au[u])continue;const [d,g,av]=U[u];G+=g;S+=g*av;(m[u]=m[u]||{u,arts:[]}).arts.push({a,d,g,av});}});
-  const M=S/G,sc=x=>{const e=x.d*x.g/(x.g+50);return .75*e+.25*(x.av-x.d+e-M);};
-  adcL=Object.values(m).map(o=>{o.arts.forEach(x=>x.sc=sc(x));o.arts.sort((p,q)=>p.av-q.av);
-    const up=o.arts.filter(x=>x.d<0),ok=up.filter(x=>x.g>=ADC_MIN);o.top=(ok.length?ok:up.length?up:o.arts).slice().sort((p,q)=>p.sc-q.sc).slice(0,3);
-    o.b=o.top[0];o.t=!up.length?'0':!ok.length?'–':o.b.sc<=-.55?'S':o.b.sc<=-.4?'A':o.b.sc<=-.2?'B':'C';return o;});
-  return adcL.sort((p,q)=>p.b.sc-q.b.sc);}
-function adcShell(){return `<aside class="dx-side adc-side"><div class="adx-top"><label for="adcq" style="position:absolute;left:-9999px">Search champions</label><input id="adcq" class="dx-q" type="search" placeholder="Search a champion or artifact" autocomplete="off" value="${esc(adcQ)}"></div><div class="adc-h"><b>Best artifact users</b>${QT(`Ranked by each champion's best artifact, the one with the border: how much better it places with it than usual (three quarters) and the avg place with it (one quarter). Minus = better. Master+ ladder, ${ADC_MIN}+ games, small samples count less. Click a champion for all its artifacts.`)}</div><div class="dx-list" id="adclist"></div></aside>`;}
+function adcData(){if(adcL)return adcL;const m={};
+  D.artp.a.forEach(a=>{const U=a.ls&&a.ls.u;if(!U)return;for(const u in U){if(!D.artp.au[u])continue;const [d,g,av]=U[u];(m[u]=m[u]||{u,arts:[]}).arts.push({a,d,g,av});}});
+  adcL=Object.values(m).map(o=>{o.arts.sort((p,q)=>p.av-q.av);
+    const up=o.arts.filter(x=>x.d<0),ok=up.filter(x=>x.g>=ADC_MIN);o.top=(ok.length?ok:up.length?up:o.arts).slice().sort((p,q)=>p.d-q.d||p.av-q.av).slice(0,3);
+    o.b=o.top[0];o.t=!up.length?'0':!ok.length?'–':o.b.d<=-.65?'S':o.b.d<=-.45?'A':o.b.d<=-.25?'B':'C';return o;});
+  return adcL.sort((p,q)=>p.b.d-q.b.d||p.b.av-q.b.av);}
+function adcShell(){return `<aside class="dx-side adc-side"><div class="adx-top"><label for="adcq" style="position:absolute;left:-9999px">Search champions</label><input id="adcq" class="dx-q" type="search" placeholder="Search a champion or artifact" autocomplete="off" value="${esc(adcQ)}"></div><div class="adc-h"><b>Best artifact users</b>${QT(`Ranked by each champion's best artifact, the big one: how much better it places with it than usual. Minus = better. Master+ ladder, ${ADC_MIN}+ games. Click a champion for all its artifacts.`)}</div><div class="dx-list" id="adclist"></div></aside>`;}
 function adcList(){const el=document.getElementById('adclist');if(!el)return;const q=adcQ.trim().toLowerCase(),L=adcData();
   const hit=o=>!q||I18N.alias(o.u).toLowerCase().includes(q)||o.arts.some(x=>I18N.alias(x.a.n).toLowerCase().includes(q));
   const row=o=>{const A=D.artp.au[o.u],op=adcOpen===o.u;
-    return `<div class="dx-row adc-row" role="button" tabindex="0" data-adc="${esc(o.u)}" aria-expanded="${op}" style="--c:${ADC_TC[o.t]}"><span class="ap-u" data-apu="${esc(o.u)}" style="--k:${CC[A[0][2]]||'#777'}"><span class="ic" style="${pos(A[0][1])}"></span></span><span class="dx-rn"><b>${esc(o.u)}</b><small>${o.b.g.toLocaleString('en')} games</small></span><span class="adc-arts">${o.top.map((x,i)=>`<button type="button" class="adc-ab${i||o.t==='0'?'':' top'}" data-apa="${esc(x.a.n)}" aria-label="${esc(x.a.n)} on ${esc(o.u)}: ${x.av.toFixed(2)} avg place">${apIc(x.a.ic)}</button>`).join('')}</span><span class="adc-v">${apD(o.b.d)}<small>${o.b.av.toFixed(2)} avg</small></span></div>`+
+    return `<div class="dx-row adc-row" role="button" tabindex="0" data-adc="${esc(o.u)}" aria-expanded="${op}" style="--c:${ADC_TC[o.t]}"><span class="ap-u" data-apu="${esc(o.u)}" style="--k:${CC[A[0][2]]||'#777'}"><span class="ic" style="${pos(A[0][1])}"></span></span><span class="dx-rn"><b>${esc(o.u)}</b><small>${o.b.g.toLocaleString('en')} games</small></span><span class="adc-arts">${o.top.map((x,i)=>`<button type="button" class="adc-ab${i?'':' top'}" data-apa="${esc(x.a.n)}" aria-label="${esc(x.a.n)} on ${esc(o.u)}: ${x.av.toFixed(2)} avg place">${apIc(x.a.ic)}</button>`).reverse().join('')}</span><span class="adc-v">${apD(o.b.d)}<small>${o.b.av.toFixed(2)} avg</small></span></div>`+
       (op?`<div class="adc-x" style="--c:${ADC_TC[o.t]}"><div class="adc-xr adc-xk"><span></span><span>Artifact</span><span>Avg</span><span>vs usual</span><span>Games</span></div>${o.arts.map(x=>`<button type="button" class="adc-xr" data-apa="${esc(x.a.n)}" aria-current="${x.a.n===apSel}" >${apIc(x.a.ic)}<span>${esc(x.a.n)}</span><span class="dx-av ${dxCls(x.av)}">${x.av.toFixed(2)}</span>${apD(x.d)}<small>${x.g}</small></button>`).join('')}</div>`:'');};
   let h='',n=0;
   [['S','S tier'],['A','A tier'],['B','B tier'],['C','C tier'],['–','Fewer than '+ADC_MIN+' games'],['0','No artifact places better']].forEach(([k,lab])=>{const s=L.filter(o=>o.t===k&&hit(o));if(!s.length)return;n+=s.length;h+=`<div class="dx-gl" style="--c:${ADC_TC[k]}"><i></i>${esc(lab)}</div>`+s.map(row).join('');});
