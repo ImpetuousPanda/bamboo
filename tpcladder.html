@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>TPC Ladder Stats · Bamboo</title>
+<script>/*dtfit: "Double Trouble X" shows as "DT X" where the full name is cut off or runs over two lines (David, 23 Dec). The same line is in tpl.html and tpcladder.html; ladder.html takes it from comps/dtfit.html*/(()=>{const F='Double Trouble ',R=/^\s*Double Trouble (Senna|Trickshots|Slayers|Malz)\s*$/,T=new WeakMap(),K=new WeakMap();
+const cut=(e,n)=>{const g=document.createRange();g.selectNodeContents(n);if(new Set([...g.getClientRects()].map(r=>Math.round(r.top))).size>1)return true;for(let i=0;i<3&&e;i++,e=e.parentElement)if(getComputedStyle(e).textOverflow==='ellipsis')return e.scrollWidth>e.clientWidth;return false};
+const fit=e=>{const n=T.get(e);if(!n||!n.isConnected||!e.getClientRects().length)return;const full=n.data.replace(/^(\s*)DT /,'$1'+F);if(!R.test(full))return;if(n.data!==full)n.data=full;if(cut(e,n))n.data=full.replace(F,'DT ')};
+const ro=new ResizeObserver(L=>new Set(L.flatMap(x=>[...K.get(x.target)||[]])).forEach(fit));   // the text's element and three around it: an inline one reports no size
+const all=new Set(),add=n=>{const e=n.parentElement;if(!R.test(n.data)||!e||/^(SCRIPT|STYLE|OPTION|TITLE)$/.test(e.tagName)||T.get(e)===n)return;T.set(e,n);all.add(new WeakRef(e));for(let p=e,i=0;i<4&&p&&p!==document.body;i++,p=p.parentElement){if(!K.has(p))K.set(p,new Set());K.get(p).add(e);ro.observe(p)}fit(e)};
+const scan=r=>{if(r.nodeType===3)return add(r);if(r.nodeType!==1)return;const w=document.createTreeWalker(r,4);while(w.nextNode())add(w.currentNode)};
+new MutationObserver(M=>M.forEach(m=>m.addedNodes.forEach(scan))).observe(document,{childList:true,subtree:true});
+document.fonts&&document.fonts.ready.then(()=>all.forEach(w=>{const e=w.deref();e?fit(e):all.delete(w)}))})();</script>
 <script>/* language: ?lang= in the address (this visit), else the visitor's pick; the packs are in i18n/, English loads none */(()=>{const A=['ja','ko','vi','es','fr','pt','de','tr'],G=(s,k)=>{try{return s().getItem(k)}catch(e){}},S=()=>sessionStorage;let l=new URLSearchParams(location.search).get('lang');if(l)try{S().setItem('bamboo.lang',l)}catch(e){}l=l||G(S,'bamboo.lang')||G(()=>localStorage,'bamboo.lang');window.BLANG=A.includes(l)?l:'en';window.I18N={lang:'en',data:D=>D,t:s=>s,alias:s=>s,wd:()=>[...'MTWTFSS'],raw:e=>e?e.textContent.trim():undefined,q:'',eo:'',miss:new Set()};/* English fallback if the files below don't load */document.write('<link rel="stylesheet" href="i18n/i18n.css">'+(BLANG==='en'?'':'<script src="i18n/'+BLANG+'.js"><\/script>')+'<script src="i18n/i18n.js"><\/script>')})()</script>
 <meta name="description" content="How the 96 TFT Pro Circuit players play ranked: ladder form, playstyle, best comps, carries and items, LP trend and career results, by region.">
 <meta name="claude:search" content="A TPC Ladder Stats tab for a Teamfight Tactics esports site. Pick a region and one of its 32 pro players to see their ranked ladder form, playstyle, best comps, carries and items, LP trend and career results. Dark green esports dashboard with a player roster on the left and a profile on the right.">
@@ -309,7 +317,7 @@ function boardsRow(p,c,cols){
     return `<div class="bd"><div class="bdh"><span class="pc" style="background:${bg};color:${fg}">${pl}</span><b>Lvl ${lv}</b><span class="dt">${dt.getDate()} ${dt.toLocaleString('en',{month:'short'})} · ${esc(pt)}</span></div><div class="bus">${[...us].sort((x,y)=>x[3]-y[3]||y[2]-x[2]).map(([k,n,st,co,its])=>`<div class="bu"><span class="st">${'★'.repeat(st)}</span>${k?`<img src="art160/${esc(k)}.webp" alt="${esc(n)}" title="${esc(n)}" loading="lazy" style="border-color:${CCOL[co]||'#3a4a2e'}">`:`<span class="ph" title="${esc(n)}"></span>`}<div class="bi">${its.map(ic).join('')}</div></div>`).join('')}</div></div>`};
   return `<tr class="cbx"><td colspan="${cols}"><div class="cbh">${L.length?`Last ${L.length} ${L.length===1?'game':'games'} on ${esc(c)}, newest first`:'No boards on this patch'}</div><div class="cbg">${L.map(card).join('')}</div></td></tr>`;
 }
-function loadCB(p){if(CBD[p.n])return;CBD[p.n]='l';fetch(`tpcb/${slug(p.n)}.json?v=${AT}a`).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{CBD[p.n]=d}).catch(()=>{CBD[p.n]='e'}).then(()=>{if(cbOpen.startsWith(p.n+'|')){profile();postH()}})}
+function loadCB(p){if(CBD[p.n])return;CBD[p.n]='l';fetch(`tpcb/${slug(p.n)}.json?v=${AT}b`).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{CBD[p.n]=d}).catch(()=>{CBD[p.n]='e'}).then(()=>{if(cbOpen.startsWith(p.n+'|')){profile();postH()}})}
 function profile(){
   const p=P.find(x=>x.n===sel[reg]);
   if(!p){$('pf').innerHTML='';return}
