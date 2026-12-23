@@ -1552,11 +1552,17 @@ button.dx-mu{border:1px solid transparent}
 /* ---- Tier list Dex (prototype) */
 #cdx{display:none}
 html.cdx #cdx{display:flex;gap:22px;align-items:flex-start;margin-top:14px;color:#f3efe0;font-family:Inter,sans-serif}
-html.cdx #v-comps .bar>*:not(.vmode){display:none!important}
+html.cdx #v-comps .bar>*:not(.tvr){display:none!important}
 html.cdx #v-comps .bar{justify-content:flex-start}
-#v-comps .bar>.vmode.tvm{order:-1;margin-left:0!important;margin-right:6px}
-@media (min-width:760px){#v-comps>.bar{position:relative;padding-right:366px;min-height:54px;box-sizing:border-box}
-#v-comps>.bar>.vmode.tvm{position:absolute;right:0;top:5px;margin:0!important}}
+/*tbar: one toolbar row; .tight = names shortened because the full row doesn't fit (tbarFit) */.tvr{display:flex;align-items:center;gap:10px;flex:none}#v-comps>.bar>.lp-fl{display:none}.fv-s{display:none}
+@media (max-width:759px){.tvr{order:-1;margin-right:6px}}
+@media (min-width:760px){#v-comps>.bar{min-height:44px;margin-bottom:12px;box-sizing:border-box}#v-comps>.bar>.tvr{margin-left:auto}#v-comps>.bar>.sqw{flex:1 1 262px}
+html.cpt #v-comps>.bar>.lp-fl{display:flex;flex-wrap:nowrap;margin:0}#cpt>.lp-fl{display:none}
+#lpfl button{display:flex;align-items:center;height:44px;box-sizing:border-box;padding:0 14px;border-radius:10px;border-color:#2f3a28;white-space:nowrap}
+.tight>.sqw.sqw{flex-basis:190px!important}.tight .fv-l{display:none}.tight .fv-s{display:inline}}
+@media (min-width:760px) and (hover:hover){.tight .vmode.tvm button{position:relative;padding:0 14px}
+.tight .vml{position:absolute;top:calc(100% + 7px);left:50%;transform:translateX(-50%);z-index:9;padding:6px 10px;border-radius:8px;border:1px solid #3a4a32;background:#141813;color:#e8efe1;font:700 13px/1 Inter,sans-serif;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .12s}
+.tight .vmode.tvm button:is(:hover,:focus-visible) .vml{opacity:1}}
 html.cdx #a21,html.cdx #v-comps>.hint,html.cdx #wrap,html.cdx #cpt,html.cdx #empty,html.cdx #ulook{display:none!important}
 .cx-sort{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#a9b59c}
 .cx-sort span{margin-right:2px}
@@ -2105,8 +2111,8 @@ html.cdx #v-comps>.bar>.dxbk:focus-visible{outline:2px solid var(--bam);outline-
 .cpu-t .nw{background:#22381a;color:#b9ec8a}
 .cpu-0{padding:18px 8px;margin:0;color:#7d8873;font-size:13px}
 /* Dex: slim, right under the Compact / Dex / List switch */
-#cpudx{display:none}html.cdx #cpudx{display:flex;height:26px;margin:0 0 -8px}#cpudx .cpu-b{height:26px;padding:0 11px!important;border-radius:8px!important;font-size:12px!important;gap:7px}#cpudx .cpu-b svg{width:14px;height:14px}#cpudx .cpu-b svg.cv{width:11px;height:11px}
-@media (max-width:759px){.cpu-w,html.cdx #cpudx{display:none}}/*cpupd-end*/
+#cpudx{display:none}html.cdx #cpudx,html.cpt #cpudx{display:flex}#cpudx .cpu-b{height:44px;padding:0 14px!important}#cpudx .cpu-p{max-width:calc(100vw - 180px)}
+@media (max-width:759px){.cpu-w,html.cdx #cpudx,html.cpt #cpudx{display:none}}/*cpupd-end*/
 /*varbtn*/#cpt .lp-ln .lp-vb{all:unset;box-sizing:border-box;cursor:pointer;margin-left:auto;height:20px;display:inline-flex;align-items:center;gap:4px;padding:0 6px;border-radius:6px;background:rgba(10,14,8,.6);border:1px solid #3f5a2c;color:#b6d98f;font:800 11px/1 Inter,sans-serif;white-space:nowrap;position:relative}
 #cpt .lp-vb::after{content:'';position:absolute;inset:-7px -3px}
 #cpt .lp-vb svg{width:13px;height:13px;flex:none}
@@ -2461,7 +2467,7 @@ html.cpt #v-comps>.bar,html.cpt #v-comps>.a21{display:none!important}
 .mq .mqi .tb{width:16px!important;height:16px!important;font-size:9px;border-radius:4px!important}
 .mq .mqn{order:1;flex:1;min-width:0;white-space:normal;font-size:12.5px;line-height:1.25;color:#e8efe1}
 .mq .mqv{order:2;font-size:15px!important}
-.rd .c.ar .ic,.rd .c.trc .ic,.rd .c.co .ic{clip-path:inset(0 1px)}   /* the sprite's next icon showed as a thin line at some sizes */
+.rd .c.ar .ic,.rd .c.trc .ic,.rd .c.co .ic{clip-path:inset(0 1px)}#cpt .lp-tr .ic{clip-path:inset(1px 1.5px)}   /* the sprite's next icon showed as a thin line at some sizes */
 @media (max-width:759px){.mug.mqw{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 #xvm .mub{margin:0;padding:0;border:0}#xvm .mub>h4{margin-top:0!important}
 #xvm .xlad{border:0;background:none;padding:0;margin:0}
@@ -2471,13 +2477,12 @@ html.cpt #v-comps>.bar,html.cpt #v-comps>.a21{display:none!important}
 @media (min-width:1281px) and (max-width:1500px){.cx-xv .xbd{zoom:.94}}@media (min-width:1381px) and (max-width:1500px){.cx-xv .xbd{zoom:1.05}}
 @media (min-width:1301px) and (max-width:1560px){html.cpt #cpt .cpc.lp-it{gap:8px;padding:6px}#cpt .lp-it .lp-pt{width:38px;height:38px}#cpt .lp-tx b{font-size:12.5px;letter-spacing:-.01em}#cpt .lp-ln .lp-vb{padding:0 5px;gap:3px}}
 @container (min-width:761px) and (max-width:900px){.lp-hx{top:42%}}   /* laptop: the board stays clear of Open comp */
-@media (min-width:1381px) and (max-width:1500px){html:not(.cdx):not(.cpt) #v-comps>.bar{padding-right:290px!important}html:not(.cdx):not(.cpt) #v-comps>.bar>.sqw{max-width:235px}}
 @media (min-width:1181px) and (max-width:1280px){#cxlist .cx-row .dx-rn b{font-size:14px!important;letter-spacing:-.01em}}
 /* Flex units sit left of Data Scan, just above the board */
 .rd.bd2 .cx-xv .bv>.xfxb{position:absolute;left:2px;bottom:calc(100% + 5px);zoom:1}.rd.bd2 .cx-xv .bv>.xfxb .xfx{margin:0!important;gap:4px!important;flex-wrap:nowrap}
 .rd.bd2 .cx-xv .bv>.xfxb .xfl{font-size:9px;margin-right:3px}.rd.bd2 .cx-xv .bv>.xfxb .xf1 .xu{width:24px;height:26px}
 .xmboard .bv>.xfxb{display:none}
-html:not(.cdx):not(.cpt) #v-comps>.bar>.sqw input{text-overflow:ellipsis}@media (min-width:1381px) and (max-width:1500px){html:not(.cdx):not(.cpt) #v-comps>.bar>.sqw input{font-size:13.5px;padding-right:10px}}
+#v-comps>.bar>.sqw input{text-overflow:ellipsis}
 @media (min-width:901px) and (max-width:1380px){html.cdx .cx-tiles,html.cdx .cx-tiles:has(.ctt){grid-template-columns:repeat(4,minmax(0,1fr)) auto;width:100%}#cxlist .cx-row .dx-rn b{font-size:14px!important}}
 @media (min-width:901px) and (max-width:1280px){.cx-xv .mq .mq1,.cx-xv .mq .mq1.b{gap:6px}.cx-xv .mq .mqn{font-size:11px}.cx-xv .mq .mqv{font-size:13px!important}.cx-xv .mq .mqi,.cx-xv .mq .mqi .ic{width:28px!important;height:28px!important}}
 .lp-sh{margin:8px 0 0 2px;font:700 12px Inter,sans-serif;color:#a9b59c}.lp-sh:first-child{margin-top:0}@media (max-width:759px){.lp-li>.lp-sh{grid-column:1/-1}}
@@ -2607,7 +2612,8 @@ html:not(.cdx):not(.cpt) #v-comps>.bar>.sqw input{text-overflow:ellipsis}@media 
 <span class="sqw"><input id="q" type="search" placeholder="Search a unit, item or augment" autocomplete="off"><button type="button" class="sqx" aria-label="Clear search" tabindex="-1">✕</button></span>
 <div class="qshow" id="qs1" aria-live="polite" hidden></div>
 <button class="chip a21t" type="button" id="a21t" aria-expanded="false" aria-controls="a21"><svg class="a21i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5l8.2 4.75v9.5L12 21.5l-8.2-4.75v-9.5z"/><path d="M12 7.5l1.3 3.2 3.2 1.3-3.2 1.3-1.3 3.2-1.3-3.2-3.2-1.3 3.2-1.3z" fill="currentColor" stroke="none"/></svg><span>Augment Conditions</span><svg class="a21v" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
-<div class="vmode tvm" role="group" aria-label="Tier list view"><button type="button" data-vm="compact" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg>Compact</button><button type="button" data-cv="1" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10.5" r="2.3"/><path d="M5.8 16.5c.6-1.7 1.8-2.5 3.2-2.5s2.6.8 3.2 2.5M15 9.5h3.5M15 13h3.5"/></svg>Dex</button><button type="button" data-vm="full" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1.2" fill="currentColor"/><circle cx="3.5" cy="12" r="1.2" fill="currentColor"/><circle cx="3.5" cy="18" r="1.2" fill="currentColor"/></svg>List</button></div>
+<div class="lp-fl" id="lpfl" role="group" aria-label="Show comps"></div>
+<div class="tvr"><div id="cpudx"></div><div class="vmode tvm" role="group" aria-label="Tier list view"><button type="button" data-vm="compact" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg><span class="vml">Compact</span></button><button type="button" data-cv="1" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10.5" r="2.3"/><path d="M5.8 16.5c.6-1.7 1.8-2.5 3.2-2.5s2.6.8 3.2 2.5M15 9.5h3.5M15 13h3.5"/></svg><span class="vml">Dex</span></button><button type="button" data-vm="full" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1.2" fill="currentColor"/><circle cx="3.5" cy="12" r="1.2" fill="currentColor"/><circle cx="3.5" cy="18" r="1.2" fill="currentColor"/></svg><span class="vml">List</span></button></div></div>
 </div>
 <div class="a21" id="a21" role="group" aria-label="2-1 augment directions"></div>
 <p class="hint">Hover or tap any icon for its name, double-click it to search for it. Click a comp to open its full view. Hover a carry, tank or 2nd carry portrait for its full itemization. Hover a Collab icon for its units. Click + after a comp's core items to open it in the MetaTFT Explorer. Item hovers also show ladder results: how much the comp's average placement changes when that unit holds the item, next to the comp's average. Ladder numbers come from every board in Master+ lobbies in EUW, NA, VN and KR over the last 3 days (whole patch for comps with fewer games); negative = places better.</p>
@@ -2619,7 +2625,6 @@ html:not(.cdx):not(.cpt) #v-comps>.bar>.sqw input{text-overflow:ellipsis}@media 
 </div>
 <div class="scroll" id="wrap"><div id="zw"><div class="tbl" id="tbl"></div></div></div>
 <div id="cpt" aria-label="Compact tier list"></div>
-<div id="cpudx"></div>
 <div id="cdx" aria-label="Tier list Dex"></div>
 <p class="empty" id="empty">No comp matches that search.</p>
 </section>
@@ -3530,8 +3535,7 @@ function cptCycle(){clearInterval(cptTimer);cptTimer=setInterval(()=>{const f=do
 let cpuOn=false,cpuSeen='';try{cpuSeen=localStorage.getItem('bamboo.cuseen')||'';}catch(e){}
 const cpuAll=()=>(D.cu||[]).filter(e=>Date.now()-new Date(e.d+'T00:00:00')<7*864e5);
 const cpuKey=L=>{const s=L.length?JSON.stringify(L.filter(e=>e.d===L[0].d)):'';let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return s?L[0].d+'|'+h:'';};
-const cpuDx=()=>document.documentElement.classList.contains('cdx');   // the button also sits under the view switch in the Dex
-function cpuHTML(dx=false){const on=cpuOn&&dx===cpuDx();const L=cpuAll();if(!L.length)return'';
+function cpuHTML(){const on=cpuOn;const L=cpuAll();if(!L.length)return'';
   const fresh=cpuKey(L)!==cpuSeen;
   return `<span class="cpu-w"><button type="button" class="cpu-b" data-cpu="t" aria-expanded="${on}" aria-controls="cpupan"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.4M3.5 3.6v4.8h4.8M12 7.5V12l3.2 2"/></svg>Comp Updates<svg class="cv" viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>${fresh?'<span class="cpu-dot" title="New since your last look"></span>':''}</button>${on?cpuPanel(L):''}</span>`;}
 function cpuPanel(L){const days=[...new Set(L.map(e=>e.d))],n=new Date(),iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`,T0=iso(n),T1=iso(new Date(n.getFullYear(),n.getMonth(),n.getDate()-1));
@@ -3543,13 +3547,13 @@ function cpuPanel(L){const days=[...new Set(L.map(e=>e.d))],n=new Date(),iso=d=>
     const X=e.x||[],E=X.filter(x=>x.length>1),N=X.filter(x=>x.length<2);
     return `<div class="cpu-r"><div class="cpu-n cpc${c?'':' off'}"${c?` data-u="${i}" tabindex="0" role="button" aria-label="${esc(e.n)}, open comp"`:''} style="--k:${c?CCL(c):'#444'}">${A?`<img src="${esc(A.f.replace(/^art\//,'art160/'))}" alt="" loading="lazy">`:c?`<span class="ic" style="${pos(c.c[1])}"></span>`:''}<b>${esc(e.n)}</b>${mv}</div>${E.length?`<div class="cpu-e">${E.map(x=>`<span>${esc(x[0])}</span>${ics(x[2],0)}${ics(x[1],1)}`).join('')}</div>`:''}${N.length?`<div class="cpu-t">${N.map(x=>`<span${x[0].startsWith('New ')?' class="nw"':''}>${esc(x[0])}</span>`).join('')}</div>`:''}</div>`;};
   return `<div class="cpu-p" id="cpupan" role="dialog" aria-label="Comp Updates"><div class="cpu-h"><b>Comp Updates</b><span>Last 7 days</span><button type="button" class="cpu-x" data-cpu="x" aria-label="Close">×</button></div><div class="cpu-l">${days.map(d=>`<h4>${esc(dl(d))}</h4>${L.filter(e=>e.d===d).map(row).join('')}`).join('')}</div></div>`;}
-function cpuDraw(){const w=document.querySelector('#cpt .cpu-w');if(w)w.outerHTML=cpuHTML();const x=document.getElementById('cpudx');if(x)x.innerHTML=cpuHTML(true);}
-function cpuSet(on){if(cpuOn===on)return;cpuOn=on;hide();if(on){cpuSeen=cpuKey(cpuAll());try{localStorage.setItem('bamboo.cuseen',cpuSeen);}catch(e){}}cpuDraw();const b=document.querySelector((cpuDx()?'#cpudx ':'#cpt ')+(on?'.cpu-x':'.cpu-b'));if(b)b.focus({preventScroll:true});}
+function cpuDraw(){const x=document.getElementById('cpudx');if(x)x.innerHTML=cpuHTML();}   // left of the view buttons, Compact and Dex
+function cpuSet(on){if(cpuOn===on)return;cpuOn=on;hide();if(on){cpuSeen=cpuKey(cpuAll());try{localStorage.setItem('bamboo.cuseen',cpuSeen);}catch(e){}}cpuDraw();const b=document.querySelector('#cpudx '+(on?'.cpu-x':'.cpu-b'));if(b)b.focus({preventScroll:true});}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-cpu]');if(b){e.stopPropagation();cpuSet(b.dataset.cpu==='t'?!cpuOn:false);return;}
   if(!cpuOn)return;if(e.target.closest('.cpu-n[data-u]')){setTimeout(()=>{cpuOn=false;cpuDraw();});return;}if(!e.target.closest('.cpu-p'))cpuSet(false);},true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cpuOn)cpuSet(false);});
-(()=>{const x=document.getElementById('cpudx');if(!x)return;   // Dex: same hover cards; a comp opens right there
-  const go=n=>{const a=cxAuto,c=document.createElement('i');c.className='cpc';c.dataset.u=n.dataset.u;c.hidden=true;document.getElementById('cpt').appendChild(c);c.click();c.remove();cxAuto=a;};
+(()=>{const x=document.getElementById('cpudx');if(!x)return;   // same hover cards as the tier list; a comp opens in the Dex
+  const go=n=>{const a=cxAuto,dx=document.documentElement.classList.contains('cdx'),c=document.createElement('i');c.className='cpc';c.dataset.u=n.dataset.u;c.hidden=true;document.getElementById('cpt').appendChild(c);c.click();c.remove();if(dx)cxAuto=a;};
   x.addEventListener('click',e=>{const n=e.target.closest('.cpu-n[data-u]');if(n)go(n);});
   x.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.cpu-n[data-u]')){e.preventDefault();e.target.click();}});
   x.addEventListener('pointerover',e=>{const el=e.pointerType!=='touch'&&e.target.closest('[data-tip]');if(el)show(el);});
@@ -3576,7 +3580,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElement
 /*varbtn-end*/
 function cptDraw(){vbClose();if(!cptReady||!cptOn)return;const box=document.getElementById('cpt');
   const ok=c=>cptMode==='fav'?favs.has(c.n):cptMode==='f8'?cptLv(c)>=8:cptMode==='rr'?cptLv(c)<8:true;
-    const fl=`<div class="lp-fl" role="group" aria-label="Show comps">${[['all','All'],['f8','Flex'],['rr','Reroll'],['fav','★ Favourites']].map(([k,l])=>`<button type="button" data-lpm="${k}" aria-pressed="${cptMode===k}">${l}</button>`).join('')}${cpuHTML()}</div>`;
+    const fb=[['all','All'],['f8','Flex'],['rr','Reroll'],['fav','★ Favourites']].map(([k,l])=>`<button type="button" data-lpm="${k}" aria-pressed="${cptMode===k}">${k==='fav'?`<span class="fv-l">${l}</span><span class="fv-s" title="Favourites">★ Favs</span>`:l}</button>`).join(''),
+      fl=`<div class="lp-fl" role="group" aria-label="Show comps">${fb}</div>`,fd=document.getElementById('lpfl');if(fd)fd.innerHTML=fb;   // in the toolbar on desktop, above the tiers on phones
   const ic=k=>`<span class="ic" style="${pos(k)}"></span>`;
   const cqs=groups.map(([t,g])=>[t,g.filter(([c,i])=>vis[i]!==false&&ok(c))]).filter(([t,v])=>!q||v.length);/*tlqc*/const cols=cqs.map(([t,v])=>{
     return `<div class="lp-col" style="--t:${TB[t]||'#888'}"><div class="lp-ch"><b>${esc(t)}</b><div><span>${CPT_TL[t]||''}</span></div></div><div class="lp-li">${v.map(([c,i],k)=>{const A=D.art&&D.art[c.c[0]];
@@ -3593,6 +3598,12 @@ function cptSet(on,save){cptOn=on;document.documentElement.classList.toggle('cpt
 function alignA21(){const a=document.getElementById('a21'),b=document.querySelector('#v-comps>.bar>.chip');if(!a||!b)return;a.style.marginLeft='';if(!a.offsetParent)return;
   const d=b.getBoundingClientRect().left-a.getBoundingClientRect().left;a.style.marginLeft=Math.max(0,Math.round(d))+'px';}   // 2-1 augments panel starts under the All button, in both views
 document.getElementById('a21t').addEventListener('click',()=>requestAnimationFrame(alignA21));addEventListener('resize',alignA21,{passive:true});
+/* toolbar in one row: full names when they fit, else Favs + icon-only view buttons (names on hover) */
+const tbarFit=()=>{const b=document.querySelector('#v-comps>.bar'),t=b&&b.querySelector('.tvr');if(!t||!t.offsetWidth)return;b.classList.remove('tight');
+  const wraps=()=>t.offsetTop>Math.min(...[...b.children].filter(e=>e.offsetWidth&&e.tagName!=='LABEL').map(e=>e.offsetTop))+20;
+  if(wraps()){b.classList.add('tight');if(wraps())b.classList.remove('tight');}};   // two rows either way: keep the full names
+new MutationObserver(tbarFit).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
+if(window.ResizeObserver)new ResizeObserver(()=>requestAnimationFrame(tbarFit)).observe(document.querySelector('#v-comps>.bar'));
 function cptBack(){const y=cptBackY;cptBackY=null;cptSet(true,false);requestAnimationFrame(()=>scrollTo(0,y));}
 document.querySelectorAll('.vmode button[data-vm]').forEach(b=>b.addEventListener('click',()=>cptSet(b.dataset.vm==='compact',true)));
 (()=>{const box=document.getElementById('cpt');
