@@ -4476,9 +4476,10 @@ const XM=()=>innerWidth<760;
   const lad=ladBlock(c),mu=muBlock(c),sp=it(c.sp),xa=c.xa||[],tps=TIPS.map((t,k)=>t[7]===c.n?k:-1).filter(k=>k>=0);
   const html=`<div class="xmcx-soon"><span aria-hidden="true">🐼</span><div><b>+ Info update coming soon</b><small>Board and when to play for this comp are on the way.</small></div></div>`
     +S('Units',`<div class="xmcx-row">${c.un.map(u=>ui(u,'xmcx-u',1)).join('')}</div>${c.fx&&c.fx.length?`<span class="xmcx-k">Flex</span><div class="xmcx-row">${c.fx.map(u=>ui(u,'xmcx-f')).join('')}</div>`:''}`)
-    +S('Core items',`<div class="xmcx-row">${it(c.core)}</div>${sp?`<span class="xmcx-k">Special items</span><div class="xmcx-row">${sp}</div>`:''}${emTop(c).length?`<span class="xmcx-k">Emblems</span>${emPairs(c)}`:''}<a class="xall" href="#comp-items?c=${encodeURIComponent(c.n)}">Every unit's itemization →</a>`)
-    +S('',lad||'<h4>Ladder</h4><span class="xmcx-none">No ladder data yet</span>','xmlad')+(mu?S('',mu):'')
+    +S('Core items',`<div class="xmcx-row">${it(c.core)}</div>${sp?`<span class="xmcx-k">Special items</span><div class="xmcx-row">${sp}</div>`:''}<a class="xall" href="#comp-items?c=${encodeURIComponent(c.n)}">Every unit's itemization →</a>`)
     +S('Best augments',`<div class="xag">${c.a.filter(Boolean).map(xa1).join('')}</div>`)+(xa.length?S('Also good',`<div class="xag xag2">${xa.map(xa1).join('')}</div>`):'')
+    +S('',lad||'<h4>Ladder</h4><span class="xmcx-none">No ladder data yet</span>','xmlad')+(mu?S('',mu):'')
+    +(emTop(c).length?S('Emblems',emPairs(c)):'')
     +dykHTML(pickTip(tps,-1),tps);
   m=document.createElement('div');m.id='xvm';m.className='xmcx';m.style.setProperty('--lv',LV[c.l]||'#555');
   m.innerHTML=`<div class="xmh"><span class="xmt" style="background:${TB[c.t]||'#777'}">${esc(c.t)}</span><div><b>${esc(c.n)}</b><small>${esc(c.l)}</small></div><button type="button" class="fav xmfav" data-f="${i}" aria-pressed="${favs.has(c.n)}" aria-label="Favourite ${esc(c.n)}">${favs.has(c.n)?'★':'☆'}</button>${tcBtn(c,'xmtc')}<button type="button" class="xmx" aria-label="Close">✕</button></div><div class="xmb">${html}</div>`;xvmVT(m,i);
@@ -4498,17 +4499,18 @@ const openXVM=i=>{if(!(D.xv&&D.xv[i]))return openCXM(i);hide();let m=document.ge
   const h4s=[...augc.querySelectorAll(':scope>h4')],vh=[...varc.querySelectorAll(':scope>h4')];
   const sec=(nodes)=>{const s=document.createElement('section');s.className='xms';nodes.forEach(n=>s.appendChild(n));return s;};
   const wrap=document.createElement('div');wrap.className='xmb';
-  // phone order (ImpetuousPanda 18 Dec): key units' itemization, board, flex units, when to play (+ variations), ladder stats (item stats collapsed), matchups, augments, did you know
+  // phone order (David, 23 Dec): key units, board, flex units + itemization link, when to play, augments, variations, ladder stats (item stats collapsed), matchups, emblems, did you know
   const mub=g('.mub');if(mub)mub.remove();
   const h4a=[...augc.querySelectorAll(':scope>h4')];
-  const kh=keys.querySelector('h4'),em=[...keys.querySelectorAll('.emt-r,.xall')];em.forEach(e=>e.remove());wrap.appendChild(sec(take(keys,kh,null)));
+  const kh=keys.querySelector('h4'),em=[...keys.querySelectorAll('.emt-r')],al=keys.querySelector('.xall');[...em,al].forEach(e=>e&&e.remove());wrap.appendChild(sec(take(keys,kh,null)));
   const bs=document.createElement('section');bs.className='xms xmboard';bs.innerHTML=scH(c,X)+xbTabs(i,c,X);const bw=document.createElement('div');bw.className='xmbw';bw.appendChild(board);bs.appendChild(bw);if(board.querySelector('.sc-b'))bw.insertAdjacentHTML('afterend',`<p class="sc-lg">${SCLG}</p>`);const trs=g('.xtrs');if(trs)bs.appendChild(trs);wrap.appendChild(bs);
-  const fxb=g('.xfxb');if(fxb)wrap.appendChild(sec([...fxb.children]));if(em.length)wrap.appendChild(sec(em));   // emblems and the itemization link below the board (David, 23 Dec)
+  const fxb=g('.xfxb');if(fxb)wrap.appendChild(sec([...fxb.children]));if(al)wrap.lastChild.appendChild(al);
   if(X.w)wrap.appendChild(sec(take(varc,vh[0],vh[1]||null)));
+  h4a.forEach((hh,k)=>wrap.appendChild(sec(take(augc,hh,h4a[k+1]||null))));
   const vH=X.w?vh[1]:vh[0];if(vH)wrap.appendChild(sec(take(varc,vH,null)));
   {const w=g('.xlad');if(w){const ws=document.createElement('section');ws.className='xms xmlad';ws.appendChild(w);wrap.appendChild(ws);}}   // item stats inside start collapsed (.xkt)
   if(mub)wrap.appendChild(sec([mub]));
-  h4a.forEach((hh,k)=>wrap.appendChild(sec(take(augc,hh,h4a[k+1]||null))));
+  if(em.length)wrap.appendChild(sec(em));
   {const dk=g('.dyk');if(dk)wrap.appendChild(dk);}
   m=document.createElement('div');m.id='xvm';m.style.setProperty('--lv',LV[c.l]||'#555');
   m.innerHTML=`<div class="xmh"><span class="xmt" style="background:${TB[c.t]||'#777'}">${esc(c.t)}</span><div><b>${esc(c.n)}</b><small>${esc(c.l)}</small></div><button type="button" class="fav xmfav" data-f="${i}" aria-pressed="${favs.has(c.n)}" aria-label="Favourite ${esc(c.n)}">${favs.has(c.n)?'★':'☆'}</button>${tcBtn(c,'xmtc')}<button type="button" class="xmx" aria-label="Close">✕</button></div>`;
