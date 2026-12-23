@@ -2378,6 +2378,11 @@ html.cdx #v-comps>.bar>.dxbk:focus-visible{outline:2px solid var(--bam);outline-
 .rd header.top .calb,header .calb{height:36px;padding:0 13px;border:1px solid #2a3522;border-radius:10px;background:#131a11;color:#fff;font-weight:700;font-size:13.5px}
 header .calb svg{color:#f2c230}
 header .calb .nbg{top:-8px;right:-8px}
+/*esd1*/#v-cal .e2nx{padding:0;min-height:0;border:0;background:none}#v-cal .e2nx .k{font-size:14px;font-weight:600;letter-spacing:0;text-transform:none}
+#v-cal .cvC-tr{background:none}#v-cal .cvC-mh{letter-spacing:0;text-transform:none;font-size:12px}#v-cal .cvC-td{z-index:0}#v-cal .cvC-td b{letter-spacing:0;z-index:2}#v-cal .cvx .cvC-b{z-index:1}#v-cal .cvx .cvC-b.pst:not(.dim){opacity:1;background:color-mix(in srgb,var(--c) 40%,#121810)}#v-cal .cvC-b.nr i{background:#121810;padding:0 4px;left:100%;line-height:18px;top:1px}#v-cal .cvC-b.nr.pst i{color:#7d8873}#v-cal .cvx .cvC-b[data-gs=trials]{min-width:18px}#v-cal .cvC-b[data-gs=trials] i{font-size:9.5px;letter-spacing:-.02em}#v-cal .cvC-lk b{z-index:2;padding:0 3px;font-size:9.5px}
+#v-cal .evmo{border:0;background:none;padding:0}#v-cal .evmo h3{letter-spacing:0;text-transform:none;font-size:15px}#v-cal .evmonths{gap:22px}#v-cal .e2hint{display:none}@media(min-width:1100px){#v-cal .e2leg{display:none}}
+#tours .tgrp{border-top:1px solid #222d1b;padding:12px 14px 6px}#tours .tgh b{font-size:14px;letter-spacing:0;text-transform:none;color:#fff}#tours .tgh{padding-bottom:9px}#tours .tn b{font-weight:600}#tours .tn em{letter-spacing:0;text-transform:none;font-size:11.5px}#tours .treg a{background:#1c2517;border-color:#34452a}#tours .treg a:hover{background:#8fd14f}#tours .treg .off{border-color:transparent;color:#5d6654}#tours .trow.one .tn b{display:none}#tours .e2tier{border:0;background:none;padding:0;letter-spacing:0;font-size:12px;font-weight:600}#tours .tb4{width:20px;height:20px;background:none;color:#c9d3bd;font-size:10px}
+@media(max-width:1099px){#kxtpc,#kxrec{min-width:0}}
 .rd header.top .calb:hover,header .calb:hover{background:#1a2316;border-color:#f2c230}
 .rd header.top .calb[aria-current],header .calb[aria-current]{background:color-mix(in srgb,#f2c230 16%,#131a11);border-color:#f2c230;color:#fff}
 </style><style id="taborder">/* tab order (ImpetuousPanda 19 Dec) */.rd header.top .ban{order:1}.rd header.top .gpb{order:1}.rd header.top .ladb{order:2}.rd header.top .uib{order:3}.rd header.top .artb{order:4}.rd header.top .tipsb{order:5}.rd header.top .colb{order:6}.rd header.top .patb{order:7}.rd header.top .lootb{order:8}.rd header.top .costs{order:9}.rd header.top .hr{order:10}</style><style id="kxlivecss">
@@ -3860,16 +3865,16 @@ const buildCal=()=>{evBuilt=true;const now=new Date(),today=new Date(now.getFull
       ['regionals','Regional Finals','tour/regionals.webp',e=>/^Regionals Week/.test(e.t),e=>'Regional Finals'],
       ['crown','Tactician\'s Crown','tour/crown.webp',e=>/Tactician's Crown/.test(e.t),e=>e.n.replace(/^Prismatic Tour\s*/,'')],
       ['brawl','4v4 Superbrawl','',e=>e.t==='4v4 Superbrawl',e=>e.n]];
-   const RG=[['l','EMEA'],['la','AMER'],['lp','APAC'],['lc','CN']],RS={EMEA:'EU',AMER:'NA',APAC:'AP',CN:'CN'};
+   const RG=[['l','EMEA'],['la','AMER'],['lp','APAC'],['lc','CN']],RS={EMEA:'EMEA',AMER:'AMER',APAC:'APAC',CN:'CN'};
    let th='',nextDone=false;
    const allT=TG.map(([k,lab,ic,f,nm])=>{const m=new Map();EV.filter(f).sort((a,b)=>a.S-b.S).forEach(e=>{const n=nm(e),o=m.get(n)||{n,S:e.S,E:e.E,links:{}};o.S=o.S<e.S?o.S:e.S;o.E=o.E>e.E?o.E:e.E;RG.forEach(([f2])=>{if(e[f2]&&!o.links[f2])o.links[f2]=e[f2];});m.set(n,o);});return [k,lab,ic,[...m.values()]];});
    const upcoming=allT.flatMap(g=>g[3]).filter(t=>t.S>today).sort((a,b)=>a.S-b.S)[0];
    const logo=(k,ic)=>ic?`<img class="tlogo" src="${ic}" alt="">`:`<span class="tlogo tb4">4v4</span>`;
-   th=`<h3 class="tours-h">Tournaments<small>Scoresheets by region</small></h3><div class="tgroups">`+allT.filter(g=>g[3].length).map(([k,lab,ic,ts])=>`<div class="tgrp tg-${k}">
+   th=`<h3 class="tours-h">Scoresheets</h3><div class="tgroups">`+allT.filter(g=>g[3].length).map(([k,lab,ic,ts])=>`<div class="tgrp tg-${k}">
      <div class="tgh">${logo(k,ic)}<b>${esc(lab)}</b>${k==='trials'?'<small class="e2tier">Tier 2</small>':k==='tpc'?'<small class="e2tier">Tier 1</small>':''}</div>
      ${ts.map(t=>{const rng=e2r(t);
        const regs=RG.filter(([f2])=>f2!=='lc'||t.links.lc||/True Damage/i.test(t.n));
-       return `<div class="trow${t.E<today?' past':''}${t===upcoming?' next':''}"><div class="tn"><b>${esc(t.n)}${t.S<=today&&t.E>=today?'<em class="lv">Live</em>':''}${t===upcoming?'<em>Next</em>':''}</b><span>${rng}</span></div><div class="treg">${regs.map(([f2,r])=>t.links[f2]?`<a href="${esc(t.links[f2])}" target="_blank" rel="noopener" title="${esc(t.n)} – ${r} scoresheet">${RS[r]}</a>`:`<span class="off" title="${r} scoresheet not out yet">${RS[r]}</span>`).join('')}</div></div>`;}).join('')}</div>`).join('')+'</div>';
+       return `<div class="trow${t.E<today?' past':''}${t===upcoming?' next':''}${ts.length===1?' one':''}"><div class="tn"><b>${esc(t.n)}${t.S<=today&&t.E>=today?'<em class="lv">Live</em>':''}${t===upcoming?'<em>Next</em>':''}</b><span>${rng}</span></div><div class="treg">${regs.map(([f2,r])=>t.links[f2]?`<a href="${esc(t.links[f2])}" target="_blank" rel="noopener" title="${esc(t.n)} – ${r} scoresheet">${RS[r]}</a>`:`<span class="off" title="${r} scoresheet not out yet">${RS[r]}</span>`).join('')}</div></div>`;}).join('')}</div>`).join('')+'</div>';
    const tw=document.getElementById('tours');tw.innerHTML=th;tw.hidden=false;}
   // ---- Road to Tactician's Crown: season progress (stages merged from the events)
   {const m=new Map();let tp=0;
@@ -3964,7 +3969,7 @@ const render=()=>{if(V==='a'){
     const tlk=()=>{const m=new Map();EV.filter(e=>e.g==='trials').forEach(e=>{const k=num(e),o=m.get(k)||{};o[e.n.slice(-2)]=e;m.set(k,o);});
       return [...m].filter(([k,o])=>o.W1&&o.W2).map(([k,o])=>`<span class="cvC-lk${o.W2.E<T?' pst':''}" style="left:${X(add(o.W1.E,1))};width:${((dif(o.W2.S,o.W1.E)-1)/N*100).toFixed(3)}%"><b>${k}</b></span>`).join('');};
     const dl=Math.round((Math.max(...EV.filter(e=>e.g==='crown').map(e=>e.S))-T)/DAY);
-    box.innerHTML=`<section class="cvC-t"><div class="cvC-hd"><h3>Season at a glance</h3><small>${efmt(t0,{month:'short'})} – ${efmt(last,{day:'numeric',month:'short'})}${dl>0?` · ${dl} days to Crown`:''}</small></div><div class="cvC-g"><div class="cvC-l">${LN.map(([g,n])=>`<span style="--c:${E2C[g]}"><i></i>${n}</span>`).join('')}</div>
+    box.innerHTML=`<section class="cvC-t"><div class="cvC-hd"><h3>Season at a glance</h3><small>${dl>0?`${dl} days to Crown`:''}</small></div><div class="cvC-g"><div class="cvC-l">${LN.map(([g,n])=>`<span style="--c:${E2C[g]}"><i></i>${n}</span>`).join('')}</div>
       <div class="cvC-r">${MONTHS.map(m=>`<span class="cvC-mh" style="left:${X(m)}">${efmt(m,{month:'short'})}</span>`).join('')}
       ${LN.map(([g])=>`<div class="cvC-tr">${EV.filter(e=>e.g===g).map(e=>`<span class="evr cvC-b${e.E<T?' pst':''}" data-ids="${e.i}" data-gs="${e.g}" tabindex="0" style="--c:${col(e)};left:${X(e.S)};width:${W(e)}"><i>${esc(lblS(e))}</i></span>`).join('')}${g==='trials'?tlk():''}</div>`).join('')}
       ${T>=t0&&T<t1?`<span class="cvC-td" style="left:${X(T)}"><b>TODAY</b></span>`:''}</div></div></section>`;
@@ -4445,7 +4450,7 @@ document.querySelectorAll('.share').forEach(b=>b.addEventListener('click',async(
   const sp=b.querySelector('span');sp.textContent=ok?'Link copied':'Copy failed';b.classList.add('ok');if(!ok)prompt('Copy this link:',u);
   setTimeout(()=>{sp.textContent='Share';b.classList.remove('ok');},1800);}));
 // opening a shared link: apply its search / filters once
-const applyParams=()=>{if(HB()==='comp-items')return;   // ?c= is the comp: it stays in the address, so a reload keeps the comp open
+const applyParams=()=>{if(HB()==='comp-items'||HB()==='esports')return;   // ?c= is the comp: it stays in the address, so a reload keeps the comp open
   const ps=new URLSearchParams(location.hash.split('?')[1]||'');if(![...ps.keys()].length)return;
   if(costsFromHash().length){q2.value=ps.get('q')||'';rf.clear();(ps.get('r')||'').split(',').filter(Boolean).forEach(r=>rf.add(r));syncRoles();applyItems();}
   else{qi.value=ps.get('q')||'';q=qi.value.trim().toLowerCase();tf.clear();(ps.get('t')||'').split(',').map(t=>t==='H'?'X':t).filter(t=>tiers.includes(t)).forEach(t=>tf.add(t));
@@ -4721,6 +4726,7 @@ document.documentElement.classList.add('tl0');
 const $=i=>document.getElementById(i),vc=$('v-cal'),sw=$('kxsw'),rc=$('kxrec'),cal=$('kxcal'),f=$('kxf'),tp=$('kxtpc'),ts=$('tpsw'),F={std:$('tpf1'),lad:$('tpf2')},W={std:$('tpw1'),lad:$('tpw2')},LD={std:$('tpl1'),lad:$('tpl2')};
 if(!vc||!sw||!f||!tp)return;const live=Date.now()>=KX.s&&Date.now()<KX.e;$('kxdot').hidden=true;/*nolive: Cup over, hub stays default until KX.e*/
 const gs=k=>{try{return sessionStorage.getItem(k)}catch(e){}},ss=(k,v)=>{try{sessionStorage.setItem(k,v)}catch(e){}};
+/*evl1*/window.EVL={cal:['cal','cal'],how:['cal','how'],sheets:['cal','sht'],sht:['cal','sht'],points:['tpc','std'],ladder:['tpc','lad'],comps:['rec','1'],standings:['rec','0'],graphs:['rec','3']};const c0=EVL[(location.hash.match(/^#esports\?c=(\w+)/)||[])[1]];if(c0){ss('kxMode',c0[0]);ss({cal:'evTab',tpc:'tpMode',rec:'kdTab'}[c0[0]],c0[1]);}
 let mode=gs('kxMode');if(!['cal','rec','tpc'].includes(mode))mode=live?'rec':'cal';let tm=gs('tpMode');if(!F[tm])tm='std';
 const V=Math.floor(Date.now()/6e5),URL={std:'recap.html?embed=1&only=season'+I18N.q+'&v=',lad:'tpcladder.html?embed=1'+I18N.q+'&v='};
 const load=()=>{if(vc.hidden)return;if(mode==='rec'&&!f.getAttribute('src'))f.src='recap.html?embed=1'+I18N.q+'&v='+V;if(mode==='tpc'&&!F[tm].getAttribute('src'))F[tm].src=URL[tm]+V;};
@@ -4786,7 +4792,7 @@ es.addEventListener('click',e=>{const c=e.target.closest('.esc');if(!c)return;co
  else if(b&&b.dataset.c){if(window.evTab)evTab(b.dataset.c);}
  sync();});
 es.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('esc')){e.preventDefault();e.target.click();}});
-const mo=new MutationObserver(sync),O={attributes:true,subtree:true,attributeFilter:['aria-selected']};mo.observe(sw,O);mo.observe(ts,O);if(dot)mo.observe(dot,{attributes:true,attributeFilter:['hidden']});sync();})();
+const mo=new MutationObserver(sync),O={attributes:true,subtree:true,attributeFilter:['aria-selected']};mo.observe(sw,O);mo.observe(ts,O);es.addEventListener('evsync',sync);if(dot)mo.observe(dot,{attributes:true,attributeFilter:['hidden']});sync();})();
 </script>
 <script>/* Esports Calendar tabs: Event calendar | How to Compete | Scoresheets */ /*esc1*/
 (()=>{const $=i=>document.getElementById(i),sw=$('evsw'),f=$('cmpf'),ld=$('cmpl'),P={cal:$('evp-cal'),how:$('evp-how'),sht:$('evp-sht')};if(!sw||!f||!P.cal)return;
@@ -4799,7 +4805,16 @@ const set=c=>{if(!P[c])c='cal';Object.keys(P).forEach(k=>P[k].hidden=k!==c);
   if(c==='how'&&!f.getAttribute('src'))f.src='compete.html?embed=1'+I18N.q;if(c==='how')setTimeout(fit,50);
   try{sessionStorage.setItem('evTab',c)}catch(e){}window.evTabCur=c;};
 window.evTab=set;sw.addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b)set(b.dataset.c);});
-let c0=(location.hash.match(/[?&]c=(cal|how|sht)/)||[])[1];if(!c0)try{c0=sessionStorage.getItem('evTab')}catch(e){}set(c0||'cal');})();
+let c0;try{c0=sessionStorage.getItem('evTab')}catch(e){}set(c0||'cal');})();
+</script>
+<script>/* Esports: each of the eight views has its own address (#esports?c=how ...), written when the view changes, opened from a link */ /*evl1*/
+(()=>{const es=document.getElementById('esw'),f=document.getElementById('kxf');if(!es||!window.EVL)return;const on=()=>/^#esports(\?|$)/.test(location.hash);
+const K={cal:'cal',how:'how',sht:'sheets',std:'points',lad:'ladder',1:'comps',0:'standings',3:'graphs'};
+const cur=()=>{const m=(document.querySelector('#kxsw [aria-selected=true]')||{dataset:{}}).dataset.m;let t='1';if(m==='cal')t=window.evTabCur||'cal';else if(m==='tpc')t=document.querySelector('#tpsw [aria-selected=true]').dataset.t;else try{t=sessionStorage.getItem('kdTab')||'1'}catch(e){}return K[t]||'comps';};
+const put=()=>{if(on())history.replaceState(null,'','#esports?c='+cur());};
+['esw','kxsw','tpsw','evsw'].forEach(i=>{const x=document.getElementById(i);if(x)x.addEventListener('click',()=>setTimeout(put));});
+addEventListener('message',e=>{if(e.source===f.contentWindow&&(e.data||{}).bamboo==='kdtab'){put();es.dispatchEvent(new Event('evsync'));}});
+addEventListener('hashchange',()=>{const v=EVL[(location.hash.match(/^#esports\?c=(\w+)/)||[])[1]];if(!v)return;const b=es.querySelector(v[0]==='cal'?'[data-c="'+v[1]+'"]':v[0]==='tpc'?'[data-t="'+v[1]+'"]':'[data-k="'+{1:'comps',0:'std',3:'gr'}[v[1]]+'"]');if(b)b.click();});})();
 </script>
 <script>/*ltx1*/(()=>{const S={"Gold Subscription": "Gold Sub", "Twisted Fate": "TF", "Scuttle Party": "Scuttle", "Augment Odds": "Augments", "True Damage": "True Dmg", "Encounter Odds": "Encounters"},COL={Traits:'#8fd14f',Champions:'#6fb7ff',Encounters:'#c792ff',Odds:'#4fd1c5'},TC={Silver:'#b8c4cc',Gold:'#e3b94b',Prismatic:'#d79cff'};
 const sec=document.getElementById('v-loot'),v=document.getElementById('ltv');if(!sec||!v)return;

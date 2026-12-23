@@ -65,6 +65,16 @@ a{color:inherit}b{color:#fff}.cp{max-width:1200px;margin:0 auto;padding:28px 24p
 @media (max-width:640px){.cp{padding:20px 14px 56px}.cp-top h1{font-size:25px}.cp-back{display:none}.cp-flow{flex-wrap:wrap}.cp-flow>span{display:none}.cp-node{flex:1 1 40%}
  .cp-step,.cp-route{padding:20px 18px}.cp-big b{font-size:46px}.cp-bars>div>b{width:52px;font-size:21px}.cp-snaps{grid-template-columns:repeat(4,1fr)}
  .cp-t{min-width:0}.cp-t thead{display:none}.cp-t tr{display:block;border-top:1px solid var(--ln);padding:12px 0}.cp-t td{display:block;border:0;padding:3px 0}.cp-regs{text-align:left}.cp-pill{margin:4px 4px 0 0}}
+/*cpd1*/.cp-kpi{background:var(--pan);border:1px solid var(--ln);border-radius:14px;padding:16px 18px;justify-content:center}.cp-kpis{align-items:stretch;margin-bottom:14px}.cp-kpi>small{display:none}.cp-kpi .cp-big{margin:0}.cp-big b{font-size:30px}.cp-kpi strong{margin-top:2px}.cp-bar{display:none}
+.cp-kpi{display:grid;grid-template-columns:auto 1fr;column-gap:16px;align-items:center;align-content:center}.cp-kpi .cp-big{grid-row:1/3;gap:6px;align-items:baseline;padding-right:16px;border-right:1px solid var(--ln2)}.cp-big span,.cp-kpi .cp-big b{font:700 26px/1 'Space Grotesk',Inter,sans-serif;color:#fff}.cp-big b:empty{display:none}.cp-kpi strong{align-self:end;margin:0}.cp-kpi .cp-d{align-self:start}
+.cp-reg{margin:0;position:relative}#kDead{grid-template-columns:auto 1fr auto}#kDead .cp-reg{grid-column:3;grid-row:1/3}.cp-reg summary{padding:9px 14px;border-radius:10px;font-size:13px}.cp-reg>div{position:absolute;right:0;top:100%;z-index:3;width:210px;background:#11160e;padding:6px;border-radius:10px;border:1px solid var(--ln2)}
+.cp-route{background:var(--pan)!important;border:1px solid var(--ln)!important;border-radius:14px;padding:18px 20px}.cp-node{background:none;border:0;padding:4px}.cp-flow{margin-top:12px}.cp-route p{margin-top:10px}.cp-routes{margin-bottom:28px}.cp-route a.cp-more{color:var(--bam)}.cp-ico{background:none;color:var(--txt);font-size:20px}
+.cp-nav,.cp-step,.cp-final{border-radius:14px}.cp-nav>div{letter-spacing:0;text-transform:none;font-size:13px}.cp-nav a i{border-color:#4a4f42;color:var(--txt)}
+.cp-step{padding:20px 22px}.cp-step h2{display:flex;align-items:center;gap:10px;margin:0 0 6px}.cp-step h2 i{width:26px;height:26px;border-radius:50%;border:2px solid #4a4f42;display:grid;place-items:center;font:800 12px Inter,sans-serif;color:var(--txt);flex:none}
+.cp-t th{letter-spacing:0;text-transform:none;font-size:12.5px;font-weight:600}.cp-t td.cp-st span.cp-tag{letter-spacing:0;padding:2px 8px;font-weight:800}.cp-tag::before{display:none}
+.cp-q,.cp-q.dim{background:#161913;border:0;border-radius:10px}.cp-snap{background:#161913;border-radius:10px}.cp-snap i{color:var(--mut)}
+.cp-final{background:var(--pan);border:1px solid var(--ln);padding:18px 22px}.cp-final img{width:44px;height:44px}.cp-final h2{margin:0;font:600 18px 'Space Grotesk',Inter,sans-serif;color:#fff}
+@media(max-width:640px){.cp-kpi{padding:14px}#kDead{grid-template-columns:auto 1fr}#kDead .cp-reg{grid-column:1/-1;grid-row:auto;margin-top:12px}.cp-reg>div{position:static;width:auto;border:0;padding:0;background:none}}
 .emb{color-scheme:dark}.emb body{background:transparent}.emb .cp{max-width:none;padding:0 0 8px}.emb .cp-top{display:none}.emb .cp-nav{position:static}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cp-tag::before{animation:none}}
 </style></head><body><div class="cp">
@@ -80,7 +90,7 @@ a{color:inherit}b{color:#fff}.cp{max-width:1200px;margin:0 auto;padding:28px 24p
 
 <div class="cp-routes">
  <section class="cp-route" style="flex:3 1 520px;background:#100f17;border:1px solid #2a2445">
-  <div class="cp-rh"><img src="tour/trials.webp" alt=""><h2>Trials route</h2><em>Most players</em></div>
+  <div class="cp-rh"><img src="tour/trials.webp" alt=""><h2>Trials route</h2></div>
   <div class="cp-flow">
    <div class="cp-node" style="--c:var(--gold)"><img src="tour/competetft.webp" alt=""><b>CompeteTFT</b><span>Player card</span></div><span>›</span>
    <div class="cp-node" style="--c:#7e5fd6"><img src="tour/trials.webp" alt=""><b>3 Trials</b><span>9 Jan – 7 Mar</span></div><span>›</span>
@@ -89,7 +99,7 @@ a{color:inherit}b{color:#fff}.cp{max-width:1200px;margin:0 auto;padding:28px 24p
   </div>
  </section>
  <section class="cp-route" style="flex:2 1 320px;background:#15110a;border:1px solid #4a3612">
-  <div class="cp-rh"><span class="cp-ico">↑</span><h2>Ladder route</h2><em>Top of ranked</em></div>
+  <div class="cp-rh"><span class="cp-ico">↑</span><h2>Ladder route</h2></div>
   <p>Skip the Trials: your <b>five best</b> of 8 ranked snapshots decide it. Roughly the <b>top 12</b> per server go straight to <b>Regional Finals</b>.</p>
   <a class="cp-more" href="#s5">How snapshots score →</a>
  </section>
@@ -104,10 +114,10 @@ a{color:inherit}b{color:#fff}.cp{max-width:1200px;margin:0 auto;padding:28px 24p
   <a href="#s5" style="--c:var(--reg)"><i>5</i>Ladder route</a>
  </nav>
  <div class="cp-steps">
-  <section class="cp-step cp-s1" id="s1" style="--c:var(--gold)"><div><small>Step 1 · Before anything</small><h2>Make your CompeteTFT player card</h2><p>Every official tournament registration goes through it.</p></div>
+  <section class="cp-step cp-s1" id="s1" style="--c:var(--gold)"><div><h2><i>1</i>Make your CompeteTFT player card</h2><p>Every official tournament registration goes through it.</p></div>
    <a class="cp-ct" href="https://competetft.com/en-GB/" target="_blank" rel="noopener"><img src="tour/competetft.webp" alt="">Open CompeteTFT</a></section>
 
-  <section class="cp-step" id="s2" style="--c:var(--tri)"><small>Step 2 · Registration</small><h2>Sign up for each Trials when registration opens</h2><p>One registration per tournament, per region. Sign up as soon as it opens.</p>
+  <section class="cp-step" id="s2" style="--c:var(--tri)"><h2><i>2</i>Sign up for each Trials when registration opens</h2><p>One registration per tournament, per region. Sign up as soon as it opens.</p>
    <div class="cp-tw"><table class="cp-t"><thead><tr><th>Tournament</th><th>Registration</th><th>Region</th></tr></thead><tbody><tr class="cp-row" data-open="2026-12-07" data-close="2027-01-04" data-o="Mon 7 Dec" data-c="Mon 4 Jan">
  <td><b>Trials #1</b><span>9 Jan – 17 Jan</span></td>
  <td class="cp-st"><span>Mon 7 Dec → Mon 4 Jan</span></td>
@@ -119,24 +129,24 @@ a{color:inherit}b{color:#fff}.cp{max-width:1200px;margin:0 auto;padding:28px 24p
  <td class="cp-st"><span>Mon 1 Feb → Mon 22 Feb</span></td>
  <td class="cp-regs"><a class="cp-pill" href="https://competetft.com/en-GB/tournament/117507958020177167/overview" target="_blank" rel="noopener">EMEA</a><a class="cp-pill" href="https://competetft.com/en-GB/tournament/117507947107623237/overview" target="_blank" rel="noopener">AMER</a><a class="cp-pill" href="https://competetft.com/en-GB/tournament/117507952900088202/overview" target="_blank" rel="noopener">APAC</a></td></tr></tbody></table></div></section>
 
-  <section class="cp-step" id="s3" style="--c:#ff9a8a"><small>Step 3 · Ranked ladder</small><h2>Be above the cutoff on rank lock day</h2><p>Your ladder position that day sets where you start in that Trials. Rank locks: <b>Tue 5 Jan</b>, <b>Mon 25 Jan</b> and <b>Tue 23 Feb</b>.</p>
+  <section class="cp-step" id="s3" style="--c:#ff9a8a"><h2><i>3</i>Be above the cutoff on rank lock day</h2><p>Your ladder position that day sets where you start in that Trials. Rank locks: <b>Tue 5 Jan</b>, <b>Mon 25 Jan</b> and <b>Tue 23 Feb</b>.</p>
    <div class="cp-bars">
     <div><b>~60</b><span style="background:var(--lock);color:#200a06;width:30%;min-width:170px">Straight to Week 2</span></div>
     <div><b>256</b><span style="background:#3a2420;color:#fff;flex:1">Start on Day 1</span></div>
     <div><b>~20</b><span style="border:1px dashed #5a3a33;color:var(--txt);font-weight:700;width:22%;min-width:220px">From the waitlist · check in anyway</span></div>
    </div></section>
 
-  <section class="cp-step" id="s4" style="--c:var(--tri)"><small>Step 4 · Trials tournaments</small><h2>Earn qualifier points</h2><p>Your <b>best two of three</b> Trials count towards your qualifier points. Reaching the <b>final day</b> consistently is what gets you to Regionals.</p>
+  <section class="cp-step" id="s4" style="--c:var(--tri)"><h2><i>4</i>Earn qualifier points</h2><p>Your <b>best two of three</b> Trials count towards your qualifier points. Reaching the <b>final day</b> consistently is what gets you to Regionals.</p>
    <div class="cp-grid3">
     <div class="cp-q"><div>Top 4 in a single Trials</div><b>Regionals Week 1 · Day 1</b></div>
     <div class="cp-q"><div>~4 best on qualifier points</div><b>Regionals Week 1 · Day 1</b></div>
     <div class="cp-q dim"><div>5th – 8th on qualifier points</div><b>Play-In · Day 0</b></div>
    </div></section>
 
-  <section class="cp-step" id="s5" style="--c:var(--reg)"><small>Step 5 · Ladder route</small><h2>Qualify straight from ranked</h2><p>Each regional snapshot scores your server rank: <b>1st = 100, 2nd = 99</b>, down to 100th. Your <b>five best</b> add up, and roughly the <b>top 12</b> per server (depending on the server) qualify.</p>
+  <section class="cp-step" id="s5" style="--c:var(--reg)"><h2><i>5</i>Qualify straight from ranked</h2><p>Each regional snapshot scores your server rank: <b>1st = 100, 2nd = 99</b>, down to 100th. Your <b>five best</b> add up, and roughly the <b>top 12</b> per server (depending on the server) qualify.</p>
    <div class="cp-snaps"><div class="cp-snap" data-d="2026-12-22"><i>#1</i><b>22 Dec</b></div><div class="cp-snap" data-d="2027-01-05"><i>#2</i><b>5 Jan</b></div><div class="cp-snap" data-d="2027-01-12"><i>#3</i><b>12 Jan</b></div><div class="cp-snap" data-d="2027-01-26"><i>#4</i><b>26 Jan</b></div><div class="cp-snap" data-d="2027-02-02"><i>#5</i><b>2 Feb</b></div><div class="cp-snap" data-d="2027-02-09"><i>#6</i><b>9 Feb</b></div><div class="cp-snap" data-d="2027-02-23"><i>#7</i><b>23 Feb</b></div><div class="cp-snap" data-d="2027-03-02"><i>#8</i><b>2 Mar</b></div></div></section>
 
-  <section class="cp-final"><img src="tour/crown.webp" alt=""><div><small>THE REWARD</small><p>Reaching <b>Regionals Week 2</b> earns a spot in <b>Tier 1</b>: next set's Pro Circuit, among the top 32 players. Finish higher and you qualify for the <b>Tactician's Crown</b>, TFT's international championship.</p></div></section>
+  <section class="cp-final"><img src="tour/crown.webp" alt=""><div><h2>Going Pro</h2><p>Reaching <b>Regionals Week 2</b> earns a spot in <b>Tier 1</b>: next set's Pro Circuit, among the top 32 players. Finish higher and you qualify for the <b>Tactician's Crown</b>, TFT's international championship.</p></div></section>
   <p class="cp-note">Numbers marked ~ are approximate and can vary by region and server. Check CompeteTFT for the official rules of each event.</p>
  </div>
 </div>
@@ -147,7 +157,7 @@ var t=new Date();t=new Date(t.getFullYear(),t.getMonth(),t.getDate());
 var p=function(s){var a=s.split('-');return new Date(+a[0],+a[1]-1,+a[2]);},dd=function(s){return Math.round((p(s)-t)/864e5);};
 function card(id,n,title,date){var k=document.getElementById(id);
  if(n==null){k.style.display='none';return;}
- k.querySelector('.cp-big b').textContent=n;k.querySelector('.cp-big span').textContent=n===0?'today':(n===1?'day':'days');
+ k.querySelector('.cp-big b').textContent=n<2?'':n;k.querySelector('.cp-big span').textContent=n===0?'Today':n===1?'Tomorrow':'days left';
  k.querySelector('strong').textContent=title;k.querySelector('.cp-d').textContent=date;}
 /* 1 · next deadline: an open registration closing, else the next one opening, else Regional Finals */
 var open=REG.filter(function(r){return dd(r.o)<=0&&dd(r.c)>=0;})[0],next=REG.filter(function(r){return dd(r.o)>0;})[0],k=document.getElementById('kDead'),bar=k.querySelector('.cp-bar'),reg=k.querySelector('.cp-reg'),tr=open||next;
@@ -155,13 +165,13 @@ if(open){card('kDead',dd(open.c),open.n+' registration closes',open.cf);var tot=
 else if(next){card('kDead',dd(next.o),next.n+' registration opens',next.of+' · closes '+next.cf);bar.style.display='none';}
 else if(RF&&dd(RF.d)>=0){card('kDead',dd(RF.d),'Regional Finals start',RF.f);bar.style.display='none';}
 else card('kDead',null);
-if(tr){reg.querySelector('summary').textContent=(open?'Register for ':'Pre-register: ')+tr.n;reg.querySelector('div').innerHTML=tr.l.map(function(u,i){return '<a href="'+u+'" target="_blank" rel="noopener">'+R[i]+'</a>';}).join('');}
+if(tr){reg.querySelector('summary').textContent=open?'Register':'Pre-register';reg.querySelector('div').innerHTML=tr.l.map(function(u,i){return '<a href="'+u+'" target="_blank" rel="noopener">'+R[i]+'</a>';}).join('');}
 else reg.style.display='none';
 document.addEventListener('click',function(e){if(reg.open&&!reg.contains(e.target))reg.open=false;});
 /* 2 · next rank lock, 3 · next snapshot */
-var l=LOCK.filter(function(x){return dd(x.d)>=0;})[0];l?card('kLock',dd(l.d),'Ladder position for '+l.n,l.f):card('kLock',null);
+var l=LOCK.filter(function(x){return dd(x.d)>=0;})[0];l?card('kLock',dd(l.d),l.n+' rank lock',l.f):card('kLock',null);
 var si=-1;SNAP.some(function(x,i){if(dd(x.d)>=0){si=i;return true;}});
-si>=0?card('kSnap',dd(SNAP[si].d),'Snapshot #'+(si+1)+' of '+SNAP.length,SNAP[si].f):card('kSnap',null);
+si>=0?card('kSnap',dd(SNAP[si].d),'Ladder snapshot #'+(si+1),SNAP[si].f):card('kSnap',null);
 document.querySelectorAll('.cp-snap').forEach(function(el,i){if(dd(el.dataset.d)<0)el.classList.add('past');else if(i===si)el.classList.add('next');});
 /* registration table */
 document.querySelectorAll('.cp-row').forEach(function(el){var s=el.querySelector('.cp-st'),o=dd(el.dataset.open),c=dd(el.dataset.close);

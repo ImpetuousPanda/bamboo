@@ -184,6 +184,10 @@ select{display:none}
 @media(max-width:980px){.band{grid-template-columns:1fr}.main{grid-template-columns:1fr}.roster{position:static}.rl{max-height:300px}.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:700px){.g2{grid-template-columns:1fr}.kp{grid-template-columns:repeat(2,minmax(0,1fr))}.kp>div:last-child,.kp>.rkt,.kp>div:nth-child(2){grid-column:1/-1}.kp .av2 b{font-size:26px!important}.hero{grid-template-columns:1fr}.rankbox{text-align:left}.hero h2{font-size:30px}.car-g{grid-template-columns:repeat(2,minmax(0,1fr))}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.hide-s{display:none}td,th{padding:6px 5px}}
 @media(prefers-reduced-motion:no-preference){.pr,.seg button{transition:background .15s}}
+/*tld1*/#kdtt{position:fixed;z-index:70;max-width:min(300px,calc(100vw - 24px));padding:9px 12px;border-radius:10px;background:#141a10;border:1px solid #2c3a22;font:500 12.5px/1.45 Inter,sans-serif;color:#e9eedf;display:none}.band{background:var(--p1)}.kp>div{background:none;border:0;border-radius:0;padding:4px 10px}.kp>div+div{border-left:1px solid var(--ln)}.kp{gap:0}
+.pr{min-height:38px}.pr.on{box-shadow:none}.hero{background:var(--p1)}.links a{width:38px;height:38px;padding:0;justify-content:center}
+.mt div,.pdw,.tile{background:none;border:0}.tile{padding:2px 0}.tr{background:#2b3a22}.tr .me{box-shadow:none}.rankbox{background:none;border:0}
+@media(max-width:700px){.kp>div+div{border-left:0}.kp{gap:8px 0}}
 </style>
 </head>
 <body>
@@ -242,15 +246,15 @@ function band(){
   const av=mean(on.map(p=>p.S.a));
   const rr=tot?on.reduce((x,p)=>x+p.S.st3*p.S.g,0)/tot:null;const allOn=P.filter(p=>p.S&&p.S.g),allT=allOn.reduce((x,p)=>x+p.S.g,0),rrA=allT?allOn.reduce((x,p)=>x+p.S.st3*p.S.g,0)/allT:null;
   const f9=tot?on.reduce((x,p)=>x+p.S.l9*p.S.g,0)/tot:null,f9A=allT?allOn.reduce((x,p)=>x+p.S.l9*p.S.g,0)/allT:null;
-  $('band').innerHTML=`<div><h1>${reg} Ladder Analysis</h1><p>Stat analysis of TPC players on ladder: recent form, playstyle and the comps they trust.</p></div>
+  $('band').innerHTML=`<div><h1>${reg} Ladder Analysis</h1></div>
   <div class="kp">
    <div class="rkt"><div class="rkh"><img src="rank/challenger.webp" alt=""><div><b style="color:#f2c230">${ch}</b><small>Challenger</small></div></div><div class="rkh"><img src="rank/grandmaster.webp" alt=""><div><b style="color:#ff6b6b">${gm}</b><small>Grandmaster</small></div></div>${SHOWM?`<div class="rkh"><img src="rank/master.webp" alt=""><div><b style="color:#c58cff">${ms}</b><small>Master</small></div></div>`:''}</div>
    <div class="av2"><b style="color:${avc(av)}">${av?av.toFixed(2):'–'}</b><small><span>Avg place</span>${tot.toLocaleString()} Set 19 games</small></div>
-   <div class="av2" title="Share of ${reg} pros' Set 19 boards with a 3-star unit. All TPC pros: ${rrA==null?'–':Math.round(rrA)+'%'}"><b style="color:#c9a7ff">${rr==null?'–':Math.round(rr)+'%'}</b><small><span>Reroll</span>3-star boards<br>TPC avg ${rrA==null?'–':Math.round(rrA)+'%'}</small></div>
-   <div class="av2" title="Share of ${reg} pros' Set 19 boards that reached level 9+. All TPC pros: ${f9A==null?'–':Math.round(f9A)+'%'}"><b style="color:#7cc7ff">${f9==null?'–':Math.round(f9)+'%'}</b><small><span>Fast 9</span>level 9+ boards<br>TPC avg ${f9A==null?'–':Math.round(f9A)+'%'}</small></div>
+   <div class="av2" title="Share of ${reg} pros' Set 19 boards with a 3-star unit. All TPC pros: ${rrA==null?'–':Math.round(rrA)+'%'}"><b style="color:#6cb6ff">${rr==null?'–':Math.round(rr)+'%'}</b><small><span>Reroll</span>TPC avg ${rrA==null?'–':Math.round(rrA)+'%'}</small></div>
+   <div class="av2" title="Share of ${reg} pros' Set 19 boards that reached level 9+. All TPC pros: ${f9A==null?'–':Math.round(f9A)+'%'}"><b style="color:#f2c230">${f9==null?'–':Math.round(f9)+'%'}</b><small><span>Fast 9</span>TPC avg ${f9A==null?'–':Math.round(f9A)+'%'}</small></div>
    <div><small>Most played by ${reg} pros</small><div class="cm">${top.map(([n,[g,i]])=>`<span title="${esc(n)}: ${Math.round(100*g/tot)}% of games">${img(i)}</span>`).join('')}</div></div>
   </div>`;
-  if(hot&&hot[1]>0)$('band').querySelector('p').insertAdjacentHTML('afterend',`<p style="margin-top:5px;color:#cfe7a8">Biggest Climb: <b>${esc(hot[0].n)}</b> +${hot[1]} LP this week</p>`);
+  if(hot&&hot[1]>0)$('band').querySelector('h1').insertAdjacentHTML('afterend',`<p style="margin-left:auto;color:var(--ink)">Biggest climb: <b>${esc(hot[0].n)}</b> +${hot[1]} LP in 7 days</p>`);
 }
 
 function list(){
@@ -258,10 +262,10 @@ function list(){
   const v=p=>p.S&&p.S.g;
   const f={lp:(a,b)=>(b.rn||0)-(a.rn||0),a:(a,b)=>(v(a)?a.S.a:9)-(v(b)?b.S.a:9),g:(a,b)=>(v(b)?b.S.g:0)-(v(a)?a.S.g:0),n:(a,b)=>a.n.localeCompare(b.n)}[sort];
   L.sort((a,b)=>(!!v(b))-(!!v(a))||f(a,b));
-  $('list').innerHTML=L.map((p,i)=>`<button class="pr${v(p)?'':' no'}${sel[reg]===p.n?' on':''}" data-n="${esc(p.n)}"><span class="ix">${v(p)?i+1:''}</span>${flag(p)}<span><div class="n">${esc(p.n)}</div><div class="s">${v(p)?esc(p.rid):'No ladder account found yet'}</div></span><span class="r">${v(p)?`<span class="rk rkl" style="color:${rcol(p.rank)}">${emb(p.rank,'rke')}${esc(lp(p.rank))}</span><div class="s">${p.S.g} g · <span style="color:${avc(p.S.a)}">${p.S.a.toFixed(2)}</span></div>`:'<span class="s">–</span>'}</span></button>`).join('');
+  $('list').innerHTML=L.map((p,i)=>`<button class="pr${v(p)?'':' no'}${sel[reg]===p.n?' on':''}" data-n="${esc(p.n)}"><span class="ix">${v(p)?i+1:''}</span>${flag(p)}<span><div class="n">${esc(p.n)}</div>${v(p)?'':'<div class="s">No ladder account found yet</div>'}</span><span class="r">${v(p)?`<span class="rk rkl" style="color:${rcol(p.rank)}">${emb(p.rank,'rke')}${esc(lp(p.rank))}</span><div class="s">${p.S.g} g · <span style="color:${avc(p.S.a)}">${p.S.a.toFixed(2)}</span></div>`:'<span class="s">–</span>'}</span></button>`).join('');
 }
 
-const links=p=>{
+const LIC={"Twitch": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z\"/></svg>", "YouTube": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z\"/></svg>", "X": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z\"/></svg>", "Kick": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M1.333 0h8v5.333H12V2.667h2.667V0h8v8H20v2.667h-2.667v2.666H20V16h2.667v8h-8v-2.667H12v-2.666H9.333V24h-8Z\"/></svg>", "Liquipedia": "<img src=\"data:image/webp;base64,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\" width=\"20\" height=\"20\" alt=\"\">", "MetaTFT": "<svg viewBox=\"0 0 24 24\" width=\"19\" height=\"19\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 20V4M4 20h16M8 15l4-5 3 3 5-7\"/></svg>"};const links=p=>{
   const L=[];
   if(p.tw)L.push(['Twitch','#9146ff','https://twitch.tv/'+p.tw]);
   if(p.yt)L.push(['YouTube','#ff4040',/^(@|channel\/|c\/|user\/)/.test(p.yt)?'https://youtube.com/'+p.yt:/^UC/.test(p.yt)?'https://youtube.com/channel/'+p.yt:'https://youtube.com/@'+p.yt]);
@@ -269,7 +273,7 @@ const links=p=>{
   if(p.kick)L.push(['Kick','#53fc18','https://kick.com/'+p.kick]);
   L.push(['Liquipedia','#5e9be0',p.lp]);
   if(p.rid){const [a,b]=p.rid.split('#');L.push(['MetaTFT','#8fd14f',`https://www.metatft.com/player/${p.srv}/${encodeURIComponent(a)}-${encodeURIComponent(b)}`])}
-  return L.map(([n,c,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener"><i style="background:${c}"></i>${n}</a>`).join('');
+  return L.map(([n,c,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener" title="${n}" aria-label="${n}" style="color:${c}">${LIC[n]}</a>`).join('');
 };
 
 const PC=['#f2c230','#8fd14f','#6fae3e','#4f8a2e','#5a6352','#4a5244','#3f463a','#b5574a'];
@@ -278,7 +282,7 @@ function last20(p){
   const c=[0,0,0,0,0,0,0,0];L.forEach(v=>c[v-1]++);const mx=Math.max(...c,1);
   const a=mean(L),t4=L.filter(v=>v<=4).length,w=L.filter(v=>v===1).length;
   let k=0;const top=L[0]<=4;while(k<L.length&&(L[k]<=4)===top)k++;
-  return `<div class="lfr"><div><h4>Recent 20 <span>ranked · newest first</span></h4><div class="chips">${L.map(v=>{const [b,f]=chip(v);return `<span class="chip" style="background:${b};color:${f}">${v}</span>`}).join('')}</div></div>
+  return `<div class="lfr"><div><h4 title="Ranked games, newest first">Recent 20</h4><div class="chips">${L.map(v=>{const [b,f]=chip(v);return `<span class="chip" style="background:${b};color:${f}">${v}</span>`}).join('')}</div></div>
   <div class="mt"><div><b style="color:${avc(a)}">${a.toFixed(2)}</b><small>Avg</small></div><div><b>${t4}</b><small>Top 4</small></div><div><b>${w}</b><small>Won</small></div>${p.lp20?`<div title="LP change over the last ${p.lp20[1]} ranked games (MetaTFT rank snapshots)"><b style="color:${p.lp20[0]>=0?'#9be15d':'#ff9b8a'}">${p.lp20[0]>=0?'+':''}${p.lp20[0]}</b><small>LP, last 20</small></div>`:`<div><b style="color:${top?'#9be15d':'#ff9b8a'}">${top?'▲':'▼'}${k}</b><small>${top?'Top 4':'Bot 4'} streak</small></div>`}</div>
   <div class="pdw"><div class="pd">${c.map((n,i)=>`<div><b>${n||''}</b><i style="height:${Math.round(80*n/mx)}%;background:${PC[i]}"></i><small>${i+1}</small></div>`).join('')}</div></div></div>`;
 }
@@ -317,10 +321,10 @@ function profile(){
   const scopeSeg=`<div class="seg sm" id="scope"><button data-sc="S" class="${scope==='S'?'on':''}">Set 19</button><button data-sc="P" class="${scope==='P'?'on':''}">Patch 19.2</button></div>`;
   let h=`<div class="card hero">${big?`<img class="bgart" src="art160/${esc(big)}.webp" alt="">`:''}
    <div style="position:relative"><h2>${flag(p)}${esc(p.n)}</h2>
-   <div class="meta">${p.real?`<b>${esc(p.real)}</b> · `:''}${esc(p.c)} · ${reg}${p.rid?` · ladder account <b>${esc(p.rid)}</b> (${esc(p.srv.toUpperCase())})`:''}</div>
+   <div class="meta">${p.rid?`<b>${esc(p.rid)}</b> ${esc(p.srv.toUpperCase())}`:''}</div>
    ${p.team?`<div style="margin-top:8px"><span class="team">${esc(p.team)}</span></div>`:''}
    <div class="links">${links(p)}</div></div>
-   ${p.rank?`<div class="rankbox">${emb(p.rank,'re')}<div><small>Ranked now</small><b style="color:${rcol(p.rank)}">${esc(lp(p.rank))}</b><small>${p.srank?'#'+p.srank.toLocaleString()+' on '+esc(p.srv.toUpperCase())+' · ':''}peak ${emb(p.peak,'rp')}${esc(lp(p.peak))}</small></div></div>`:''}
+   ${p.rank?`<div class="rankbox">${emb(p.rank,'re')}<div><b style="color:${rcol(p.rank)}">${esc(lp(p.rank))}</b><small>${p.srank?'#'+p.srank.toLocaleString()+' on '+esc(p.srv.toUpperCase())+' · ':''}peak ${emb(p.peak,'rp')}${esc(lp(p.peak))}</small></div></div>`:''}
   </div>`;
   if(!S.g){
     h+=`<div class="card"><div class="empty">We have not matched a ranked account for ${esc(p.n)} yet. Their Liquipedia ladder links point to accounts with no Set 19 ranked games on MetaTFT.</div></div>`+career(p);
@@ -339,10 +343,10 @@ function profile(){
       ${slider('AD carries','AD','AP',z.ad,A.ad,100,x=>Math.round(x)+'%',1,`main carry is AD on ${Math.round(z.ad)}% of boards, AP on ${100-Math.round(z.ad)}%`)}
       ${slider('Avg level','Level 7','Level 9',z.lvl-7,A.lvl-7,2.5,x=>(x+7).toFixed(2),0,`level 9+ on ${z.l9}% of boards, level 7 or lower on ${z.l7}%`)}
     </div>
-    <div class="card"><h3>Signature carries <small>most itemized unit per board</small></h3><div class="car">
+    <div class="card"><h3 title="Most itemized unit per board">Signature carries</h3><div class="car">
       ${z.carries.slice(0,5).map(([u,n,k,its])=>`<div class="cr">${k?`<img class="u" src="art160/${esc(k)}.webp" alt="">`:'<span></span>'}<div><div class="nm">${esc(u)}</div><div class="its">${its.map(([it,c,ik])=>ik>=0?`<span class="ii" role="img" aria-label="${esc(it)}" title="${esc(it)} · ${c} times" style="background-position:${(ik%16)/15*100}% ${Math.floor(ik/16)/32*100}%"></span>`:`<span class="ab" title="${esc(it)}">${esc(it.split(' ').map(w=>w[0]).join('').slice(0,2))}</span>`).join('')}</div></div><div class="gm">${n} boards<br>${Math.round(100*n/z.g)}%</div></div>`).join('')}
     </div></div></div>
-    <div class="card"><h3>Best comps <small>${scope==='P'?'vs ladder = their avg minus the Master+ 19.2b avg (green beats ladder)':'switch to Patch 19.2 to compare with the ladder'}</small></h3>
+    <div class="card"><h3>Best comps${scope==='P'?` <small title="Their average minus the Master+ average on this patch. Green beats the ladder.">vs ladder ⓘ</small>`:''}</h3>
     <div class="scroll"><table><thead><tr><th>Comp</th><th>Games</th><th>Avg</th><th class="hide-s">Top 4</th>${scope==='P'?'<th>vs ladder</th>':''}<th>Win</th></tr></thead><tbody>
     ${z.comps.filter(c=>c.c!=='Other boards').slice(0,bcAll?999:15).map(c=>{const on=cbOpen===p.n+'|'+c.c;return `<tr class="cbr${on?' on':''}" data-cb="${esc(c.c)}" role="button" tabindex="0" aria-expanded="${on}"><td><div class="ci">${img(c.i)}<span>${esc(c.c)}${c.t?`<span class="tt" style="background:${TC[c.t]||'#555'};color:#111">${esc(c.t)}</span>`:''}<span class="bpl">Boards ${on?'▴':'▾'}</span></span></div></td><td><span class="bar hide-s" style="width:calc(${(c.n/maxN).toFixed(3)} * clamp(60px,16vw,300px))"></span>${c.n}</td><td style="color:${avc(c.a)};font-weight:700">${c.a.toFixed(2)}</td><td class="hide-s">${c.t4}%</td>${scope==='P'?`<td class="dp" style="color:${c.d==null?'#6d7566':c.d<-.1?'#9be15d':c.d>.1?'#ff9b8a':'#e9eedf'}">${c.d==null?'–':(c.d>0?'+':'')+c.d.toFixed(2)}</td>`:''}<td>${c.w==null?'–':c.w+'%'}</td></tr>${on?boardsRow(p,c.c,scope==='P'?6:5):''}`}).join('')}
     </tbody></table></div>${z.comps.filter(c=>c.c!=='Other boards').length>15?`<button class="bcm" data-bc="1">${bcAll?'Show fewer':'Show all '+z.comps.filter(c=>c.c!=='Other boards').length+' comps'}</button>`:''}</div>`;
@@ -354,7 +358,7 @@ function profile(){
 
 function career(p){
   const c=p.car;
-  return `<div class="card"><h3>Career at top events <small>Sets 11 to 19 · Tactician's Crown, Regional Finals, TPC and Tactician's Cups · data <a href="https://ganglystats.com" target="_blank" rel="noopener">GanglyStats</a></small></h3>
+  return `<div class="card"><h3>Career at top events <small title="Sets 11 to 19: Tactician's Crown, Regional Finals, TPC and Tactician's Cups">Data: <a href="https://ganglystats.com" target="_blank" rel="noopener">GanglyStats</a></small></h3>
   ${c?`<div class="car-g">
    <div class="tile"><small>Events played</small><b>${c.ev}</b></div>
    <div class="tile"><small>Titles</small><b style="color:${c.tit?'#f2c230':'inherit'}">${c.tit}</b></div>
@@ -403,6 +407,12 @@ addEventListener('hashchange',route);
 const ro=new ResizeObserver(()=>{const p=P.find(x=>x.n===sel[reg]);if(p)drawLP(p)});
 fetch('tpcladder.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{P=d.players;BXN=d.bxn||0;AT=d.at||0;route();ro.observe($('pf'))}).catch(e=>{console.error('ERR',e.message,e.stack);$('pf').innerHTML='<div class="empty">Could not load player data.</div>'});
 }
+</script>
+<script>/* ⓘ texts open on tap (phones have no hover) */
+(()=>{let t;document.addEventListener('click',e=>{const h=e.target.closest('[title]'),on=h&&h.textContent.includes('ⓘ')&&matchMedia('(hover:none)').matches;
+if(!on){if(t)t.style.display='none';return;}if(!t){t=document.createElement('div');t.id='kdtt';document.body.appendChild(t);}
+t.textContent=h.title;t.style.display='block';const r=h.getBoundingClientRect();t.style.left=Math.max(12,Math.min(r.left,innerWidth-t.offsetWidth-12))+'px';t.style.top=r.bottom+6+'px';});
+addEventListener('scroll',()=>{if(t)t.style.display='none'},{passive:true});})();
 </script>
 </body>
 </html>
