@@ -2692,7 +2692,7 @@ html.cpt #v-comps>.bar,html.cpt #v-comps>.a21{display:none!important}
 #apv .hdC .ap-ic.xl{width:128px;height:128px;border-radius:20px;box-shadow:0 0 0 4px #0d100b,0 0 0 6px var(--tc)}.hdC .ap-ht{display:flex;flex-direction:column;align-items:center}
 #apv .hdC h2{font-size:44px;margin:0 0 8px}.hdC .ap-kick{order:2}.hdC .ap-meta{order:3}.hdC .ap-st{justify-content:center}.hdC .ap-desc{text-align:center;margin-left:auto;margin-right:auto}
 /* card header A */
-.hdA{position:relative}.hdA>*:not(.ap-bg){position:relative}.ap-bg{position:absolute;inset:0 0 auto 0;height:250px;overflow:hidden;opacity:.55;pointer-events:none;border-radius:inherit;-webkit-mask-image:linear-gradient(90deg,transparent,#000 70%),linear-gradient(#000 40%,transparent);mask-image:linear-gradient(90deg,transparent,#000 70%),linear-gradient(#000 40%,transparent);-webkit-mask-composite:source-in;mask-composite:intersect}
+.hdA{position:relative}.hdA .ap-hi{flex:none}.hdA .ap-ht{min-width:0}.hdA>*:not(.ap-bg){position:relative}.ap-bg{position:absolute;inset:0 0 auto 0;height:250px;overflow:hidden;opacity:.55;pointer-events:none;border-radius:inherit;-webkit-mask-image:linear-gradient(90deg,transparent,#000 70%),linear-gradient(#000 40%,transparent);mask-image:linear-gradient(90deg,transparent,#000 70%),linear-gradient(#000 40%,transparent);-webkit-mask-composite:source-in;mask-composite:intersect}
 .ap-bg i{position:absolute;right:-60px;top:-150px;width:560px;height:560px;filter:blur(26px) saturate(1.2)}#apv .ap-bg .ap-ic,#apv .ap-bg .ic{position:absolute;inset:0;width:100%;height:100%}
 #apv .hdA .ap-ic.xl{width:132px;height:132px;border-radius:18px}#apv .hdA h2{font-size:50px}
 .mx-c.mx-h{height:58px}.mx-h .ap-u{width:28px;height:28px}.mx-gl{letter-spacing:0;text-transform:none;font-size:12px}.mx-c.mx-corner{height:58px}
@@ -2707,7 +2707,7 @@ html:has(.ap-sh){overflow:hidden}html:has(.ap-sh) #tip{z-index:9002}.ap-shb{posi
 .ap-sh{position:fixed;left:0;right:0;bottom:0;top:72px;background:#0d100b;border-top:1px solid #35402c;border-radius:20px 20px 0 0;z-index:9001;overflow:hidden}
 .ap-shs{height:100%;overflow-y:auto;overscroll-behavior:contain;box-sizing:border-box;padding:18px 14px 28px}#apv .ap-sh .ap-det{border:0;background:none;padding:0;box-shadow:none}
 .ap-shx{all:unset;cursor:pointer;position:absolute;right:12px;top:12px;width:44px;height:44px;border-radius:50%;background:#1d2318;display:grid;place-items:center;font-size:16px;color:#dfe8d2;z-index:3}.ap-shx:focus-visible{outline:2px solid #fff}
-#apv .ap-sh .ap-ic.xl{width:96px;height:96px}#apv .ap-sh h2{font-size:32px}.ap-lbtn{margin-left:0}
+#apv .ap-sh .ap-ic.xl{width:96px;height:96px}#apv .ap-sh h2{font-size:30px;line-height:1.05}.ap-sh .hdA .ap-ht{padding-right:48px}.ap-sh .ap-bg{inset:-18px -14px auto -14px}.ap-shs{overflow-x:hidden}.ap-lbtn{margin-left:0}
 @media (prefers-reduced-motion:no-preference){.ap-sh{animation:apsh .2s ease-out}@keyframes apsh{from{transform:translateY(40px);opacity:0}}}
 .vm-h h2{font-size:24px}.vm-k{margin-left:0;flex-basis:100%}.vm-k i{min-width:26px;height:24px;font-size:14px}.vm-q[style*='left:2%']{top:10%!important}
 .vm{height:440px;margin-left:8px;margin-right:4px}.vm-p .ap-ic.sm{width:25px;height:25px}.vm-p i{font-size:8px;padding:0 2px}
@@ -3581,8 +3581,8 @@ function apMap(){const V=D.artp.a.filter(a=>a.ls&&a.ls.g>=150);if(!V.length)retu
     <div class="vm"><div class="vm-z" style="top:${Y(0)}%"><span>average</span></div><span class="vm-q" style="right:1%;top:2%">Strong and flexible</span><span class="vm-q" style="left:2%;top:2%">Strong on a few units</span><span class="vm-q" style="right:1%;bottom:2%">Common but weaker</span>
     ${apSpread(V.map(a=>[a,X(a.us.length),Y(a.ls.d)])).map(([a,px,py])=>`<button type="button" class="vm-p${a.n===apSel?' on':''}" data-apa="${esc(a.n)}" style="left:${px.toFixed(2)}%;top:${py.toFixed(2)}%">${apIc(a.ic,'sm')}${a.t?`<i style="--tc:${AP_TC[a.t]}">${a.t}</i>`:''}</button>`).join('')}
     <span class="vm-a" style="left:-50px;top:-2px">better</span><span class="vm-a" style="left:-50px;bottom:-2px">worse</span><span class="vm-a" style="left:0;bottom:-24px">used by 1 unit</span><span class="vm-a" style="right:0;bottom:-24px">used by ${mx} units</span></div></section>`;}
-// the big artifact card. Header: 'C' = centred with lines in the tier colour, 'A' = the artifact's own art blurred behind it (ImpetuousPanda 23 Dec: C for now, maybe A)
-const AP_HEAD='C';
+// the big artifact card. Header: 'C' = centred with lines in the tier colour, 'A' = the artifact's own art blurred behind it (ImpetuousPanda 23 Dec: A)
+const AP_HEAD='A';
 function apDetail(a){
   const SL={AD:['AD','#f19a7a'],AP:['AP','#9aa8f4'],AS:['Attack Speed','#f2cd5c'],Health:['Health','#8fc276'],Armor:['Armor','#e0a96d'],MR:['Magic Resist','#c49ae6'],ManaRegen:['Mana Regen','#6fc3f0'],CritChance:['Crit Chance','#f0805f'],Omnivamp:['Omnivamp','#e57373'],DamageAmp:['Damage Amp','#f4c6df'],Durability:['Durability','#b0b0b0']};
   const desc=(a.d||'').replace(/\n*Unique - only 1 per champion\s*/i,'').trim().split(/\n\n+/).map(p=>`<p>${esc(p).replace(/\n/g,'<br>')}</p>`).join('');
