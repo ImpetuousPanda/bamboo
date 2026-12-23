@@ -1599,7 +1599,7 @@ html.cdx #a21,html.cdx #v-comps>.hint,html.cdx #wrap,html.cdx #cpt,html.cdx #emp
 .cx-btn{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:10px;background:#8fd14f;color:#0b0d0a;font-size:13px;font-weight:800;text-decoration:none}
 .cx-btn.ghost{background:none;border:1px solid #3a4234;color:#dfe8d2}
 .cx-btn:hover{filter:brightness(1.1)}
-.cx-tiles{grid-template-columns:repeat(4,minmax(96px,1fr));flex:none}
+.cx-tiles{grid-template-columns:repeat(4,minmax(96px,1fr));flex:none}.cx-tiles:has(.ctt){grid-template-columns:repeat(5,minmax(96px,1fr))}.dx-tiles .ctt{background:#35170f;border-color:#7a3422;cursor:help}.dx-tiles .ctt b{color:#ffb79c}.dx-tiles .ctt small{color:#e2bfb1}.ctt:hover,.ctt:focus-visible{outline:2px solid #fff;outline-offset:1px}
 /* the expanded comp view, re-laid as cards that fill the panel */
 .xv.cx-xv{position:static;z-index:auto;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:start}
 .cx-xv .xvin{--xz:1.16;display:flex;flex-direction:column;align-items:stretch;gap:18px;background:none;border:0;box-shadow:none;padding:0;min-width:0}
@@ -1636,7 +1636,7 @@ html.cdx #a21,html.cdx #v-comps>.hint,html.cdx #wrap,html.cdx #cpt,html.cdx #emp
 #cdx.op-augs .xag2,.xv-cx.op-augs .xag2{margin-top:10px}
 .cx-fb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 @media (max-width:1500px){.xv.cx-xv{grid-template-columns:minmax(0,1fr)}.cx-xv .xvin{--xz:1}}
-@media (max-width:900px){html.cdx #cdx{flex-direction:column}.cx-hd h2{font-size:32px}.cx-fb{grid-template-columns:1fr}.cx-tiles{grid-template-columns:repeat(2,minmax(0,1fr));width:100%}}
+@media (max-width:900px){html.cdx #cdx{flex-direction:column}.cx-hd h2{font-size:32px}.cx-fb{grid-template-columns:1fr}.cx-tiles,.cx-tiles:has(.ctt){grid-template-columns:repeat(2,minmax(0,1fr));width:100%}}
 #cdx .ic.s22{width:22px;height:22px;border-radius:4px}#cdx .ic.s34{width:34px;height:34px;border-radius:6px}#cdx .ic.s44{width:44px;height:44px;border-radius:8px}
 .xv-cx .ic.s22{width:22px;height:22px;border-radius:4px}.xv-cx .ic.s34{width:34px;height:34px;border-radius:6px}.xv-cx .ic.s44{width:44px;height:44px;border-radius:8px}
 .cx-row small{white-space:nowrap}
@@ -4115,10 +4115,13 @@ const cxTog=(k,lab,sub,n,pv)=>`<button type="button" class="cx-tog" data-cxtog="
 const cxOpenSync=()=>{[document.getElementById('cdx'),document.querySelector('#xv.xv-cx')].filter(Boolean).forEach(v=>{['items','augs'].forEach(k=>v.classList.toggle('op-'+k,!!cxOpen[k]));v.querySelectorAll('[data-cxtog]').forEach(b=>b.setAttribute('aria-expanded',String(!!cxOpen[b.dataset.cxtog])));});};
 const cxLad=c=>ladBlock(c).replace('<div class="xkb">',cxTog('items','Item stats','most common builds and item rates')+'<div class="xkb">');
 const tcBtn=(c,cl)=>c.tc?`<button class="tcb ${cl}" type="button" data-tc="${esc(c.tc)}" title="Copy Team Planner code" aria-label="Copy Team Planner code for ${esc(c.n)}"></button>`:'';   // team planner code next to the star in every comp view: 8 core + first 2 flex units (build_page tcode)
+/*ctt1*/   // red "Contested" box on the comp card, only when the comp places clearly worse: 100+ contested boards, 0.15 places and 2 standard errors. LWS.mu[comp].ct = [contested boards, their avg, boards alone, their avg]
+const ctTile=c=>{const m=LWS&&LWS.mu&&LWS.mu[c.n],x=m&&m.ct;if(!x||x[0]<100||x[2]<100||x[1]==null||x[3]==null)return '';const d=x[1]-x[3];if(d<0.15||d<2*Math.sqrt(5.25/x[0]+5.25/x[2]))return '';
+  return `<div class="ctt" tabindex="0" data-tip="${esc(`Contested: ${d.toFixed(2)} places worse|${x[1].toFixed(2)} avg place when someone else plays it too, ${x[3].toFixed(2)} alone. Contested in ${Math.max(1,Math.round(100*x[0]/(x[0]+x[2])))}% of its games this patch.`)}"><b>${x[1].toFixed(2)}</b><small>Contested · ${x[3].toFixed(2)} alone</small></div>`;};
 function cxParts(i){   // header + body of a comp's Dex view; also used by the List view for comps with no expanded info yet
   const c=D.comps[i],X=D.xv&&D.xv[i],l=cxL(c),tc=TB[c.t]||'#777',A=D.art&&D.art[c.c[0]];
   const side=[c.tk,c.k2].filter(Boolean).map(u=>{const a=D.art&&D.art[u[0]];return a?`<img src="${esc(a.f.replace(/^art\//,'art160/'))}" alt="${esc(u[0])}" title="${esc(u[0])}">`:'';}).join('');
-  const tiles=l?`<div class="dx-tiles cx-tiles"><div><b class="${dxCls(l[4])}">${l[4].toFixed(2)}</b><small>Avg place</small></div><div><b>${l[5]}%</b><small>Top 4</small></div><div><b>${l[2]?(100*l[3]/l[2]).toFixed(1):'—'}%</b><small>Win rate</small></div><div><b title="Average number of players on this comp per lobby of 8">${(l[1]*0.08).toFixed(2)}</b><small>Pick rate · ${l[2].toLocaleString()} games</small></div></div>`:'<div class="dx-tiles cx-tiles"><div><b>—</b><small>No ladder data yet</small></div></div>';
+  const tiles=l?`<div class="dx-tiles cx-tiles"><div><b class="${dxCls(l[4])}">${l[4].toFixed(2)}</b><small>Avg place</small></div><div><b>${l[5]}%</b><small>Top 4</small></div><div><b>${l[2]?(100*l[3]/l[2]).toFixed(1):'—'}%</b><small>Win rate</small></div><div><b title="Average number of players on this comp per lobby of 8">${(l[1]*0.08).toFixed(2)}</b><small>Pick rate · ${l[2].toLocaleString()} games</small></div>${ctTile(c)}</div>`:'<div class="dx-tiles cx-tiles"><div><b>—</b><small>No ladder data yet</small></div></div>';
   const hd=`<div class="cx-hd" style="--c:${tc};--lv:${LV[c.l]||'#555'}">${A?`<div class="cx-bg" style="background-image:url(${esc(A.f)})"></div>`:''}
     <div class="cx-port">${A?`<img src="${esc(A.f)}" alt="${esc(c.c[0])}">`:`<span class="ic" style="${pos(c.c[1])};width:112px;height:112px"></span>`}</div>
     <div class="cx-ht"><div class="cx-kick"><span class="cx-tier" style="background:${tc}">${esc(c.t==='H'?'Hero':c.t+' tier')}</span><span class="cx-lv" style="background:${LV[c.l]||'#555'}">${esc(c.l)}</span>${c.tr&&c.tr[1]!=null?`<span class="cx-tr" tabindex="0" data-tip="${esc(c.tr[0])}|Trait"><span class="ic s22" style="${pos(c.tr[1])}"></span>${esc(c.tr[0])}</span>`:''}<button type="button" class="fav cx-fav" data-f="${i}" aria-pressed="${favs.has(c.n)}" aria-label="Favourite this comp" title="Add to your favourites">${favs.has(c.n)?'★':'☆'}</button>${tcBtn(c,'cx-tc')}</div>
