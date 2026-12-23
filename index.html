@@ -860,7 +860,13 @@ footer{font-size:13px;color:var(--mut);margin-top:18px}
 .tipsb:hover{background:color-mix(in srgb,#8fd14f 28%,#000)}.tipsb[aria-current]{background:#8fd14f;color:#000;border-color:#fff}
 .tipsm{display:none}
 /*tvcl*//* Tech Vault cleanup: icon left, category title in its colour (David keeps the colours, 23 Dec) */
-#v-tips{margin:14px 0 40px}
+#v-tips{max-width:1790px;margin:14px auto 40px}   /* never more than 4 cards in a row (David) */
+.tph{display:flex;align-items:center;gap:18px;margin-bottom:12px;padding:18px 22px;border:1px solid #242b20;border-radius:14px;background:#12160f}   /* title card with the filters inside (David picked 2 of 3, 23 Dec) */
+.tph>svg{flex:none;width:60px;height:60px;color:#8fd14f}
+.tph h2{font:900 34px/1.2 Inter,sans-serif;letter-spacing:-.02em;color:#f3efe4;margin:0}
+.tph p{margin:4px 0 0;color:#a9b59c;font:500 15px/1.35 Inter,sans-serif}
+.tph .tpf{margin:0 0 0 auto;justify-content:flex-end}
+@media (max-width:1300px){.tph{flex-wrap:wrap}.tph .tpf{margin:0;justify-content:flex-start;flex-basis:100%}}
 .tpf{display:flex;gap:6px;margin:0 0 14px;flex-wrap:wrap}
 .tpf button{font:700 13px Inter,sans-serif;height:34px;padding:0 13px;border:1px solid #2f3a28;border-radius:10px;background:#11150f;color:#c9d2bf;cursor:pointer}
 .tpf button:hover{border-color:#5f8347;color:#fff}.tpf button[aria-pressed=true]{background:#2c4120;border-color:#5f8347;color:#fff}
@@ -898,7 +904,7 @@ footer{font-size:13px;color:var(--mut);margin-top:18px}
   #xvm .dyk{margin:10px 0 4px}
   .tipsm{display:flex;align-items:center;justify-content:center;width:30px!important;height:30px!important;border:2px solid #8fd14f;background:color-mix(in srgb,#8fd14f 13%,#000);color:#c9f29b}
   .tipsm svg{width:17px;height:17px}.tipsm[aria-current]{background:#8fd14f;color:#000;border-color:#fff}
-  .tpf button{padding:0 11px}.tpg{gap:8px}.tpc{gap:12px;padding:12px 12px 12px 16px}.tpu,.tpu.ic{width:48px!important;height:48px!important}
+  .tph{padding:14px;gap:12px}.tph>svg{width:44px;height:44px}.tph>div:not(.tpf){flex:1;min-width:0}.tph h2{font-size:24px}.tph p{font-size:13px}.tpf button{padding:0 11px}.tpg{gap:8px}.tpc{gap:12px;padding:12px 12px 12px 16px}.tpu,.tpu.ic{width:48px!important;height:48px!important}
   .dyk{flex-wrap:wrap;gap:8px 10px}.dyk .t{flex-basis:100%;order:3}.dyk .a{order:4}
 }
 .pn-pend{display:inline-block;vertical-align:middle;margin-left:8px;padding:2px 9px;border-radius:999px;border:1.5px solid #e8413c;color:#ff8a85;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;animation:pnpulse 1.6s ease-in-out infinite}@keyframes pnpulse{50%{opacity:.55}}
@@ -4116,7 +4122,7 @@ const tipCat=()=>{const c=decodeURIComponent((location.hash.split('?c=')[1]||'')
 const tipFilter=()=>{const c=tipCat();document.querySelectorAll('#tpv .tpf button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.c===c)));document.querySelectorAll('#tpv .tpc').forEach(x=>x.hidden=!tInC(TIPS[+x.dataset.i],c));};
 addEventListener('hashchange',()=>{if(HB()==='tips'&&tpBuilt)tipFilter();});
 const buildTips=()=>{tpBuilt=true;const cats=Object.keys(TCAT).filter(c=>TIPS.some(t=>tInC(t,c))).concat([...new Set(TIPS.map(t=>t[0]))].filter(c=>!TCAT[c]));
-  document.getElementById('tpv').innerHTML=`<div class="tpf" role="group" aria-label="Filter tech"><button type="button" data-c="">All</button>${cats.map(c=>`<button type="button" data-c="${esc(c)}">${esc(c)}</button>`).join('')}</div>
+  document.getElementById('tpv').innerHTML=`<div class="tph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3.5" width="18" height="16" rx="2"/><circle cx="12" cy="11.5" r="4"/><path d="M12 7.5v1.6M12 13.9v1.6M8 11.5h1.6M14.4 11.5H16M6 19.5v1.5M18 19.5v1.5"/></svg><div><h2>The Tech Vault${I18N.eo}</h2><p>Learn new tech: short, practical tips to gain an edge</p></div><div class="tpf" role="group" aria-label="Filter tech"><button type="button" data-c="">All</button>${cats.map(c=>`<button type="button" data-c="${esc(c)}">${esc(c)}</button>`).join('')}</div></div>
   <div class="tpg">${TIPS.map((t,i)=>[t,i]).sort((a,b)=>(b[0][5]||'').localeCompare(a[0][5]||'')||a[1]-b[1]).map(([t,i])=>`<div class="tpc" data-i="${i}" style="--c:${TCAT[t[0]]||'#a9b59c'}">${tpIco(t)}<div class="tpb"><div class="tpt"${t[5]?` title="Added ${esc(new Date(t[5]).toLocaleDateString())}"`:''}><span>${esc(t[0])}</span>${tipNew(t[5])?'<b>New</b>':''}</div><div class="tpx">${tmd(t[1])}</div>${t[2]==null?tpComp(t):''}</div></div>`).join('')}</div>`;
   tipFilter();
   document.querySelectorAll('#tpv .tpf button').forEach(b=>b.addEventListener('click',()=>{history.replaceState(null,'','#tips'+(b.dataset.c?'?c='+encodeURIComponent(b.dataset.c.toLowerCase()):''));tipFilter();}));
