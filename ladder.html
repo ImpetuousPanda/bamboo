@@ -354,7 +354,7 @@ function det(c){let h='';
  h+=`<div class="dU"><h3>Units on board</h3><div class="uts">${c.units.map(([u,p])=>`<span>${ic('c:'+u,u)||esc(u)}${p}%</span>`).join('')}</div>${lx2(c,'<div class="lx2w"></div>')}</div>`;
  const mx=Math.max(...c.lv.map(x=>x[1]));
  h+=`<div class="dL"><h3>Final level</h3><div class="lvs">${c.lv.map(([l,n,a])=>`<div><span>Lvl ${l}</span><i style="width:${Math.round(100*n/mx)}%"></i><b class="${cls(a,n)}">${f2(a)}</b></div>`).join('')}</div>
-  <h3>By region</h3><div class="rgs">${['EUW','NA','VN','KR'].map(r=>{const x=c.reg[r];return `<div>${r}<b class="${x.g?cls(x.a,x.g):'few'}">${x.g?f2(x.a):'–'}</b>${x.g.toLocaleString('en')} games</div>`}).join('')}</div></div>`;
+  <h3>By region</h3><div class="rgs">${['EUW','NA','VN','KR'].map(r=>{const x=(X(c).reg||{})[r]||{g:0};return `<div>${r}<b class="${x.g?cls(x.a,x.g):'few'}">${x.g?f2(x.a):'–'}</b>${x.g.toLocaleString('en')} games</div>`}).join('')}</div></div>`;
  const T=document.createElement('div');T.innerHTML=h;T.querySelectorAll('.dA>h3:first-child,.dA2>h3:first-child,.dI1>h3:first-child,.dI2>h3:first-child,.dI3>h3:first-child,.dT>h3:first-child,.dM>h3:first-child').forEach(x=>{if(x.parentElement.querySelector(':scope>.iip')){x.className='lx-hint';x.tabIndex=0;}});return T.innerHTML;}
 document.addEventListener('click',e=>{const r=e.target.closest('.mur[data-n]');if(r&&typeof openComp==='function')openComp(r.dataset.n);});
 let ldSel=null;const LDM=matchMedia('(max-width:759px)'),LDX=()=>!LDM.matches;
