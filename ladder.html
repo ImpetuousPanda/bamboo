@@ -246,7 +246,7 @@ html.emb .lx-side{position:relative;top:0;will-change:transform}
 .bar.vtb{gap:6px;margin-bottom:8px}.vtb .seg button{padding:6px 11px;font-size:12px}
 #vt{gap:6px}#vt button{padding:6px 12px}#vt button.cht{padding:6px 14px;font-size:13px;gap:7px}#vt button.cht svg{width:16px;height:16px}
 .kpr .otb{padding:6px 14px;font-size:12.5px;gap:7px}.kpr .otb svg{width:17px;height:17px}
-.kpr{position:relative}.kpii{flex:none;display:inline-grid;place-items:center;width:22px;height:22px;border:2px solid #3a4430;border-radius:50%;background:none;color:var(--bam);font:900 12px/1 Inter,sans-serif;cursor:help;padding:0}
+.kpat{flex:none;font:800 20px/1.1 'Space Grotesk',Inter,sans-serif;color:var(--txt);white-space:nowrap}.kpg{display:contents}.ksub .upd{display:inline-flex;align-items:center;gap:5px}.ksub svg{width:14px;height:14px;flex:none}@media(max-width:560px){.kpat{font-size:18px}}.kpr{position:relative}.kpii{flex:none;display:inline-grid;place-items:center;width:22px;height:22px;border:2px solid #3a4430;border-radius:50%;background:none;color:var(--bam);font:900 12px/1 Inter,sans-serif;cursor:help;padding:0}
 .kpii:hover,.kpii[aria-expanded=true]{background:#18240f;border-color:var(--bam)}.kpii:focus-visible{outline:2px solid var(--bam);outline-offset:2px}
 .kpip{position:absolute;left:0;top:calc(100% + 6px);z-index:30;width:min(520px,100%);background:#0e110c;border:2px solid #3a4430;box-shadow:0 12px 30px #000a;padding:10px 12px;font-size:13px;line-height:1.5;color:var(--mut)}
 .kpip b{color:var(--txt)}.kpip p{margin:0 0 6px}.kpip p:last-child{margin:0}.kpip h2{margin:12px 0 6px;font:700 17px 'Space Grotesk',Inter,sans-serif;color:#fff}.kpip a{color:var(--bam)}.kpip big{font:700 15px 'Space Grotesk',Inter,sans-serif;color:#fff}
@@ -530,8 +530,9 @@ if(EMB){document.documentElement.classList.add('emb');let vt=0;
  const n0=decodeURIComponent((location.hash.match(/c=([^&]*)/)||[])[1]||'');if(n0)setTimeout(()=>openComp(n0),0);}
 /*ldmobjs*/{const b=document.getElementById('subi'),s=document.getElementById('sub');
  {const k=document.querySelector('.kpr .kpis');if(k&&s){const q=document.createElement('p');q.className='ksub';q.title=(s.querySelector('.upd')||s).textContent;
-  q.innerHTML=`<span class="upd">Updated ${esc(ago(D.meta.updated))}</span>`;k.after(q);
+  q.innerHTML=`<span class="upd" role="img" aria-label="Updated ${esc(ago(D.meta.updated))}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4L3 9.5M3 4v5.5h5.5M4 13a8 8 0 0 0 14.3 4l2.7-2.5M21 20v-5.5h-5.5"/></svg>${esc(ago(D.meta.updated))}</span>`;k.after(q);
   const ib=document.createElement('button');ib.type='button';ib.className='kpii';ib.id='kpii';ib.textContent='i';ib.setAttribute('aria-label','Data Filtering Info');ib.setAttribute('aria-expanded','false');k.after(ib);
+  const pt=document.createElement('b');pt.className='kpat';pt.textContent='Patch '+D.meta.patch;const pg=document.createElement('div');pg.className='kpg';k.after(pg);pg.append(pt,ib,q);
   let kp=null,hov=false;const kc=()=>{if(kp){kp.remove();kp=null;ib.setAttribute('aria-expanded','false')}};
   const ko=()=>{if(kp)return;const T=[...k.querySelectorAll('.kpi')].map(x=>[x.querySelector('span')?.textContent||'',x.querySelector('big')?.textContent||'',x.querySelector('small')?.textContent||'']);
    kp=document.createElement('div');kp.className='kpip';kp.setAttribute('role','tooltip');
