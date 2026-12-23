@@ -425,22 +425,22 @@ body.kdx-embed #kdx>div{padding:4px 0 8px !important;max-width:none !important}
 <sc-for list="{{t.det}}" as="p" hint-placeholder-count="0"><div class="kdp-in"><div class="kdp-h"><img src="{{p.flag}}" alt="{{p.c}}"><b>{{p.n}}</b><sc-if value="{{p.tw}}" hint-placeholder-val="{{false}}"><a class="kdtw" href="{{p.tw}}" target="_blank" rel="noopener" title="Watch {{p.n}} on Twitch" aria-label="Watch {{p.n}} on Twitch" style="flex:none;display:inline-flex;align-items:center;justify-content:center;width:13px;height:13px;color:#8f7cc4;opacity:.75"><svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M4.3 3 3 6.4v13.1h4.6V22h2.6l2.5-2.5h3.7l5-5V3H4.3zm15.4 10.6-2.9 2.9h-4.6l-2.5 2.5v-2.5H5.8V4.7h13.9v8.9zM16.8 7.6h-1.7v5h1.7v-5zm-4.6 0h-1.7v5h1.7v-5z"/></svg></a></sc-if></div>
 <div class="kdp-b">{{p.tier}}</div>
 <div class="kdp-s"><span><b style="color:{{p.ac}}">{{p.a}}</b>avg place</span><span><b>{{p.gp}}</b>games</span><span><b>{{p.t4}}</b>top 4</span><span><b>{{p.tit}}</b>titles</span></div>
-<sc-if value="{{p.car}}" hint-placeholder-val="{{true}}"><div class="kdp-ct"><b>Avg place per set</b><span><i></i>career {{p.a}}</span></div>
+<sc-if value="{{p.car}}" hint-placeholder-val="{{true}}"><div class="kdp-ct"><b>Set AVP</b></div>
 <div class="kdp-ch" role="img" aria-label="{{p.alt}}"><sc-for list="{{grid}}" as="g" hint-placeholder-count="4"><span class="kdp-g" style="bottom:{{g.y}}"><em>{{g.v}}</em></span></sc-for><span class="kdp-av" style="bottom:{{p.y}}"></span>
 <div class="kdp-bs"><sc-for list="{{p.bars}}" as="b" hint-placeholder-count="9"><span title="{{b.t}}"><i style="height:{{b.h}};background:{{b.c}}"></i><b class="{{b.no}}">{{b.v}}</b></span></sc-for></div></div>
 <div class="kdp-x"><em>Set</em><sc-for list="{{p.bars}}" as="b" hint-placeholder-count="9"><span>{{b.s}}</span></sc-for></div></sc-if>
-<div class="kdp-f"><sc-if value="{{p.car}}" hint-placeholder-val="{{true}}"><span>Best finish<b>{{p.best2}}</b></span></sc-if><sc-if value="{{p.nocar}}" hint-placeholder-val="{{false}}"><span>History<b>First Tier 1 season</b></span></sc-if><span>K/DA Cup<b>{{p.cups}}</b></span></div></div></sc-for></div></div></sc-for></div>
+<div class="kdp-f"><sc-if value="{{p.nocar}}" hint-placeholder-val="{{false}}"><span>History<b>First Tier 1 season</b></span></sc-if><span>K/DA Cup<b>{{p.cups}}</b></span></div></div></sc-for></div></div></sc-for></div>
 <sc-for list="{{side}}" as="p" hint-placeholder-count="1"><aside class="kdp-side" aria-label="Player" style="--k:{{p.k}}"><div class="kdp-h"><img src="{{p.flag}}" alt="{{p.c}}"><b>{{p.n}}</b><sc-if value="{{p.tw}}" hint-placeholder-val="{{false}}"><a class="kdtw" href="{{p.tw}}" target="_blank" rel="noopener" title="Watch {{p.n}} on Twitch" aria-label="Watch {{p.n}} on Twitch" style="flex:none;display:inline-flex;align-items:center;justify-content:center;width:13px;height:13px;color:#8f7cc4;opacity:.75"><svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M4.3 3 3 6.4v13.1h4.6V22h2.6l2.5-2.5h3.7l5-5V3H4.3zm15.4 10.6-2.9 2.9h-4.6l-2.5 2.5v-2.5H5.8V4.7h13.9v8.9zM16.8 7.6h-1.7v5h1.7v-5zm-4.6 0h-1.7v5h1.7v-5z"/></svg></a></sc-if></div>
 <div class="kdp-b">{{p.tier}}</div>
 <div class="kdp-s"><span><b style="color:{{p.ac}}">{{p.a}}</b>avg place</span><span><b>{{p.gp}}</b>games</span><span><b>{{p.t4}}</b>top 4</span><span><b>{{p.tit}}</b>titles</span></div>
-<sc-if value="{{p.car}}" hint-placeholder-val="{{true}}"><div class="kdp-ct"><b>Avg place per set</b><span><i></i>career {{p.a}}</span></div>
+<sc-if value="{{p.car}}" hint-placeholder-val="{{true}}"><div class="kdp-ct"><b>Set AVP</b></div>
 <div class="kdp-ch" role="img" aria-label="{{p.alt}}"><sc-for list="{{grid}}" as="g" hint-placeholder-count="4"><span class="kdp-g" style="bottom:{{g.y}}"><em>{{g.v}}</em></span></sc-for><span class="kdp-av" style="bottom:{{p.y}}"></span>
 <div class="kdp-bs"><sc-for list="{{p.bars}}" as="b" hint-placeholder-count="9"><span title="{{b.t}}"><i style="height:{{b.h}};background:{{b.c}}"></i><b class="{{b.no}}">{{b.v}}</b></span></sc-for></div></div>
 <div class="kdp-x"><em>Set</em><sc-for list="{{p.bars}}" as="b" hint-placeholder-count="9"><span>{{b.s}}</span></sc-for></div></sc-if>
-<div class="kdp-f"><sc-if value="{{p.car}}" hint-placeholder-val="{{true}}"><span>Best finish<b>{{p.best2}}</b></span></sc-if><sc-if value="{{p.nocar}}" hint-placeholder-val="{{false}}"><span>History<b>First Tier 1 season</b></span></sc-if><span>K/DA Cup<b>{{p.cups}}</b></span></div></aside></sc-for>
+<div class="kdp-f"><sc-if value="{{p.nocar}}" hint-placeholder-val="{{false}}"><span>History<b>First Tier 1 season</b></span></sc-if><span>K/DA Cup<b>{{p.cups}}</b></span></div></aside></sc-for>
 </div>
 </section>
-<p style="margin:0;font-size:11.5px;color:#6d7566">Career: <a href="https://ganglystats.com/stats" style="color:#a9b59c">GanglyStats</a> (Tier 1 events: Tactician's Cups and Golden Spatula in Sets 11–14, TPC Cups from Set 15, Regional Finals, CN national events; plus the Tactician's Crown).</p>
+<p style="margin:0;font-size:11.5px;color:#8b947f"><span title="Career: GanglyStats (Tier 1 events: Tactician's Cups and Golden Spatula in Sets 11–14, TPC Cups from Set 15, Regional Finals, CN national events; plus the Tactician's Crown)." style="cursor:help"><span>Source</span> ⓘ</span></p>
 </div>
 </div>
 </template>
@@ -617,7 +617,7 @@ class Component extends DCLogic {
     const all = DATA.cards[reg].map(p => { const a = +p.a, id = !p.car || p.gp < 100 ? 'r' : a <= 4.15 ? 'e' : p.gp >= 300 ? 'v' : 'c';
       const bars = (p.sets || []).map((x, i) => { const v = +x.t.split(': ')[1], ok = v > 0; return { s: 11 + i, no: ok ? '' : 'no', v: ok ? v.toFixed(2) : '–', h: ok ? ht(v) : '0%', c: ok ? sc(v) : 'transparent', t: `Set ${11 + i}: ` + (ok ? v.toFixed(2) + ' avg place' : 'no Tier 1 games') }; });
       return { ...p, id, k: TIER[id][2], tier: TIER[id][0].replace(/s$/, ''), bars, y: p.car ? ht(a) : '0%', alt: bars.map(b => b.t).join(', '), v: id === 'v' ? p.gp + ' g' : p.a, vc: id === 'v' ? '#e9eedf' : p.ac,
-        cups: String(p.cup).split(' · ')[0], best2: String(p.best || '').replace(' · ', ', ') }; });
+        cups: String(p.cup).split(' · ')[0] }; });
     const val = p => p.id === 'v' ? -p.gp : p.car ? +p.a : 9;
     const order = ['e', 'v', 'c', 'r'].map(id => all.filter(p => p.id === id).sort((x, y) => val(x) - val(y)));
     const first = order.find(l => l.length)[0], cur = all.find(p => p.n === st.sel);
@@ -712,7 +712,7 @@ setInterval(()=>{if(!document.hidden)check()},TTL);setTimeout(check,800);})();
 .kdp-side{display:flex;flex-direction:column;min-height:480px;box-sizing:border-box;padding:18px;border-radius:12px;background:#0f130d;border:1px solid var(--k)}.kdp-side .kdp-ch{margin-top:12px}
 .kdp-h{display:flex;align-items:center;gap:10px}.kdp-h img{width:28px;height:20px;border-radius:3px;object-fit:cover}.kdp-h>b{font:700 25px/1.1 'Space Grotesk',Inter,sans-serif;color:#fff;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.kdp-h .kdtw{width:20px!important;height:20px!important;opacity:1!important}.kdp-h .kdtw svg{width:18px;height:18px}.kdp-b{margin-top:4px;font-weight:800;font-size:13.5px;color:var(--k)}
 .kdp-s{display:flex;justify-content:space-between;margin:16px 0 18px}.kdp-s span{display:flex;flex-direction:column;font-size:12px;color:#8b947f}.kdp-s b{font:700 22px/1.15 'Space Grotesk',Inter,sans-serif;color:#fff}
-.kdp-ct{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.kdp-ct>b{font-size:13.5px;color:#fff}.kdp-ct span{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#c9d2bf}.kdp-ct i{width:16px;border-top:2px dashed #e9eedf}
+.kdp-ct{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.kdp-ct>b{font-size:13.5px;color:#fff}
 .kdp-ch{position:relative;flex:1 1 170px;min-height:170px;margin-top:20px;padding-left:18px;border-bottom:1px solid #34402c}.kdp-g{position:absolute;left:18px;right:0;border-top:1px solid #1d2618}.kdp-g em{position:absolute;left:-18px;top:-8px;font:600 11px/16px Inter,sans-serif;color:#8b947f}.kdp-av{position:absolute;left:18px;right:0;border-top:2px dashed #e9eedf;z-index:2;opacity:.75}
 .kdp-bs{position:relative;height:100%;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px}.kdp-bs>span{position:relative;display:block}.kdp-bs i{position:absolute;left:0;right:0;bottom:0;border-radius:3px 3px 0 0}.kdp-bs b{position:absolute;left:-4px;right:-4px;bottom:5px;text-align:center;font:800 11.5px/14px Inter,sans-serif;letter-spacing:-.02em;color:#0b0d0a;z-index:3}.kdp-bs b.no{color:#6d7566}
 .kdp-x{position:relative;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px;padding:5px 0 0 18px;font-size:11.5px;font-weight:600;color:#a9b59c;text-align:center}.kdp-x em{position:absolute;left:-3px;font-style:normal;font-weight:500;color:#8b947f}
@@ -735,7 +735,7 @@ setInterval(()=>{if(!document.hidden)check()},TTL);setTimeout(check,800);})();
 <script>/* ⓘ texts open on tap (phones have no hover) */
 (()=>{let t;document.addEventListener('click',e=>{const h=e.target.closest('[title]'),on=h&&h.textContent.includes('ⓘ')&&matchMedia('(hover:none)').matches;
 if(!on){if(t)t.style.display='none';return;}if(!t){t=document.createElement('div');t.id='kdtt';document.body.appendChild(t);}
-t.textContent=h.title;t.style.display='block';const r=h.getBoundingClientRect();t.style.left=Math.max(12,Math.min(r.left,innerWidth-t.offsetWidth-12))+'px';t.style.top=r.bottom+6+'px';});
+t.textContent=h.title;t.style.display='block';const r=h.getBoundingClientRect();t.style.left=Math.max(12,Math.min(r.left,innerWidth-t.offsetWidth-12))+'px';t.style.top=(r.bottom+t.offsetHeight+10>innerHeight?r.top-t.offsetHeight-6:r.bottom+6)+'px';});
 addEventListener('scroll',()=>{if(t)t.style.display='none'},{passive:true});})();
 </script>
 <script>/* kdgtip: Tournament Meta Map bubble hover card */
