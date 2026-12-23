@@ -1908,7 +1908,10 @@ html.cpt #v-comps>.bar>.chip:not(.a21t):not(.helpb):not(.share),html.cpt #v-comp
 .lp-tabs{display:flex;flex-direction:column;gap:6px;padding:14px;border-right:1px solid #1f2a19;position:relative;z-index:2;background:#0d100b}
 .lp-tabs button{all:unset;box-sizing:border-box;cursor:pointer;position:relative;overflow:hidden;display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:11px;font:800 13px Inter,sans-serif;color:#a9b59c}
 .lp-tabs button:hover{color:#fff;background:#151b11}.lp-tabs button:focus-visible{outline:2px solid #fff}
-.lp-tabs button.on{color:#8fd14f}
+.lp-tabs button i{width:8px;height:8px;border-radius:50%;background:#3a4234;flex:none}
+.lp-tabs button.on{background:#1a2414;color:#fff;box-shadow:inset 0 0 0 1px #3f5a2c}.lp-tabs button.on i{background:#8fd14f;box-shadow:0 0 10px #8fd14f}
+.lp-tabs button u{position:absolute;left:0;bottom:0;height:2px;width:0;background:#8fd14f}.lp-tabs button.on u{animation:lpprog 20s linear forwards}.lp-feat.paused .lp-tabs button.on u{animation-play-state:paused}
+@keyframes lpprog{to{width:100%}}
 .lp-upd{margin-top:auto;font-size:10.5px;color:#5d6b52;font-weight:700;padding:4px 12px}
 .lp-fbs{position:relative;min-width:0}
 .lp-fb{position:absolute;inset:0;overflow:hidden;opacity:0;transition:opacity .6s ease;pointer-events:none}.lp-fb.on{opacity:1;pointer-events:auto}
@@ -1918,7 +1921,7 @@ html.cpt #v-comps>.bar>.chip:not(.a21t):not(.helpb):not(.share),html.cpt #v-comp
 .lp-in{position:absolute;inset:0;z-index:1;padding:18px 24px;display:flex;flex-direction:column;justify-content:space-between}
 .lp-in h2{margin:6px 0 0;font:700 40px/1 'Space Grotesk',Inter,sans-serif;letter-spacing:-.03em;color:#fff}.lp-in p{margin:8px 0 0;max-width:480px;color:#cfd8c4;font-size:13.5px;line-height:1.45}.lp-in p b{color:#fff}
 .lp-row{display:flex;align-items:center;gap:8px}
-.lp-pill{display:inline-flex;align-items:center;gap:5px;margin-right:8px;font-weight:800;font-size:12px;color:#cfd8c4}.lp-pill .ic{width:15px;height:15px}
+.lp-pill{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:7px;font-weight:900;font-size:11.5px;color:#120d0a;background:var(--t)}.lp-pill.d{background:rgba(255,255,255,.09);color:#fff}.lp-pill .ic{width:15px;height:15px}
 .lp-its{display:flex;gap:4px;margin-left:6px}.lp-its .ic{width:32px;height:32px;border-radius:6px}
 #cpt .lp-go{all:unset;box-sizing:border-box;cursor:pointer;margin-left:auto;padding:10px 16px;border-radius:11px;font:800 13px Inter,sans-serif;background:#8fd14f;color:#0b0d0a;width:auto!important;border:0!important}
 #cpt .lp-go:hover{background:#a6e264}#cpt .lp-go:focus-visible{outline:2px solid #fff;outline-offset:2px}
@@ -1946,8 +1949,8 @@ html.cpt #cpt .cpc.lp-it,.dx-row.cx-row,.dx-row[data-dxu]{background-image:linea
 .lp-tx{min-width:0;flex:1}.lp-tx b{font-size:13px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#f3efe0}.lp-star{font-style:normal;color:#f2cd5c;margin-right:3px}
 .lp-ln{display:flex;gap:3px;margin-top:5px;align-items:center}.lp-ln .ic{width:20px;height:20px;border-radius:5px}.lp-tr{margin-left:auto}.lp-tr .ic{width:18px;height:18px}
 .lp-none{color:#5d6b52;text-align:center;margin:8px 0}
-@media (prefers-reduced-motion:reduce){.lp-fb{transition:none}.lp-po{transition:none}}
-/*lpanim*/@keyframes lpKb{0%{transform:scale(1.04) translate3d(0,0,0)}100%{transform:scale(1.22) translate3d(-6%,3%,0)}}@keyframes lpBd{0%{transform:translate3d(0,0,0) scale(1)}100%{transform:translate3d(8%,-6%,0) scale(1.2)}}@keyframes lpUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}@keyframes lpSw{0%{transform:translateX(-60%) skewX(-18deg);opacity:0}25%{opacity:1}100%{transform:translateX(260%) skewX(-18deg);opacity:0}}@media (prefers-reduced-motion:no-preference){.lp-fb.on .lp-po{animation:lpKb 14s ease-in-out infinite alternate;will-change:transform}.lp-fb.on .lp-bl{animation:lpBd 11s ease-in-out infinite alternate}.lp-fb::before{content:'';position:absolute;top:0;bottom:0;right:0;width:45%;z-index:1;pointer-events:none;opacity:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.24),transparent)}.lp-fb.on::before{animation:lpSw 1.4s .3s ease-out both,lpSw 1.4s 8s ease-out both}.lp-fb.on .lp-kick,.lp-fb.on .lp-in h2,.lp-fb.on .lp-in p,.lp-fb.on .lp-row{animation:lpUp .7s cubic-bezier(.2,.7,.2,1) both}.lp-fb.on .lp-in h2{animation-delay:.07s}.lp-fb.on .lp-in p{animation-delay:.14s}.lp-fb.on .lp-row{animation-delay:.22s}}/*/lpanim*/
+/* The featured box animates for everyone, also with reduced motion on (David, 23 Dec) */
+/*lpanim*/@keyframes lpKb{0%{transform:scale(1.04) translate3d(0,0,0)}100%{transform:scale(1.22) translate3d(-6%,3%,0)}}@keyframes lpBd{0%{transform:translate3d(0,0,0) scale(1)}100%{transform:translate3d(8%,-6%,0) scale(1.2)}}@keyframes lpUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}@keyframes lpSw{0%{transform:translateX(-60%) skewX(-18deg);opacity:0}25%{opacity:1}100%{transform:translateX(260%) skewX(-18deg);opacity:0}}.lp-fb.on .lp-po{animation:lpKb 14s ease-in-out infinite alternate;will-change:transform}.lp-fb.on .lp-bl{animation:lpBd 11s ease-in-out infinite alternate}.lp-fb::before{content:'';position:absolute;top:0;bottom:0;right:0;width:45%;z-index:1;pointer-events:none;opacity:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.24),transparent)}.lp-fb.on::before{animation:lpSw 1.4s .3s ease-out both,lpSw 1.4s 8s ease-out both}.lp-fb.on .lp-kick,.lp-fb.on .lp-in h2,.lp-fb.on .lp-in p,.lp-fb.on .lp-row{animation:lpUp .7s cubic-bezier(.2,.7,.2,1) both}.lp-fb.on .lp-in h2{animation-delay:.07s}.lp-fb.on .lp-in p{animation-delay:.14s}.lp-fb.on .lp-row{animation-delay:.22s}/*/lpanim*/
 
 @media (max-width:1300px){#cpt .lp-top{grid-template-columns:minmax(0,1fr)}.lp-side{flex-direction:row}.lp-cols{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:759px){#cpt .lp-top{margin-top:0}.lp-side{display:none}
@@ -2433,16 +2436,16 @@ html.cpt #v-comps>.bar,html.cpt #v-comps>.a21{display:none!important}
 .lp-bl{inset:-40px;filter:blur(44px) saturate(1.15);opacity:.22;-webkit-mask-image:linear-gradient(90deg,transparent 35%,#000 80%);mask-image:linear-gradient(90deg,transparent 35%,#000 80%)}
 .lp-po{width:min(30%,270px);height:100%;aspect-ratio:auto;object-position:center 18%;-webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.18) 18%,rgba(0,0,0,.6) 38%,#000 62%);mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.18) 18%,rgba(0,0,0,.6) 38%,#000 62%)}
 .lp-fb::after{background:linear-gradient(90deg,#10140d 0,#10140d 34%,rgba(16,20,13,.86) 50%,rgba(16,20,13,.45) 68%,rgba(16,20,13,.12) 84%,transparent),linear-gradient(0deg,rgba(16,20,13,.55),transparent 45%)}
-.lp-hx{position:absolute;z-index:1;top:50%;left:530px;transform:translateY(-50%);display:flex;flex-direction:column;align-items:flex-start;pointer-events:auto}
+.lp-hx{position:absolute;z-index:1;top:50%;left:530px;translate:0 -60%;display:flex;flex-direction:column;align-items:flex-start;pointer-events:auto}
 .lp-hx::before{content:'';position:absolute;inset:-26px -34px;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--k) 22%,transparent),transparent);pointer-events:none}
+.lp-hx small{font:900 9.5px Inter,sans-serif;letter-spacing:.16em;color:#8a9a7c;text-transform:uppercase;margin:0 0 5px 2px}
 .lp-hxr{display:flex;gap:3px}.lp-hxr+.lp-hxr{margin:-8px 0 0 18.5px}
 .lp-hxc{position:relative;width:34px;height:39px;flex:none;background:var(--c);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);transition:transform .15s}
 .lp-hxc .ic{position:absolute;inset:2px;width:auto;height:auto;clip-path:inherit;border-radius:0}
 .lp-hxc:hover{transform:translateY(-2px)}
 .lp-fb.on .lp-hx{animation:lpUp .7s .18s cubic-bezier(.2,.7,.2,1) both}
-@media (prefers-reduced-motion:reduce){.lp-fb.on .lp-hx{animation:none}}
 @container (max-width:760px){.lp-hx{display:none}}
-@container (min-width:1150px){.lp-hx{flex-direction:row;flex-wrap:wrap}.lp-hxr{gap:5px}.lp-hxr+.lp-hxr{margin:0 0 0 5px}.lp-hxc{width:46px;height:53px}.lp-hxc .ic{inset:2.5px}.lp-hx::before{inset:-30px -40px}}
+@container (min-width:1150px){.lp-hx{flex-direction:row;flex-wrap:wrap;translate:0 -58%}.lp-hx small{flex-basis:100%}.lp-hxr{gap:5px}.lp-hxr+.lp-hxr{margin:0 0 0 5px}.lp-hxc{width:46px;height:53px}.lp-hxc .ic{inset:2.5px}.lp-hx::before{inset:-30px -40px}}
 @container (min-width:1400px){.lp-hxc{width:54px;height:62px}.lp-hxc .ic{inset:3px}.lp-hxr{gap:6px}.lp-hxr+.lp-hxr{margin-left:6px}}
 /*lphx-end*/
 /*tlcl*//* Meta tier list cleanup (David, 23 Dec): flat controls, no boxes in boxes, every fact once */
@@ -2467,7 +2470,7 @@ html.cpt #v-comps>.bar,html.cpt #v-comps>.a21{display:none!important}
 .xv.cx-xv{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}.cx-xv .xvin{--xz:1}.cx-xv .xvin>.xcol.cx-mu{zoom:1}.cx-xv .xvin>.xcol{padding:18px}.cx-xv .xbd{zoom:.82}}
 @media (min-width:1281px) and (max-width:1500px){.cx-xv .xbd{zoom:.94}}@media (min-width:1381px) and (max-width:1500px){.cx-xv .xbd{zoom:1.05}}
 @media (min-width:1301px) and (max-width:1560px){html.cpt #cpt .cpc.lp-it{gap:8px;padding:6px}#cpt .lp-it .lp-pt{width:38px;height:38px}#cpt .lp-tx b{font-size:12.5px;letter-spacing:-.01em}#cpt .lp-ln .lp-vb{padding:0 5px;gap:3px}}
-@container (min-width:761px) and (max-width:900px){.lp-hx{top:37%}}   /* laptop: the board stays clear of Open comp */
+@container (min-width:761px) and (max-width:900px){.lp-hx{top:42%}}   /* laptop: the board stays clear of Open comp */
 @media (min-width:1381px) and (max-width:1500px){html:not(.cdx):not(.cpt) #v-comps>.bar{padding-right:290px!important}html:not(.cdx):not(.cpt) #v-comps>.bar>.sqw{max-width:235px}}
 @media (min-width:1181px) and (max-width:1280px){#cxlist .cx-row .dx-rn b{font-size:14px!important;letter-spacing:-.01em}}
 /* Flex units sit left of Data Scan, just above the board */
@@ -3514,12 +3517,12 @@ function cptSide(){const P=(D.patches||[])[0]||{},ch=(P.sections||[]).flatMap(s=
     ${T&&top.length?`<a class="lp-bx" href="#ladder"><h3>Most played · share of boards<span>Ladder →</span></h3><div class="lp-shl">${top.map(([n,v])=>`<span title="${esc(n)}"><em style="background-image:url('${art(n)}')"></em>${(100*v[2]/T).toFixed(1)}%</span>`).join('')}</div></a>`:''}</div>`;}
 function cptStrip(){const F=cptFeat();if(!F.length)return '';if(cptSlide>=F.length)cptSlide=0;
   const sl=(f,k)=>{const c=D.comps[f.i],A=D.art&&D.art[c.c[0]],src=A?A.f:'';
-    return `<div class="lp-fb${k===cptSlide?' on':''}" data-k="${k}">${src?`<div class="lp-bl" style="background-image:url('${src}')"></div><img class="lp-po" src="${src}" alt="" loading="lazy">`:''}${/*lphx*/(c.un||[]).length?(()=>{const U=c.un.slice(0,8),h=Math.ceil(U.length/2),cell=u=>`<span class="lp-hxc" style="--c:${CC[u[2]]||'#888'}"><span class="ic" data-tip="${esc(u[0])}" style="${pos(u[1])}"></span></span>`;return `<div class="lp-hx" style="--k:${CC[(c.c||[])[2]]||'#8fd14f'}"><div class="lp-hxr">${U.slice(0,h).map(cell).join('')}</div><div class="lp-hxr">${U.slice(h).map(cell).join('')}</div></div>`;})():''}
+    return `<div class="lp-fb${k===cptSlide?' on':''}" data-k="${k}">${src?`<div class="lp-bl" style="background-image:url('${src}')"></div><img class="lp-po" src="${src}" alt="" loading="lazy">`:''}${/*lphx*/(c.un||[]).length?(()=>{const U=c.un.slice(0,8),h=Math.ceil(U.length/2),cell=u=>`<span class="lp-hxc" style="--c:${CC[u[2]]||'#888'}"><span class="ic" data-tip="${esc(u[0])}" style="${pos(u[1])}"></span></span>`;return `<div class="lp-hx" style="--k:${CC[(c.c||[])[2]]||'#8fd14f'}"><small>Core board</small><div class="lp-hxr">${U.slice(0,h).map(cell).join('')}</div><div class="lp-hxr">${U.slice(h).map(cell).join('')}</div></div>`;})():''}
       <div class="lp-in"><div><h2>${esc(c.n)}</h2><p>${f.why}</p></div>
-      <div class="lp-row"><span class="lp-pill">${esc(c.t)} TIER</span><span class="lp-pill d">${esc(c.l)}</span>${c.tr?`<span class="lp-pill d"><span class="ic" style="${pos(c.tr[1])}"></span>${esc(c.tr[0])}</span>`:''}
+      <div class="lp-row"><span class="lp-pill" style="--t:${TB[c.t]||'#888'}">${esc(c.t)} TIER</span><span class="lp-pill d">${esc(c.l)}</span>${c.tr?`<span class="lp-pill d"><span class="ic" style="${pos(c.tr[1])}"></span>${esc(c.tr[0])}</span>`:''}
       <span class="lp-its">${(c.core||[]).filter(Boolean).slice(0,3).map(x=>`<span class="ic" data-tip="${esc(x[0])}|${esc(x[1])}" style="${pos(x[2])}"></span>`).join('')}</span>
       <button type="button" class="lp-go cpc" data-u="${f.i}">Open comp →</button></div></div></div>`;};
-  return `<div class="lp-top"><div class="lp-feat" id="lpfeat"><div class="lp-tabs" role="tablist">${F.map((f,k)=>`<button type="button" role="tab" aria-selected="${k===cptSlide}" class="${k===cptSlide?'on':''}" data-lpk="${k}">${esc(f.k)}</button>`).join('')}</div><div class="lp-fbs">${F.map(sl).join('')}</div></div>${cptSide()}</div>`;}
+  return `<div class="lp-top"><div class="lp-feat" id="lpfeat"><div class="lp-tabs" role="tablist">${F.map((f,k)=>`<button type="button" role="tab" aria-selected="${k===cptSlide}" class="${k===cptSlide?'on':''}" data-lpk="${k}"><i></i>${esc(f.k)}<u></u></button>`).join('')}</div><div class="lp-fbs">${F.map(sl).join('')}</div></div>${cptSide()}</div>`;}
 function cptGo(k){const f=document.getElementById('lpfeat');if(!f)return;const T=[...f.querySelectorAll('[data-lpk]')],S=[...f.querySelectorAll('.lp-fb')];if(!S.length)return;cptSlide=(k+S.length)%S.length;
   T.forEach((b,i)=>{const on=i===cptSlide;b.classList.toggle('on',on);b.setAttribute('aria-selected',String(on));});S.forEach((s,i)=>s.classList.toggle('on',i===cptSlide));}
 function cptCycle(){clearInterval(cptTimer);cptTimer=setInterval(()=>{const f=document.getElementById('lpfeat');if(!f||!cptOn||document.hidden||f.classList.contains('paused')||HB()!=='comps')return;cptGo(cptSlide+1);},20000);}
