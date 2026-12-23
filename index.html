@@ -1759,14 +1759,13 @@ html.cdx #v-comps>.zoom{display:none}
 .fsw-s{position:absolute;left:50%;top:-8px;transform:translateX(-50%);white-space:nowrap;font-size:13px;line-height:1;color:#ffd24a;text-shadow:0 0 2px #000,0 0 2px #000,0 1px 2px #000}.fsw-m .fsw-s{font-size:10px;top:-6px}
 /*bdv1-end*/
 /*scnr*/   /* item scanner (David, 23 Dec): night vision on the board + each item's number from the slam finder; html.scn = on, scn-go = the sweep is running */
-.xi .sc,.sc-lg,.bv .bv-xr{display:none}
+.xi .sc,.bv .bv-xr{display:none}
 .xcol h4.sc-h,.xms h4.sc-h{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
 .sc-b{display:none}.cx-xv .xbcol .bv{margin-top:40px}.xmboard .xmbw{padding-top:44px}   /* top right, just above the board (David, 23 Dec) */
 :is(.xbcol,.xmboard) .sc-b{all:unset;box-sizing:border-box;cursor:pointer;position:absolute;right:8px;bottom:calc(100% + 5px);display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 10px 0 7px;border:1px solid #3a4a32;border-radius:9px;background:#141813;color:#cfe3bd;font:700 10.5px/1 Inter,sans-serif;white-space:nowrap}
 :is(.xbcol,.xmboard) .bv .sc-b svg{display:block;width:15px;height:15px;flex:none;color:#8fd14f}.sc-b:hover{background:#1c2616;border-color:#8fd14f}.sc-b:focus-visible{outline:2px solid #f2c230;outline-offset:2px}
 @media (max-width:1100px){:is(.xbcol,.xmboard) .sc-b{height:33px;font-size:13.5px}}
 .scn :is(.xbcol,.xmboard) .sc-b{background:#8fd14f;border-color:#8fd14f;color:#0b0d0a}.scn :is(.xbcol,.xmboard) .bv .sc-b svg{color:#0b0d0a}
-.scn .sc-lg{display:block;font:500 12.5px/1.35 Inter,sans-serif;letter-spacing:0;text-transform:none;color:#a3ab97}.sc-lg b{font-weight:800}.sc-lg .up{color:#8fd14f}.sc-lg .dn{color:#f0705a}
 .scn :is(.xbcol,.xmboard) .bv-i{gap:0;padding:1px;align-items:flex-start;background:#080a07;box-shadow:0 0 0 1px #8fd14f88,0 2px 5px #000}
 .scn :is(.xbcol,.xmboard) .bv-i .xi{width:18px;height:auto;overflow:visible}.scn :is(.xbcol,.xmboard) .bv-i .xi .ic{width:17px;height:17px;left:.5px}
 .scn :is(.xbcol,.xmboard,.xkt) .xi .sc{display:block;font:800 7.4px/10px Inter,sans-serif;font-style:normal;text-align:center;letter-spacing:-.03em;white-space:nowrap;font-variant-numeric:tabular-nums;color:#a3ab97}
@@ -1779,7 +1778,7 @@ html.cdx #v-comps>.zoom{display:none}
 .scn-go :is(.xbcol,.xmboard) .bv-i{animation:scPop .22s ease-out calc(var(--y)*.8s) both}
 .scn-go .xkt .xi.alt{animation:scPop .22s ease-out calc(.65s + var(--n)*.04s) both}
 @keyframes scNv{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}@keyframes scLn{from{top:0;opacity:1}92%{opacity:1}to{top:100%;opacity:0}}@keyframes scPop{from{opacity:0}to{opacity:1}}
-.xmboard h4 .sc-lg{display:none!important}.scn .xmboard p.sc-lg{margin:10px 0 0;text-align:center}.xmboard h4+.xmbw{margin-top:-34px}
+.xmboard h4+.xmbw{margin-top:-34px}
 /* phones: smaller key units, so the board starts on the first screen (David, 23 Dec) */
 #xvm .xk{margin-bottom:7px;gap:9px}#xvm .xkp{width:42px!important;height:42px!important;border-width:2px!important}#xvm .xkp .ic{width:38px!important;height:38px!important}#xvm .xkn b{font-size:14px}#xvm .xkt .xis{margin-top:3px;padding-bottom:0}
 html:not(.scn) #xvm .xkt .xi:not(.alt),html:not(.scn) #xvm .xkt .xi:not(.alt) .ic{width:24px;height:24px}#xvm .xms:has(>.xk){padding:10px 0 6px}#xvm .xms:has(>.xk) h4{margin-bottom:7px!important}
@@ -4677,8 +4676,7 @@ const scX=(h,c,u,x,num,k)=>{if(!x||!u)return h;const s=scV(c,u[0],x[0]),v=s&&Mat
 const scLine=(cu,n)=>{const [cn,un]=cu.split('|'),c=D.comps.find(x=>x.n===cn),z=c&&D.cit[cn]&&D.cit[cn].u[un];return sfTxt(scV(c,un,n),un,z&&z[2],/ Emblem$/.test(n),c&&D.cit[cn]&&D.cit[cn].h);};
 const scHas=(c,X)=>[X,...(X.vb||[])].some(v=>v.b.some(b=>b.u&&(b.i||[]).some(x=>x&&scV(c,b.u[0],x[0]))));
 const SCB=()=>`<button type="button" class="sc-b" data-scan aria-pressed="${scOn}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3M3 12h18"/></svg><span>Data Scan</span></button>`;
-const SCLG=c=>`<b class="up">▲</b> <span>better</span>, <b class="dn">▼</b> <span>worse</span> ${D.cit[c.n].h?`<span>than the unit's average with 3 items in any comp.</span> <span>The hero: no tank items.</span>`:`<span>than the unit's average in this comp.</span>`} <span>Grey = too close to call.</span>`;
-const scH=(c,X)=>scHas(c,X)?`<h4 class="sc-h"><span>Board</span><span class="sc-lg">${SCLG(c)}</span></h4>`:'<h4>Board</h4>';
+const scH=(c,X)=>scHas(c,X)?'<h4 class="sc-h"><span>Board</span></h4>':'<h4>Board</h4>';
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-scan]');if(!b)return;e.stopPropagation();hide();scOn=!scOn;const H=document.documentElement,y=b.getBoundingClientRect().top;
   H.classList.toggle('scn',scOn);H.classList.toggle('scn-go',scOn);clearTimeout(scT);if(scOn)scT=setTimeout(()=>H.classList.remove('scn-go'),1500);
   document.querySelectorAll('[data-scan]').forEach(x=>x.setAttribute('aria-pressed',String(scOn)));
@@ -4792,7 +4790,7 @@ const openXVM=i=>{if(!(D.xv&&D.xv[i]))return openCXM(i);hide();let m=document.ge
   const mub=g('.mub');if(mub)mub.remove();
   const h4a=[...augc.querySelectorAll(':scope>h4')];
   const kh=keys.querySelector('h4'),em=[...keys.querySelectorAll('.emt-r')],al=keys.querySelector('.xall');[...em,al].forEach(e=>e&&e.remove());wrap.appendChild(sec(take(keys,kh,null)));
-  const bs=document.createElement('section');bs.className='xms xmboard';bs.innerHTML=scH(c,X)+xbTabs(i,c,X);const bw=document.createElement('div');bw.className='xmbw';bw.appendChild(board);bs.appendChild(bw);if(board.querySelector('.sc-b'))bw.insertAdjacentHTML('afterend',`<p class="sc-lg">${SCLG(c)}</p>`);const trs=g('.xtrs');if(trs)bs.appendChild(trs);wrap.appendChild(bs);
+  const bs=document.createElement('section');bs.className='xms xmboard';bs.innerHTML=scH(c,X)+xbTabs(i,c,X);const bw=document.createElement('div');bw.className='xmbw';bw.appendChild(board);bs.appendChild(bw);const trs=g('.xtrs');if(trs)bs.appendChild(trs);wrap.appendChild(bs);
   if(fxb)wrap.appendChild(sec([...fxb.children]));if(al)wrap.lastChild.appendChild(al);
   if(X.w)wrap.appendChild(sec(take(varc,vh[0],vh[1]||null)));
   h4a.forEach((hh,k)=>wrap.appendChild(sec(take(augc,hh,h4a[k+1]||null))));
