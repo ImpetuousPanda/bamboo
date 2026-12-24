@@ -22,7 +22,7 @@ const menu=()=>{const h=document.getElementById('lgs');if(!h)return;h.innerHTML=
   b.onclick=e=>{e.stopPropagation();op(m.hidden)};m.onclick=e=>{const l=e.target.dataset.l;if(l&&l!==L)set(l);else op(false)};
   document.addEventListener('click',e=>{if(!h.contains(e.target))op(false)});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden){op(false);b.focus()}});addEventListener('scroll',()=>op(false),{passive:true});
   /* desktop: beside the Feedback pill (i18n.css, .lgfl); phones: in the header */
-  const w=matchMedia('(min-width:760px)'),home=document.createComment('lgs');h.before(home);
+  const w=matchMedia('(min-width:760px) and (min-height:521px),(min-width:1001px)'),home=document.createComment('lgs');h.before(home);
   const place=()=>{op(false);h.classList.toggle('lgfl',w.matches);if(w.matches)document.body.append(h);else home.after(h)};place();w.addEventListener('change',place)};
 /* header tabs that don't fit get tighter (classes lgf1 to lgf5) */
 const fit=()=>{const b=document.querySelector('.brand'),h=b&&b.querySelector('header.top');if(!h||!document.getElementById('lgs'))return;for(let i=1;i<6;i++)b.classList.remove('lgf'+i);if(innerWidth<961)return;
