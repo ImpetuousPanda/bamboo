@@ -3917,9 +3917,10 @@ document.querySelectorAll('.vmode button[data-vm]').forEach(b=>b.addEventListene
     // no expanded view: jump to its row in the full list
     cptSet(false,false);requestAnimationFrame(()=>{const r=tbl.querySelector(`.row[data-i="${i}"]`);if(r){const top=r.getBoundingClientRect().top+scrollY-110;scrollTo({top,behavior:'instant'});pinI=String(i);apply();}});};
   vbOpen=i=>open({dataset:{u:i}});
+  const tabOf=card=>{const k=q?(cxGroups()[+card.dataset.u]||[]).find(k=>NZ(D.comps[k].n)===NZ(q)):null;return k==null||k===+card.dataset.u?card:{dataset:{u:k}};};   // the full name of a tab opens that tab
   box.addEventListener('pointerdown',e=>{lastPT=e.pointerType;},true);
-  box.addEventListener('click',e=>{const card=e.target.closest('.cpc');if(card){e.stopPropagation();open(card);}});   // stop: the page's click-outside handler would close the view we just opened
-  box.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('cpc')){e.preventDefault();open(e.target);}});
+  box.addEventListener('click',e=>{const card=e.target.closest('.cpc');if(card){e.stopPropagation();open(tabOf(card));}});   // stop: the page's click-outside handler would close the view we just opened
+  box.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('cpc')){e.preventDefault();open(tabOf(e.target));}});
   box.addEventListener('pointerover',e=>{if(e.pointerType==='touch')return;const el=e.target.closest('[data-tip]');if(el){show(el);return;}const ad=e.target.closest('.lp-au');if(ad){if(cur!==ad)cptArtShow(ad);return;}
     /*nohv*/});
   box.addEventListener('pointerout',e=>{const el=e.target.closest('[data-tip],.lp-au,.cpc');if(el&&!el.contains(e.relatedTarget))hide();});})();
@@ -4847,6 +4848,8 @@ const apply=()=>{setTimeout(()=>redrawHL(),0);let n=0;D.comps.forEach((c,i)=>{
   document.querySelectorAll(`.carry[data-it="${i}"]`).forEach(el=>el.classList.toggle('hit',ok&&bhit(i,'main')));
   document.querySelectorAll(`.key[data-it="${i}"]`).forEach(el=>el.classList.toggle('hit',ok&&bhit(i,el.dataset.k)));
   vis[i]=ok;document.querySelectorAll(`.row[data-i="${i}"]`).forEach(r=>r.classList.toggle('gone',!ok));});
+  // a comp that is a tab of another has no card or row of its own: its name finds the parent (tabq)
+  if(q)Object.entries(cxGroups()).forEach(([k,g])=>{k=+k;const p=g[0],c=D.comps[p];if(k!==p&&!vis[p]&&NZ(D.comps[k].n).includes(NZ(q))&&(!tf.size||tf.has(c.t))&&(!favOnly||favs.has(c.n))){vis[p]=true;n++;document.querySelectorAll(`.row[data-i="${p}"]`).forEach(r=>r.classList.remove('gone'));}});
   // collapse: hide empty tier groups, shrink each tier block to its visible rows
   groups.forEach(([t,g],gi)=>{const k=g.filter(([c,i])=>vis[i]).length;
     document.querySelectorAll(`[data-g="${gi}"]`).forEach(el=>el.classList.toggle('gone',!k));
