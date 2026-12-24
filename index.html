@@ -2562,7 +2562,7 @@ html.cpt #v-comps>.bar,html.cpt #v-comps>.a21{display:none!important}
 #ltv .tf-fan{--c:min(76px,25cqw);flex:none;display:flex;justify-content:center;height:calc(var(--c)*1.62);padding-top:8px}#ltv .tf-t.sp .tf-fan{--c:min(66px,25cqw)}#ltv .tf-fan.many{--c:min(60px,24cqw)!important;height:calc(var(--c)*1.78)}
 #ltv .tf-fan>span{position:relative;z-index:1;margin:0 calc(var(--c)*-.22);transform-origin:50% 100%;transform:translateY(calc(var(--i)*var(--i)*var(--c)*.042)) rotate(calc(var(--i)*7deg))}
 #ltv .tf-fan.many>span{margin:0 calc(var(--c)*-.33);transform:translateY(calc(var(--i)*var(--i)*var(--c)*.024)) rotate(calc(var(--i)*5deg))}
-#ltv .tf-fan>span:has(.no){z-index:0}#ltv .tf-fan>span:has(:hover),#ltv .tf-fan>span:has(:focus-visible){z-index:2}
+#ltv .tf-fan>span:has(.no){z-index:0}#ltv .tf-fan>span:has([data-tip]:hover),#ltv .tf-fan>span:has([data-tip]:focus-visible){z-index:2}   /* blank cards stay behind the units */
 #ltv .tf-c{display:block;box-sizing:border-box;width:var(--c);height:calc(var(--c)*1.32);border:2px solid var(--k);border-radius:calc(var(--c)*.1);background:#12160f center 20%/auto 118%;box-shadow:0 2px 6px #0009;outline:0}#ltv .tf-c.no{border:2px dashed #2c3626;background:none;box-shadow:none}
 #ltv .tf-c[data-tip],#ltv .tf-r[data-tip]{cursor:help}#ltv .tf-c[data-tip]:hover,#ltv .tf-c[data-tip]:focus-visible{border-color:#fff}
 #ltv .tf-r{position:relative;display:block;flex:none;width:44px;height:44px;border-radius:8px}#ltv .tf-r .li{width:44px;height:44px;border-radius:8px}#ltv .tf-r[data-tip]:hover,#ltv .tf-r[data-tip]:focus-visible{outline:2px solid #fff;outline-offset:1px}
