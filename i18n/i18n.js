@@ -36,7 +36,7 @@ document.readyState==='loading'?document.addEventListener('DOMContentLoaded',sta
 if(!I.on)return;
 document.documentElement.lang=L;
 /* parts that stay as they are: the top menu tabs (NAV: desktop tabs, phone icon bar and its page title; David, 23 Dec 2026), his own writing (When to play, tips), comp names, credits, Riot's legal line */
-const NAV='.brand .ban,.brand .side4>a,.brand .uib,.brand .calb,.ladm,.calm,.prl,.prt',SKIP=NAV+',script,style,noscript,[data-noi18n],.xgp,.qvw,.xnote,.nmw>.nm,.lp-tx>b,.dyk .t,.tpx,.dx-tip span+span,.wm,.sf-legal';
+const NAV='.brand .ban,.brand .side4>a,.brand .uib,.brand .calb,.ladm,.calm,.prl,.prt',SKIP=NAV+',.cll dt,script,style,noscript,[data-noi18n],.xgp,.qvw,.xnote,.nmw>.nm,.lp-tx>b,.dyk .t,.tpx,.dx-tip span+span,.wm,.sf-legal';
 const low=s=>s.toLowerCase().replace(/[’]/g,"'"),NL={},PL={},RX=[],cache=new Map();
 for(const k in P.n)NL[low(k)]=P.n[k];
 const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
