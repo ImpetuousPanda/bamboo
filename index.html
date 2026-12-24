@@ -43,12 +43,12 @@ html{scrollbar-gutter:stable}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
 main.band{max-width:2000px;margin:0 auto;box-sizing:border-box}
-/* wide monitors: climbing bamboo in the empty side gutters, never behind the data */
+/* wide monitors: the night pond (arching bamboo, still water) in the empty side gutters, never behind the data */
 @media (min-width:2200px){
-  body::before,body::after{content:"";position:fixed;top:0;bottom:0;width:150px;background:url(bamboo-side.svg?v=2) left bottom/contain no-repeat;pointer-events:none;z-index:0;opacity:.6}
+  body::before,body::after{content:"";position:fixed;top:0;bottom:0;width:240px;background:url(bamboo-left.webp) left bottom/240px 1440px no-repeat;pointer-events:none;z-index:0;opacity:.75}
   body::before{left:0}
-  body::after{right:0;transform:scaleX(-1)}
-  main.band{position:relative;z-index:1;max-width:min(calc(100vw - 340px),2500px)}   /* table spreads into the space, bamboo keeps a 130px strip + gap */
+  body::after{right:0;transform:scaleX(-1);background-image:url(bamboo-right.webp)}
+  main.band{position:relative;z-index:1;max-width:min(calc(100vw - 340px),2500px)}   /* table spreads into the space, bamboo keeps its strip + gap */
 }   /* very wide monitors: keep everything in one centred block (comp table is ~1840px at 100%) */
 .band{padding:clamp(16px,3vw,32px) max(3vw,12px)}
 header.top{padding:0;border:0;background:none;display:flex;flex-wrap:wrap;gap:12px 14px;align-items:center;justify-content:space-between}
