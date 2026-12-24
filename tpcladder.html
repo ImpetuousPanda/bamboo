@@ -259,6 +259,22 @@ html:not([lang=en]) .dr{grid-template-columns:minmax(80px,auto) minmax(0,1fr) 12
 .ps small{font-size:12px;color:var(--mut)}
 @container (max-width:1060px){.bz{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch}.bz>.lcol,.bz>.rail,.bz .ig{display:contents}.rail>section{border:1px solid var(--ln)!important;border-radius:16px;background:var(--p1);order:3;padding:18px 20px}.rail>section:nth-child(-n+2){order:1}.lcol>.pn{order:2;grid-column:1/-1}.ig>.pn{order:4}.rail>section:nth-child(n+5){order:5}.rail>section:nth-child(5):last-child{grid-column:1/-1}}
 @container (max-width:720px){.bz{grid-template-columns:minmax(0,1fr)}.tall{grid-row:auto}.wd{grid-column:auto}.rail>section{padding:16px 14px}}
+/*rv1*/
+.bdx{align-items:center}.ct .bx .un{width:var(--u);flex:0 1 auto}.ct .bx .un:has(.is){width:var(--ub)}.bdx .un .is{bottom:-6px}.bdx .un .is .it{width:33.4%;height:auto;aspect-ratio:1;border-radius:3px}
+.ct{--ub:56px}
+@container (max-width:1068px){.ct{--ub:50px;--u:30px}}
+@container (max-width:880px){.ct{--ub:46px;--u:27px}}
+@container (min-width:739px) and (max-width:880px){.ct{--ub:44px!important;--u:28px!important;--gp:10px;--cg:minmax(140px,1fr) 334px 52px 46px 46px 42px!important}}
+.ct .r{padding-top:5px;padding-bottom:5px}.fx3>div{grid-template-columns:minmax(0,1fr) auto 94px}
+@container (max-width:738px){.ct{--ub:44px;--u:24px;--cg:minmax(126px,1fr) 308px 46px 44px 42px}}
+@container (max-width:608px){.ctw .ct{--ub:44px;--u:27px}}
+.bus{align-items:flex-end}.bu .st{color:#99a18e}.bu .st.s3{color:#f2c230}.bus{flex-wrap:nowrap;gap:3px}.bu{width:auto;flex:0 1 36px;min-width:0}.bu:has(.bi>*){flex-basis:54px}.bu img,.bu .ph{width:100%;height:auto;aspect-ratio:1}.bu .bi{width:100%;height:auto;min-height:11px;gap:0;justify-content:center}.bu .bi span{width:33.3%;height:auto;aspect-ratio:1;border-radius:3px}
+.sty span{color:var(--ink)}
+.rv button{grid-template-columns:20px minmax(0,1fr) minmax(40px,84px) 42px}
+@container (max-width:1060px){.rail>section.s-res{order:1;grid-area:1/1}.rail>section.s-rec{order:1;grid-area:2/1}.rail>section.s-play{order:1;grid-area:1/2/3/3}.rail>section.s-peak{order:4;grid-column:1/-1}.rail>section.s-pl,.rail>section.s-lp{order:3}.ig>.pn{order:5}.hx>.in{gap:14px 16px;padding:16px 18px;flex-wrap:nowrap}.hx .rt{gap:14px 16px;flex-wrap:nowrap}.id h2{font-size:26px}.lk{gap:5px;flex-wrap:nowrap}.lk a{width:32px;height:32px}.rkb .re{width:52px;height:42px}.rkb b{font-size:21px}}
+@container (max-width:720px){.rail>section[class]{grid-area:auto}.rail>section.s-play,.rail>section.s-peak{order:6}.hx>.in{flex-wrap:wrap}.lk a{width:36px;height:36px}}
+@media(min-width:1101px) and (max-width:1799px){.rb{padding:12px 18px;gap:14px 18px;flex-wrap:nowrap}.rb h1{font-size:20px}.rb .fa{flex-wrap:nowrap}.sg2 button{padding:6px 10px}.fa b{font-size:19px}.fa .rks{gap:10px}.fa img.e{width:28px;height:28px}.fa>div:last-child .un{width:30px}}
+#tapt{position:absolute;z-index:90;max-width:min(300px,calc(100vw - 16px));padding:9px 12px;border-radius:10px;background:#151a11;border:1px solid #3a4430;color:#e9eedf;font:500 13px/1.45 Inter,sans-serif;pointer-events:none}
 </style>
 </head>
 <body>
@@ -354,11 +370,12 @@ function band(){
 }
 /* header pieces */
 const top1=p=>{const z=p[scope]&&p[scope].g?p[scope]:p.S;return z&&z.carries&&z.carries[0]?z.carries[0][2]:''};
-const idb=p=>`<div class="id"><h2>${flag(p)}<span>${esc(p.n)}</span></h2><p>${p.rid?`<span><b>${esc(p.rid)}</b> ${esc(p.srv.toUpperCase())}</span>`:''}${p.team?`<span>${esc(p.team)}</span>`:''}</p></div>`;
-const rkb=p=>p.rank?`<div class="rkb">${emb(p.rank,'re')}<div><b style="color:${rcol(p.rank)}">${esc(lpS(p.rank))}</b><small>${p.srank?`<span>#${p.srank.toLocaleString()} on ${esc(p.srv.toUpperCase())}</span>`:''}<span>Peak ${esc(lpS(p.peak))}</span></small></div></div>`:'';
+const srv=p=>({euw1:'EUW',eun1:'EUNE',na1:'NA',kr:'KR',vn2:'VN',tw2:'TW',jp1:'JP',oc1:'OCE',sg2:'SEA',br1:'BR',tr1:'TR',ru:'RU'}[p.srv]||esc(p.srv.toUpperCase()));   // the names One-tricks uses
+const idb=p=>`<div class="id"><h2>${flag(p)}<span>${esc(p.n)}</span></h2><p>${p.rid?`<span><b>${esc(p.rid)}</b> ${srv(p)}</span>`:''}${p.team?`<span>${esc(p.team)}</span>`:''}</p></div>`;
+const rkb=p=>p.rank?`<div class="rkb">${emb(p.rank,'re')}<div><b style="color:${rcol(p.rank)}">${esc(lpS(p.rank))}</b><small>${p.srank?`<span>#${p.srank.toLocaleString()} on ${srv(p)}</span>`:''}${((DEEP[p.n]||{}).ps||[]).length>1?'':`<span>Peak ${esc(lpS(p.peak))}</span>`}</small></div></div>`:'';
 const lkb=p=>`<div class="lk">${links(p)}</div>`;
 const hero=p=>`<div class="hx solo">${top1(p)?`<div class="bl" style="background-image:url(art160/${top1(p)}.webp)"></div>`:''}<div class="sh"></div><div class="in">${idb(p)}${lkb(p)}<div class="mla rt">${rkb(p)}${p.S&&p.S.g?scopeB():''}</div></div></div>`;
-const nums=z=>{const A=mean(pro().map(x=>x[scope].a));return z?`<div class="nb"><div class="bigx" title="All TPC pros: ${A.toFixed(2)}"><b style="color:${avc(z.a)}">${z.a.toFixed(2)}</b><small>Avg place</small></div><div><b>${z.t4}%</b><small>Top 4</small></div><div><b>${z.w}%</b><small>Win</small></div><div><b>${z.g}</b><small>Games</small></div></div>`:'<div class="nb"><small>No games on this patch yet</small></div>'};
+const nums=z=>{const A=mean(pro().map(x=>x[scope].a));return z?`<div class="nb"><div class="bigx" title="All TPC pros: ${A.toFixed(2)}"><b style="color:${avc(z.a)}">${z.a.toFixed(2)}</b><small>Avg place</small></div><div><b>${z.t4}%</b><small>Top 4</small></div><div><b>${Math.round(z.w)}%</b><small>Win</small></div><div><b>${z.g}</b><small>Games</small></div></div>`:'<div class="nb"><small>No games on this patch yet</small></div>'};
 /* recent 20 */
 const tipG=(p,i)=>((DEEP[p.n]||{}).last||[])[i]||'no known comp';
 const r20h=p=>`<div class="hr"><h3>Recent ${p.last.length}</h3>${p.lp20?`<small title="LP change over the last ${p.lp20[1]} ranked games"><b style="color:${p.lp20[0]>=0?'#9be15d':'#ff9b8a'}">${p.lp20[0]>=0?'+':'−'}${Math.abs(p.lp20[0])} LP</b></small>`:''}</div>`;
@@ -376,13 +393,13 @@ const PR=()=>PRO[scope];
 const pbars=p=>{const d=xs(p).d,a=PR().d,m=Math.max(...d,...a);return `<div class="hb pb">${d.map((n,i)=>`<div title="${ORD(i+1)}: ${n}% of games. TPC average ${a[i]}%"><small>${i+1}</small><span class="trk"><i style="width:${100*n/m}%;background:${PCX[i+1]}"></i><u style="left:${100*a[i]/m}%"></u></span><b>${Math.round(n)}%</b></div>`).join('')}</div>`};
 const drive=p=>{if(xs(p).g<30)return '<div class="empty">Too few games to compare</div>';const [b,c,q]=xs(p).dr,a=xs(p).a,row=(t,d,tip)=>`<div class="dr" title="${tip}"><span>${t}</span><span class="dv"><i style="${d<0?'right':'left'}:50%;width:${Math.min(50,Math.abs(d)*100)}%;background:${d<0?'#7fbf4a':'#e0705f'}"></i></span><b style="color:${dcol(d,.03)}">${bw(d)}</b></div>`;
   return `<div class="dr e"><span>TPC average</span><span></span><b>${b.toFixed(2)}</b></div>${row('Comp picks',c,'How well the comps they pick do for the other pros')}${row('Playing them',q,'Their results against the other pros on the same comps and patch')}<div class="dr e"><span data-noi18n>${esc(p.n)}</span><span></span><b class="bg" style="color:${avc(a)}">${a.toFixed(2)}</b></div>`};
-const h2h=p=>{const [g,w,l,R]=xs(p).h2;if(!g)return '<div class="empty">No games with other TPC pros yet</div>';return `<div class="hv"><div><b>${g}</b><small>${g===1?'game':'games'} with other pros</small></div><div title="Every other pro in the lobby counts once"><b>${Math.round(100*w/(w+l))}%</b><small>finished ahead of them</small></div></div><div class="rv">${R.map(([n,iso,r,a,b])=>`<button data-go="${esc(n)}" data-gr="${r}" title="Finished ahead ${a} times, behind ${b} times"><img class="fl" src="flags/${iso}.svg" alt=""><span data-noi18n>${esc(n)}</span><span class="wl"><i style="flex:${a}"></i><i style="flex:${b}"></i></span><b>${a}–${b}</b></button>`).join('')}</div>`};
+const h2h=p=>{const [g,w,l,R]=xs(p).h2;if(!g)return '<div class="empty">No games with other TPC pros yet</div>';return `<div class="hv"><div><b>${g}</b><small>${g===1?'game':'games'} together</small></div><div title="Every other pro in the lobby counts once"><b>${Math.round(100*w/(w+l))}%</b><small>finished ahead</small></div></div><div class="rv">${R.map(([n,iso,r,a,b])=>`<button data-go="${esc(n)}" data-gr="${r}" title="Finished ahead ${a} times, behind ${b} times"><img class="fl" src="flags/${iso}.svg" alt=""><span data-noi18n>${esc(n)}</span><span class="wl"><i style="flex:${a}"></i><i style="flex:${b}"></i></span><b>${a}–${b}</b></button>`).join('')}</div>`};
 const hab=p=>{const H=xs(p).hb;if(!H)return '<div class="empty">Too few games to compare</div>';const [m,iu,id,uu,ud]=H;
   const col=(t,I,U)=>`<div><h4>${t}</h4>${[...I.map(([n,i,a,b])=>[it(n,i),n,a,b]),...U.map(([n,k,a,b])=>[un(k,n),n,a,b])].map(([ic,n,a,b])=>`<div class="hbr" title="${esc(n)}: on ${a}% of boards. Other pros on the same comps: ${b}%">${ic}<span>${esc(n)}<small><b>${a}%</b> vs ${b}%</small></span></div>`).join('')||'<small class="mu">Nothing stands out</small>'}</div>`;
   return `<div class="hbg">${col('Uses more',iu,uu)}${col('Uses less',id,ud)}</div>`};
 const mid=()=>{const w=$('pf').clientWidth;return w>720&&w<=1060};   // laptop: two columns (same limits as the @container rules)
 const pss=p=>{const L=(DEEP[p.n]||{}).ps||[];if(L.length<2)return '';const m=Math.max(1,...L.map(x=>x[1])),now=L[L.length-1][0];
-  return `<section><div class="hr"><h3 title="Highest LP on this account in each set">Peak LP by set</h3></div><div class="ps">${L.map(([s,v,g])=>`<div title="Set ${s}: peak ${v} LP, ${g} games"><b>${v}</b><i style="height:${Math.max(3,(mid()?165:74)*v/m)}px;background:${s===now?'var(--g)':'#4f7a33'}"></i><small>${s}</small></div>`).join('')}</div></section>`};
+  return `<section class="s-peak"><div class="hr"><h3 title="Highest LP on this account in each set">Peak LP by set</h3></div><div class="ps">${L.map(([s,v,g])=>`<div title="Set ${s}: peak ${v} LP, ${g} games"><b>${v}</b><i style="height:${Math.max(3,74*v/m)}px;background:${s===now?'var(--g)':'#4f7a33'}"></i><small>${s}</small></div>`).join('')}</div></section>`};
 /* comps */
 const bd=(p,c)=>{const x=xs(p).c[c];return x?`<div class="bdx">${x[0].map(([k,nm,,its])=>un(k,nm,its)).join('')}</div>`:'<div class="bdx"></div>'};
 const lst=(p,c,n)=>{const x=xs(p).c[c];return x?`<div class="lst" title="Newest first">${x[1].slice(0,n).map(v=>tile(v)).join('')}</div>`:''};
@@ -396,20 +413,20 @@ const comps=(p,z,n)=>{const L=sorted(z),m=Math.max(...L.map(c=>c.n));
 /* the deeper stats load per player; the last player stays on screen until they are here */
 let DEEP={};
 function loadDeep(p){if(DEEP[p.n])return DEEP[p.n]!=='l';DEEP[p.n]='l';fetch(`tpcp/${slug(p.n)}.json?v=${AT}`).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>({})).then(d=>{DEEP[p.n]=d;if(sel[reg]===p.n){profile();postH()}});return false}
-function profile(){
+function profile(){keep();
   const p=P.find(x=>x.n===sel[reg]);if(!p){$('pf').innerHTML='';return}
   const z=p[scope]&&p[scope].g?p[scope]:null,pn=(h,c='')=>`<section class="pn ${c}">${h}</section>`,hd=(t,s='')=>`<div class="hr"><h3>${t}</h3>${s}</div>`;
   if(!(p.S&&p.S.g)){$('pf').innerHTML=hero(p)+pn('<div class="empty">No ranked account matched yet.</div>');return}
   if(!loadDeep(p))return;
   const x=xs(p),D=z&&x.dr,none='<div class="empty">No games on this patch yet</div>',big=D&&x.h2[3].length>=8,lob=DEEP[p.n].lob;   // D: the deeper stats are there; big: enough opponents for the tall box
-  const lt=v=>v>=2800?`${(v-2800).toLocaleString()} LP`:v>=2400?'Diamond':'Emerald',tpc=v=>`<small>TPC ${v}</small>`;
+  const lt=v=>v>=2800?`${(v-2800).toLocaleString()} LP`:`${TN[Math.floor(v/400)]} ${['IV','III','II','I'][Math.floor(v%400/100)]}`,tpc=v=>`<small>TPC ${v}</small>`;
   $('pf').innerHTML=hero(p)+`<div class="bz${bcAll||cbOpen?'':' st'}"><div class="lcol">${pn(z?comps(p,z,$('pf').clientWidth<640?6:12):none)}
     ${D?`<div class="ig${big?'':' lo'}">${pn(hd('Behind the average')+drive(p))}${pn(hd('Against other TPC pros')+h2h(p),big?'tall':'')}${pn(hd('Different from other pros','<small>On the same comps</small>')+hab(p),big?'':'wd')}</div>`:''}</div>
    <section class="pn rail">
-    <section>${hd('Results')}${nums(z)}${D?`<div class="fx3"><div title="Wins as a share of top 4 finishes"><small>Top 4s turned into wins</small><b>${x.w4}%</b>${tpc(PR().w4+'%')}</div><div title="Average round they go out in a bottom 4"><small>Bottom 4 exit</small><b>${x.ex||'–'}</b>${tpc(PR().ex)}</div>${lob?`<div title="Average rating of the lobby, last 100 games"><small>Average lobby</small><b>${lt(lob)}</b>${tpc(lt(LOB))}</div>`:''}</div>`:''}</section>
-    <section>${r20h(p)}<div class="g10">${p.last.map((v,i)=>`<span class="t" style="background:${PCX[v]}" title="${esc(tipG(p,i))}">${v}</span>`).join('')}</div></section>
-    ${D?`<section>${hd('Placements',`<small>${z.g} games</small>`)}${pbars(p)}<div class="kl"><span><i class="a"></i>TPC average</span></div></section>`:''}
-    <section>${lpb(mid()?200:130)}</section>${pss(p)}<section>${hd('Playstyle')}${z?sty(p,z)+axis(z):none}</section></section></div>`;
+    <section class="s-res">${hd('Results')}${nums(z)}${D?`<div class="fx3"><div title="Wins as a share of top 4 finishes"><small>Top 4s turned into wins</small><b>${x.w4}%</b>${tpc(PR().w4+'%')}</div><div title="Average round they go out in a bottom 4"><small>Bottom 4 exit</small><b>${x.ex||'–'}</b>${tpc(PR().ex)}</div>${lob?`<div title="Average rating of the lobby, last 100 games"><small>Average lobby</small><b>${lt(lob)}</b>${tpc(lt(LOB))}</div>`:''}</div>`:''}</section>
+    <section class="s-rec">${r20h(p)}<div class="g10">${p.last.map((v,i)=>`<span class="t" style="background:${PCX[v]}" title="${esc(tipG(p,i))}">${v}</span>`).join('')}</div></section>
+    ${D?`<section class="s-pl">${hd('Placements')}${pbars(p)}<div class="kl"><span><i class="a"></i>TPC average</span></div></section>`:''}
+    <section class="s-lp">${lpb(mid()?200:130)}</section>${pss(p)}<section class="s-play">${hd('Playstyle')}${z?sty(p,z)+axis(z):none}</section></section></div>`;
   drawLP(p);
 }
 
@@ -420,7 +437,7 @@ function boardsRow(p,c){
   let L=d[c]||[];if(scope==='P')L=L.filter(b=>PATS.includes(b[3]));
   const ic=([nm,i])=>i>=0?`<span class="m" title="${esc(nm)}" style="background-position:${(i%16)/15*100}% ${Math.floor(i/16)/32*100}%"></span>`:i<=-2?`<span title="${esc(nm)}" style="background-image:url(tpcbx.webp?v=${AT});background-size:${BXN*100}% 100%;background-position:${BXN>1?(-2-i)/(BXN-1)*100:0}% 0"></span>`:`<span title="${esc(nm)}"></span>`;
   const card=b=>{const [pl,lv,t,pt,us]=b,bg=PCX[pl],dt=new Date(t*1000);
-    return `<div class="bd"><div class="bdh"><span class="pc" style="background:${bg};color:#10180a">${pl}</span><b>Lvl ${lv}</b><span class="dt">${dt.getDate()} ${dt.toLocaleString('en',{month:'short'})} · ${esc(pt)}</span></div><div class="bus">${[...us].sort((x,y)=>x[3]-y[3]||y[2]-x[2]).map(([k,n,st,co,its])=>`<div class="bu"><span class="st">${'★'.repeat(st)}</span>${k?`<img src="art160/${esc(k)}.webp" alt="${esc(n)}" title="${esc(n)}" loading="lazy" style="border-color:${CCOL[co]||'#3a4a2e'}">`:`<span class="ph" title="${esc(n)}"></span>`}<div class="bi">${its.map(ic).join('')}</div></div>`).join('')}</div></div>`};
+    return `<div class="bd"><div class="bdh"><span class="pc" style="background:${bg};color:#10180a">${pl}</span><b>Level ${lv}</b><span class="dt">${dt.getDate()} ${dt.toLocaleString('en',{month:'short'})} · ${esc(pt)}</span></div><div class="bus">${[...us].sort((x,y)=>x[3]-y[3]||y[2]-x[2]).map(([k,n,st,co,its])=>`<div class="bu"><span class="st s${st}">${'★'.repeat(st)}</span>${k?`<img src="art160/${esc(k)}.webp" alt="${esc(n)}" title="${esc(n)}" loading="lazy" style="border-color:${CCOL[co]||'#3a4a2e'}">`:`<span class="ph" title="${esc(n)}"></span>`}<div class="bi">${its.map(ic).join('')}</div></div>`).join('')}</div></div>`};
   return `<div class="cbx2"><div class="cbh">${L.length?`Last ${L.length} ${L.length===1?'game':'games'} on ${esc(c)}, newest first`:'No boards on this patch'}</div><div class="cbg">${L.map(card).join('')}</div></div>`;
 }
 function loadCB(p){if(CBD[p.n])return;CBD[p.n]='l';fetch(`tpcb/${slug(p.n)}.json?v=${AT}b`).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{CBD[p.n]=d}).catch(()=>{CBD[p.n]='e'}).then(()=>{if(cbOpen.startsWith(p.n+'|')){profile();postH()}})}
@@ -449,8 +466,11 @@ function drawLP(p){
   svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=g;
 }
 
+/*tap*/if(matchMedia('(hover:none)').matches){const b=document.body.appendChild(document.createElement('div'));b.id='tapt';b.hidden=true;addEventListener('scroll',()=>b.hidden=true,{passive:true});document.addEventListener('click',e=>{const t=e.target.closest('[title]');if(!t||e.target.closest('button,a,select,[role=button]')){b.hidden=true;return}b.textContent=t.title;b.hidden=false;const r=t.getBoundingClientRect(),w=b.offsetWidth,h=b.offsetHeight;b.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2))+scrollX+'px';b.style.top=(r.top>h+10&&r.top+scrollY>h+10?r.top-h-6:r.bottom+6)+scrollY+'px'})}
+var keep=()=>{try{sessionStorage.setItem('tplSel',JSON.stringify([sel,scope]))}catch(x){}};   // a refresh opens the same player
+try{const k=JSON.parse(sessionStorage.getItem('tplSel'));if(k){sel=k[0]||{};scope=k[1]==='P'?'P':'S'}}catch(x){}
 function all(){band();list();profile();postH()}
-const setReg=r=>{reg=r;if(!sel[reg]){const L=regP().filter(p=>p.S&&p.S.g).sort((a,b)=>(b.rn||0)-(a.rn||0));sel[reg]=L[0]&&L[0].n}all()};
+const setReg=r=>{reg=r;if(!regP().some(p=>p.n===sel[reg])){const L=regP().filter(p=>p.S&&p.S.g).sort((a,b)=>(b.rn||0)-(a.rn||0));sel[reg]=L[0]&&L[0].n}all()};
 $('band').addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){sel[reg]=g.dataset.go;cbOpen='';bcAll=false;list();profile();toTop();return}const b=e.target.closest('[data-r]');if(!b)return;try{sessionStorage.setItem('tplReg',b.dataset.r)}catch(x){}if(EMB)setReg(b.dataset.r);else location.hash=b.dataset.r.toLowerCase()});
 const toTop=()=>{const y=$('pf').getBoundingClientRect().top+scrollY;if(EMB)parent.postMessage({bamboo:'tplsc',y},'*');else scrollTo({top:y-10,behavior:'instant'})};
 $('list').addEventListener('click',e=>{const b=e.target.closest('.pr');if(b){sel[reg]=b.dataset.n;list();profile();toTop()}});

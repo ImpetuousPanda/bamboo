@@ -62,6 +62,7 @@ body.kdx-embed #kdx>div{padding:4px 0 8px !important;max-width:none !important}
  #kdx [style*="2 1 520px"]>div:last-child>div{flex-wrap:wrap}
 }
 </style>
+<style>/*kbus*/@media(min-width:761px){.kbus{align-items:flex-end}.kbus>div:has(>div>span){zoom:1.35}}</style>
 </head>
 <body>
 <a class="kdx-back" href="index.html#esports">← Bamboo · Esports</a>
@@ -163,7 +164,7 @@ body.kdx-embed #kdx>div{padding:4px 0 8px !important;max-width:none !important}
 <sc-if value="{{b.auto}}" hint-placeholder-val="{{false}}"><span title="no ladder filter matched; sorted by unit proximity ({{b.sim}})" style="font-size:10px;font-weight:900;letter-spacing:.08em;color:#ffb35c;border:1px solid #6b4a1f;border-radius:5px;padding:2px 6px">AUTO · REVIEW</span></sc-if>
 <span style="margin-left:auto;font-size:11.5px;color:#8b947f">{{b.g}} · {{b.lob}} · Lvl {{b.lvl}}</span>
 </div>
-<div style="display:flex;gap:6px;flex-wrap:wrap">
+<div class="kbus" style="display:flex;gap:6px;flex-wrap:wrap">
 <sc-for list="{{b.units}}" as="u" hint-placeholder-count="9"><div style="display:flex;flex-direction:column;align-items:center;gap:2px;width:44px">
 <span style="font-size:9px;line-height:9px;color:#f2c230;letter-spacing:-1px;height:9px">{{u.stars}}</span>
 <img src="{{u.img}}" alt="{{u.n}}" title="{{u.n}}" style="width:40px;height:40px;border-radius:8px;object-fit:cover;border:2px solid {{u.ring}}">
@@ -181,7 +182,7 @@ body.kdx-embed #kdx>div{padding:4px 0 8px !important;max-width:none !important}
 <sc-if value="{{b.auto}}" hint-placeholder-val="{{false}}"><span title="no ladder filter matched; sorted by unit proximity ({{b.sim}})" style="font-size:10px;font-weight:900;letter-spacing:.08em;color:#ffb35c;border:1px solid #6b4a1f;border-radius:5px;padding:2px 6px">AUTO · REVIEW</span></sc-if>
 <span style="margin-left:auto;font-size:11.5px;color:#8b947f">{{b.g}} · {{b.lob}} · Lvl {{b.lvl}}</span>
 </div>
-<div style="display:flex;gap:6px;flex-wrap:wrap">
+<div class="kbus" style="display:flex;gap:6px;flex-wrap:wrap">
 <sc-for list="{{b.units}}" as="u" hint-placeholder-count="9"><div style="display:flex;flex-direction:column;align-items:center;gap:2px;width:44px">
 <span style="font-size:9px;line-height:9px;color:#f2c230;letter-spacing:-1px;height:9px">{{u.stars}}</span>
 <img src="{{u.img}}" alt="{{u.n}}" title="{{u.n}}" style="width:40px;height:40px;border-radius:8px;object-fit:cover;border:2px solid {{u.ring}}">
@@ -202,7 +203,7 @@ body.kdx-embed #kdx>div{padding:4px 0 8px !important;max-width:none !important}
 <sc-if value="{{b.auto}}" hint-placeholder-val="{{false}}"><span title="no ladder filter matched; sorted by unit proximity ({{b.sim}})" style="font-size:10px;font-weight:900;letter-spacing:.08em;color:#ffb35c;border:1px solid #6b4a1f;border-radius:5px;padding:2px 6px">AUTO · REVIEW</span></sc-if>
 <span style="margin-left:auto;font-size:11.5px;color:#8b947f">{{b.g}} · {{b.lob}} · Lvl {{b.lvl}}</span>
 </div>
-<div style="display:flex;gap:6px;flex-wrap:wrap">
+<div class="kbus" style="display:flex;gap:6px;flex-wrap:wrap">
 <sc-for list="{{b.units}}" as="u" hint-placeholder-count="9"><div style="display:flex;flex-direction:column;align-items:center;gap:2px;width:44px">
 <span style="font-size:9px;line-height:9px;color:#f2c230;letter-spacing:-1px;height:9px">{{u.stars}}</span>
 <img src="{{u.img}}" alt="{{u.n}}" title="{{u.n}}" style="width:40px;height:40px;border-radius:8px;object-fit:cover;border:2px solid {{u.ring}}">
@@ -278,7 +279,7 @@ body.kdx-embed #kdx>div{padding:4px 0 8px !important;max-width:none !important}
 <sc-if value="{{c.isOpen}}" hint-placeholder-val="{{false}}"><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(400px,1fr));background:#0b0e09;border-top:1px solid #161c13;box-shadow:inset 3px 0 0 {{c.col}}">
 <sc-for list="{{c.boards}}" as="b" hint-placeholder-count="6"><div style="display:flex;flex-direction:column;gap:6px;padding:10px 16px;border-bottom:1px solid #161c13;border-right:1px solid #161c13">
 <div style="display:flex;align-items:center;gap:8px;font-size:12.5px;flex-wrap:wrap"><span style="width:22px;height:22px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;background:{{b.pc.bg}};color:{{b.pc.fg}}">{{b.pl}}</span><img src="{{b.flag}}" alt="" style="width:16px;height:12px;border-radius:2px"><b style="color:#fff">{{b.p}}</b><span style="font-size:10.5px;font-weight:800;color:#8b947f">{{b.R}}</span><span style="margin-left:auto;color:#8b947f">{{b.g}} · Lvl {{b.lvl}}</span></div>
-<div style="display:flex;gap:4px;flex-wrap:wrap"><sc-for list="{{b.units}}" as="u" hint-placeholder-count="9"><div style="display:flex;flex-direction:column;align-items:center;gap:1px;width:36px"><span style="font-size:8px;line-height:8px;height:8px;color:#f2c230;letter-spacing:-1px">{{u.stars}}</span><img src="{{u.img}}" alt="{{u.n}}" title="{{u.n}}" style="width:32px;height:32px;border-radius:7px;object-fit:cover;border:2px solid {{u.ring}}"><div style="display:flex;gap:1px;height:11px"><sc-for list="{{u.items}}" as="i" hint-placeholder-count="3"><span title="{{i.t}}" style="display:inline-block;border-radius:2px;background-color:#1c2119;{{i.st}}"></span></sc-for></div></div></sc-for></div>
+<div class="kbus" style="display:flex;gap:4px;flex-wrap:wrap"><sc-for list="{{b.units}}" as="u" hint-placeholder-count="9"><div style="display:flex;flex-direction:column;align-items:center;gap:1px;width:36px"><span style="font-size:8px;line-height:8px;height:8px;color:#f2c230;letter-spacing:-1px">{{u.stars}}</span><img src="{{u.img}}" alt="{{u.n}}" title="{{u.n}}" style="width:32px;height:32px;border-radius:7px;object-fit:cover;border:2px solid {{u.ring}}"><div style="display:flex;gap:1px;height:11px"><sc-for list="{{u.items}}" as="i" hint-placeholder-count="3"><span title="{{i.t}}" style="display:inline-block;border-radius:2px;background-color:#1c2119;{{i.st}}"></span></sc-for></div></div></sc-for></div>
 </div></sc-for>
 </div></sc-if></sc-for>
 </div></div>
@@ -339,7 +340,7 @@ body.kdx-embed #kdx>div{padding:4px 0 8px !important;max-width:none !important}
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(600px,1fr))">
 <sc-for list="{{rev}}" as="b" hint-placeholder-count="10"><div style="display:flex;flex-direction:column;gap:6px;padding:10px 16px;border-bottom:1px solid #161c13;border-right:1px solid #161c13">
 <div style="display:flex;align-items:center;gap:8px;font-size:12.5px;flex-wrap:wrap"><span style="width:22px;height:22px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;background:{{b.pc.bg}};color:{{b.pc.fg}}">{{b.pl}}</span><img src="{{b.flag}}" alt="" style="width:16px;height:12px;border-radius:2px"><b style="color:#fff">{{b.p}}</b><span style="color:#8b947f">{{b.g}}</span><span style="margin-left:auto;color:#ffb35c;font-weight:800">→ {{b.comp}}</span><span style="color:#8b947f">match {{b.sim}}</span></div>
-<div style="display:flex;gap:4px;flex-wrap:wrap"><sc-for list="{{b.units}}" as="u" hint-placeholder-count="9"><div style="display:flex;flex-direction:column;align-items:center;gap:1px;width:36px"><img src="{{u.img}}" alt="{{u.n}}" title="{{u.n}} {{u.stars}}" style="width:32px;height:32px;border-radius:7px;object-fit:cover;border:2px solid {{u.ring}}"><div style="display:flex;gap:1px;height:11px"><sc-for list="{{u.items}}" as="i" hint-placeholder-count="3"><span title="{{i.t}}" style="display:inline-block;border-radius:2px;background-color:#1c2119;{{i.st}}"></span></sc-for></div></div></sc-for></div>
+<div class="kbus" style="display:flex;gap:4px;flex-wrap:wrap"><sc-for list="{{b.units}}" as="u" hint-placeholder-count="9"><div style="display:flex;flex-direction:column;align-items:center;gap:1px;width:36px"><img src="{{u.img}}" alt="{{u.n}}" title="{{u.n}} {{u.stars}}" style="width:32px;height:32px;border-radius:7px;object-fit:cover;border:2px solid {{u.ring}}"><div style="display:flex;gap:1px;height:11px"><sc-for list="{{u.items}}" as="i" hint-placeholder-count="3"><span title="{{i.t}}" style="display:inline-block;border-radius:2px;background-color:#1c2119;{{i.st}}"></span></sc-for></div></div></sc-for></div>
 </div></sc-for>
 </div>
 </section></sc-if>
