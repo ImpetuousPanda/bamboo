@@ -1,0 +1,14 @@
+{
+  // Cloudflare hosting for bambootft.com. Every push to main is deployed.
+  "name": "bamboo",
+  "main": "_cloudflare/worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "html_handling": "none",     // keeps addresses like /ladder.html as they are
+    "not_found_handling": "none" // anything that isn't a file goes to worker.js
+  }
+}
