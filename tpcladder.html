@@ -92,10 +92,11 @@ h3,.hd{margin:0;font:700 16px/1.2 'Space Grotesk',Inter;color:var(--ink)}
 .sg2{flex:none;display:flex;gap:4px}
 .sg2 button{border:1px solid var(--ln);background:none;border-radius:9px;padding:6px 12px;font-weight:600;font-size:13px;color:var(--mut);min-height:34px}
 .sg2 button.on{background:#22331a;border-color:#4b6a35;color:var(--ink)}
-.rb .fa{display:flex;flex:1;justify-content:space-between;gap:10px 22px;flex-wrap:wrap;align-items:center;margin-left:auto;max-width:980px}
+.rb .fa{display:flex;flex:1;justify-content:space-between;gap:10px 22px;flex-wrap:wrap;align-items:center;margin-left:auto;max-width:1160px}
 .fa>div{display:flex;align-items:center;gap:8px;white-space:nowrap}
 .fa b{font:700 21px 'Space Grotesk'}
 .fa small{font-size:12.5px;color:var(--mut);line-height:1.25}
+.clb{display:flex;align-items:center;gap:8px;background:none;border:0;padding:0;margin:0;color:inherit;font:inherit;text-align:left;cursor:pointer}.clb .cn{display:flex;align-items:center;gap:7px}.clb b{color:#9be15d}.clb em{font-style:normal;font-weight:600;font-size:14px}.clb .fl{width:18px;height:auto;border-radius:2px}.clb:hover em{text-decoration:underline}
 .fa img.e{width:34px;height:34px;object-fit:contain;margin:-4px -2px -4px 0}
 .roster{top:10px}
 .hx{position:relative;overflow:hidden;border-radius:16px 16px 0 0}
@@ -188,7 +189,8 @@ h3,.hd{margin:0;font:700 16px/1.2 'Space Grotesk',Inter;color:var(--ink)}
 .rail .nb{gap:10px 20px}
 .rail .nb>.bigx b{font-size:33px}
 .rail .nb>div b{font-size:20px}
-@media(max-width:700px){.fa>div:last-child{grid-column:1/-1}}
+@media(max-width:1500px){.rb .fa{gap:10px 14px}.fa>div:not(.rks),.clb{flex-direction:column;align-items:flex-start;gap:2px}}
+@media(max-width:700px){.rb .fa{grid-template-columns:auto auto auto;gap:14px 10px}.fa>div:has(.clb){grid-column:1/-1}.fa>div:last-child{grid-column:1/-1}}
 .sty{align-items:center}
 .ct .h>*{white-space:nowrap}
 @container (max-width:1060px){.bz .bz .ct .h,.rail .nb{gap:10px 13px}.rail .nb>.bigx b{font-size:28px}.rail .nb>div b{font-size:18px}}
@@ -333,16 +335,21 @@ const pct=x=>x==null?'–':Math.round(x)+'%';
 const lpS=r=>lp(r).replace(' · ',' ');
 const scopeB=()=>`<div class="sg2" role="group" aria-label="Games counted"><button data-sc="S" class="${scope==='S'?'on':''}">Set 19</button><button data-sc="P" class="${scope==='P'?'on':''}">Patch ${esc(PATS[0])}</button></div>`;
 
+/* Biggest climb: most LP gained by one of the region's players in the 7 days before the refresh (Master and up) */
+const climb=on=>{const cut=new Date((AT-7*86400)*1000).toISOString().slice(0,16);
+  return on.map(p=>{const l=(p.lpc||[]).filter(x=>x[1]>=2800),e=l[l.length-1];if(l.length<2||e[0]<cut)return [p,0];
+    const b=l.filter(x=>x[0]<=cut).pop()||l[0];return [p,e[1]-b[1]]}).sort((a,b)=>b[1]-a[1])[0]};
 function band(){
   const L=regP(),on=L.filter(p=>p.S&&p.S.g),all=P.filter(p=>p.S&&p.S.g),n=r=>on.filter(p=>p.rank.startsWith(r)).length;
   const tot=on.reduce((s,p)=>s+p.S.g,0),wt=(A,k)=>{const t=A.reduce((s,p)=>s+p.S.g,0);return t?A.reduce((s,p)=>s+p.S[k]*p.S.g,0)/t:null};
   const cnt={};on.forEach(p=>p.S.comps.forEach(c=>{if(c.i){cnt[c.c]=cnt[c.c]||[0,c.i];cnt[c.c][0]+=c.n}}));
-  const top=Object.entries(cnt).sort((a,b)=>b[1][0]-a[1][0]).slice(0,4),av=mean(on.map(p=>p.S.a));
+  const top=Object.entries(cnt).sort((a,b)=>b[1][0]-a[1][0]).slice(0,4),av=mean(on.map(p=>p.S.a)),hot=climb(on);
   $('band').innerHTML=`<h1>${reg} on ladder</h1><div class="sg2" id="rg2">${REG.map(r=>`<button data-r="${r}" class="${r===reg?'on':''}">${r}</button>`).join('')}</div>
   <div class="fa"><div class="rks">${[['challenger','CHALL','#f2c230'],['grandmaster','GRAND','#ff6b6b'],['master','MASTER','#c58cff']].map(([f,k,c])=>`<span title="${f[0].toUpperCase()+f.slice(1)}"><img class="e" src="rank/${f}.webp" alt="${f}"><b style="color:${c}">${n(k)}</b></span>`).join('')}</div>
   <div title="${tot.toLocaleString()} Set 19 games"><b style="color:${avc(av)}">${av.toFixed(2)}</b><small>Avg place</small></div>
   <div title="Boards with a 3-star unit. All TPC pros: ${pct(wt(all,'st3'))}"><b style="color:#6cb6ff">${pct(wt(on,'st3'))}</b><small>Reroll</small></div>
   <div title="Boards that reached level 9 or higher. All TPC pros: ${pct(wt(all,'l9'))}"><b style="color:#f2c230">${pct(wt(on,'l9'))}</b><small>Fast 9</small></div>
+  ${hot&&hot[1]>0?`<div><button class="clb" data-go="${esc(hot[0].n)}"><span class="cn"><b>+${hot[1]} LP</b>${flag(hot[0])}<em>${esc(hot[0].n)}</em></span><small>Biggest climb, 7 days</small></button></div>`:''}
   <div><small>Most played</small><span style="display:flex;gap:5px">${top.map(([c,[g,i]])=>`<span title="${esc(c)}: ${Math.round(100*g/tot)}% of games">${un(i,'')}</span>`).join('')}</span></div></div>`;
 }
 /* header pieces */
@@ -444,7 +451,7 @@ function drawLP(p){
 
 function all(){band();list();profile();postH()}
 const setReg=r=>{reg=r;if(!sel[reg]){const L=regP().filter(p=>p.S&&p.S.g).sort((a,b)=>(b.rn||0)-(a.rn||0));sel[reg]=L[0]&&L[0].n}all()};
-$('band').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;try{sessionStorage.setItem('tplReg',b.dataset.r)}catch(x){}if(EMB)setReg(b.dataset.r);else location.hash=b.dataset.r.toLowerCase()});
+$('band').addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){sel[reg]=g.dataset.go;cbOpen='';bcAll=false;list();profile();toTop();return}const b=e.target.closest('[data-r]');if(!b)return;try{sessionStorage.setItem('tplReg',b.dataset.r)}catch(x){}if(EMB)setReg(b.dataset.r);else location.hash=b.dataset.r.toLowerCase()});
 const toTop=()=>{const y=$('pf').getBoundingClientRect().top+scrollY;if(EMB)parent.postMessage({bamboo:'tplsc',y},'*');else scrollTo({top:y-10,behavior:'instant'})};
 $('list').addEventListener('click',e=>{const b=e.target.closest('.pr');if(b){sel[reg]=b.dataset.n;list();profile();toTop()}});
 $('pf').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-cb]')){e.preventDefault();e.target.click()}});
