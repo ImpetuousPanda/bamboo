@@ -1446,6 +1446,7 @@ html.dexm #v-items .bar>*:not(.uvm){display:none!important}
 html.dexm #wrap2,html.dexm #empty2{display:none}
 #dexv{display:none}
 html.dexm #dexv{display:flex}
+@media (min-width:901px){#dexv .dx-side{width:280px}}/* name + avg place only, no best in slot */
 #dexv{gap:22px;align-items:flex-start;margin-top:14px;color:#f3efe0;font-family:Inter,sans-serif}
 .dx-side{width:380px;flex:none;position:sticky;top:12px;display:flex;flex-direction:column;background:#0d100b;border:1px solid #1f2a19;border-radius:18px;max-height:calc(100vh - 24px);overflow:hidden}
 .dx-top{padding:18px 16px 10px;display:flex;flex-direction:column;gap:10px}
@@ -1471,7 +1472,6 @@ html.dexm #dexv{display:flex}
 .dx-rn{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
 .dx-rn b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dx-rn small{font-size:11px;color:#7d8873;font-weight:600}
-.dx-bis{display:flex;gap:3px}
 #dexv .ic.s22{width:22px;height:22px;border-radius:4px}
 #dexv .ic.s26{width:26px;height:26px;border-radius:5px}
 #dexv .ic.s28{width:28px;height:28px;border-radius:6px}
@@ -1591,8 +1591,8 @@ button.dx-mu{border:1px solid transparent}
 #dexv .dx-go:hover{background:#171c13}
 #dexv .dx-mus{display:flex;flex-direction:column}#dexv .dx-mus .dx-k{margin-bottom:4px}
 /* laptops: ability and items stay beside the portrait */
-@media (min-width:1181px) and (max-width:1500px){#dexv{gap:18px}#dexv .dx-main{flex-direction:row;gap:18px}#dexv .dx-side{width:320px}#dexv .dx-l{width:350px}#dexv .dx-spl img{width:294px;height:294px}
-#dexv .dx-row{gap:10px;padding:6px 8px}#dexv .dx-bis{gap:2px}#dexv .dx-bis .ic{width:20px;height:20px}#dexv .dx-av{width:36px}
+@media (min-width:1181px) and (max-width:1500px){#dexv{gap:18px}#dexv .dx-main{flex-direction:row;gap:18px}#dexv .dx-side{width:250px}#dexv .dx-l{width:350px}#dexv .dx-spl img{width:294px;height:294px}
+#dexv .dx-row{gap:10px;padding:6px 8px}#dexv .dx-gl{letter-spacing:.3px;white-space:nowrap}#dexv .dx-av{width:36px}
 #dexv .dx-nm{flex-direction:column;gap:12px}#dexv .dx-nm h2{font-size:36px}#dexv .dx-tr{flex-direction:row;flex-wrap:wrap;margin-left:0}#dexv .dx-2{gap:16px}#dexv .dx-mu,#dexv .dx-cp{gap:7px}#dexv .dx-cn b{font-size:12.5px}}
 @media (min-width:1181px) and (max-width:1400px){#dexv .dx-card>.dx-2{grid-template-columns:minmax(0,1fr)}}
 /* ---- Tier list Dex (prototype) */
@@ -4703,8 +4703,8 @@ function dxList(){
   let h='';
   costs.forEach(c=>{const us=pool.filter(u=>u.g===c).sort(by);if(!us.length)return;
     h+=`<div class="dx-gl" style="--c:${CC[c]}"><i></i>${q?c+' cost · ':''}Sorted by avg place</div>`;
-    us.forEach(u=>{const l=DXL()[u.n],a=dxAvg(u.n),bis=((dxRowOf(u.n)||{}).bis||[]).map(x=>dxIt(x[0],22)).join('');
-      h+=`<button type="button" class="dx-row" data-dxu="${esc(u.n)}" aria-pressed="${u.n===dxSel}" style="--c:${CC[u.c]};--k:${CC[u.c]}"><span class="lp-pw">${dxImg(u,160)}</span><span class="dx-rn"><b>${esc(u.n)}</b>${l?'':'<small>no ladder data</small>'}</span><span class="dx-bis">${bis}</span><span class="dx-av ${dxCls(a)}">${a!=null?a.toFixed(2):'—'}</span></button>`;});});
+    us.forEach(u=>{const l=DXL()[u.n],a=dxAvg(u.n);
+      h+=`<button type="button" class="dx-row" data-dxu="${esc(u.n)}" aria-pressed="${u.n===dxSel}" style="--c:${CC[u.c]};--k:${CC[u.c]}"><span class="lp-pw">${dxImg(u,160)}</span><span class="dx-rn"><b>${esc(u.n)}</b>${l?'':'<small>no ladder data</small>'}</span><span class="dx-av ${dxCls(a)}">${a!=null?a.toFixed(2):'—'}</span></button>`;});});
   const el=document.getElementById('dxlist');if(el)el.innerHTML=h||'<p class="dx-note" style="padding:12px">No unit matches that search.</p>';
   setTimeout(()=>[...document.querySelectorAll('#dxlist .dx-row')].slice(0,8).forEach(r=>dxPre(r.dataset.dxu)),150);
   const qn=document.getElementById('dxqn');if(qn){qn.hidden=!q;const tm=q&&pool.length?trOf(pool[0].n,q).find(t=>pool.every(u=>trOf(u.n,q).some(x=>x[0]===t[0]))):null;if(q)qn.innerHTML=`<span${tm?' style="display:flex;align-items:center;gap:6px"':''}>${tm&&tm[1]!=null?`<span class="ic s22" style="${pos(tm[1])}"></span>`:''}<span><b style="color:#f3efe0">${pool.length}</b> ${tm?`${esc(tm[0])} champion${pool.length===1?'':'s'}`:`result${pool.length===1?'':'s'} across all costs`}</span></span><button type="button" data-dxclear>Clear</button>`;}
