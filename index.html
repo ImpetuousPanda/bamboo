@@ -3453,12 +3453,12 @@ document.querySelectorAll('.rchip').forEach(b=>b.addEventListener('click',()=>{c
   syncRoles();applyItems();}));
 const applyItems=()=>{const qq=NZ(q2.value.trim());showQ('qs2',q2.value);let n=0;const vis=[];
   ilist.forEach((z,i)=>{const names=[z.u[0],z.role,...['bis','alt','rad','art','emb'].flatMap(k=>z[k].filter(Boolean).map(x=>x[0]))].map(NZ);
-    const ok=(!rf.size||rf.has(rgroup(z.role)))&&(!qq||names.some(x=>x.includes(qq))||trOf(z.u[0],q2.value).length>0);if(ok)n++;vis[i]=ok;
+    const ok=(!rf.size||rf.has(rgroup(z.role)))&&(!qq||(q2.dataset.unit===q2.value?z.u[0]===q2.value:names.some(x=>x.includes(qq))||trOf(z.u[0],q2.value).length>0));if(ok)n++;vis[i]=ok;
     tbl2.querySelectorAll(`.row[data-j="${i}"]`).forEach(r=>r.classList.toggle('gone',!ok));
     tbl2.querySelectorAll(`.row[data-j="${i}"] [data-tip]`).forEach(c=>c.classList.toggle('hit2',!!qq&&ok&&NZ(I18N.alias(c.dataset.tip.split('|')[0])).includes(qq)));});
   let j=0;igroups.forEach((g,gi)=>{const k=g.filter(()=>vis[j++]).length;tbl2.querySelectorAll(`[data-ig="${gi}"]`).forEach(el=>el.classList.toggle('gone',!k));});
   document.getElementById('empty2').style.display=n?'none':'block';fit2?refit2():setScale2(sc2);};
-q2.addEventListener('input',applyItems);
+q2.addEventListener('input',()=>{delete q2.dataset.unit;applyItems();});
 // unit name -> every comp it's in, S to X
 const compsOf=u=>{const out=[];tiers.forEach(t=>D.comps.forEach(c=>{if(c.t!==t)return;
     const r=c.c[0]===u?'Carry':c.tk&&c.tk[0]===u?'Tank':c.k2&&c.k2[0]===u?'2nd Carry':c.un.some(x=>x[0]===u)?'':c.fx.some(x=>x[0]===u)?'Flex':null;
@@ -5039,7 +5039,9 @@ document.querySelectorAll('.share').forEach(b=>b.addEventListener('click',async(
 // opening a shared link: apply its search / filters once
 const applyParams=()=>{if(!costsFromHash().length&&!['','comps'].includes(HB()))return;   // the other tabs read their own part of the address (comp, table, view, filter): it stays there, so a reload keeps it
   const ps=new URLSearchParams(LOC.hash.split('?')[1]||'');if(![...ps.keys()].length)return;
-  if(costsFromHash().length){q2.value=ps.get('q')||'';rf.clear();(ps.get('r')||'').split(',').filter(Boolean).forEach(r=>rf.add(r));syncRoles();applyItems();}
+  if(costsFromHash().length){q2.value=ps.get('q')||'';rf.clear();(ps.get('r')||'').split(',').filter(Boolean).forEach(r=>rf.add(r));syncRoles();
+    const u=ps.get('unit');if(u&&D.art&&D.art[u]){if(DXPH.matches)q2.value=q2.dataset.unit=u;else{dxSel=u;dxMode(true,false);const l=document.getElementById('dxlist'),r=l.querySelector('[aria-pressed=true]');if(r)l.scrollTop=r.offsetTop-l.offsetTop-l.clientHeight/2+r.offsetHeight/2;}}   // ?unit=Kayle (landing page search): the Dex opened on that unit, on phones the table with only that unit
+    applyItems();}
   else{qi.value=ps.get('q')||'';q=qi.value.trim().toLowerCase();tf.clear();(ps.get('t')||'').split(',').map(t=>t==='H'?'X':t).filter(t=>tiers.includes(t)).forEach(t=>tf.add(t));
     document.querySelectorAll('.chip[data-t]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.t?tf.has(x.dataset.t):!tf.size));
     const fv=ps.get('fav');if(fv){fv.split('|').forEach(n=>favs.add(cxRen(n)));saveFavs();favOnly=true;}syncFavs();apply();syncA21();}
