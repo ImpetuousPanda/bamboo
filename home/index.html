@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en"><head><base href="/"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bamboo · bambootft · The TFT Toolbox</title>
+<script>/* HOME.on: on the site itself, where addresses start at "/" (a copy elsewhere links to bambootft.com). Whoever has seen this page goes straight to the tier list from then on: tpl.html, "first visit" */
+window.HOME={on:false,kda:'home/kda.js?v=157d07f5',find:'home/search.js?v=235c3a11'};try{HOME.on=window.top===window&&/(^|\.)bambootft\.com$|^localhost$|^127\.0\.0\.1$|\.workers\.dev$/.test(location.hostname)}catch(e){}
+if(!HOME.on)document.querySelector('base').remove();else try{localStorage.setItem('bamboo.home','1')}catch(e){}</script>
+<script>/* language: ?lang= in the address (this visit), else the visitor's pick; the packs are in i18n/, English loads none */(()=>{const A=['ja','ko','vi','es','fr','pt','de','tr'],G=(s,k)=>{try{return s().getItem(k)}catch(e){}},S=()=>sessionStorage;let l=new URLSearchParams(location.search).get('lang');if(l)try{S().setItem('bamboo.lang',l)}catch(e){}l=l||G(S,'bamboo.lang')||G(()=>localStorage,'bamboo.lang');window.BLANG=A.includes(l)?l:'en';window.I18N={lang:'en',data:D=>D,t:s=>s,alias:s=>s,wd:()=>[...'MTWTFSS'],raw:e=>e?e.textContent.trim():undefined,q:'',eo:'',miss:new Set()};/* English fallback if the files below don't load */document.write('<link rel="stylesheet" href="i18n/i18n.css">'+(BLANG==='en'?'':'<script src="i18n/'+BLANG+'.js"><\/script>')+'<script src="i18n/i18n.js"><\/script>')})()</script>
+<meta name="description" content="Comps, ladder stats, items, loot tables and esports coverage for TFT Set 19: a working piece of every Bamboo tool on one page, and a search for everything on the site.">
+<link rel="canonical" href="https://bambootft.com/home/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Bamboo · The TFT Toolbox"><meta property="og:title" content="Bamboo · The TFT Toolbox"><meta property="og:description" content="Comps, ladder stats, items, loot tables and esports coverage for TFT."><meta property="og:url" content="https://bambootft.com/home/"><meta property="og:image" content="https://bambootft.com/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:creator" content="@ImpetuousPanda">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="1c827a83-da3a-44af-bfc9-ed919d2d05f6" data-domains="bambootft.com,www.bambootft.com"></script>
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@700&display=swap">
+<link rel="stylesheet" href="home/home.css?v=1a0fe001">
+</head><body>
+<noscript><p style="padding:24px"><a href="/#comps">Open the TFT tier list</a></p></noscript>
+<script src="home/data.js?v=bc3f8f6d"></script><script src="home/home.js?v=0ae65af6"></script>
+</body></html>
