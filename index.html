@@ -12,6 +12,35 @@ const all=new Set(),add=n=>{const e=n.parentElement;if(!R.test(n.data)||!e||/^(S
 const scan=r=>{if(r.nodeType===3)return add(r);if(r.nodeType!==1)return;const w=document.createTreeWalker(r,4);while(w.nextNode())add(w.currentNode)};
 new MutationObserver(M=>M.forEach(m=>m.addedNodes.forEach(scan))).observe(document,{childList:true,subtree:true});
 document.fonts&&document.fonts.ready.then(()=>all.forEach(w=>{const e=w.deref();e?fit(e):all.delete(w)}))})();</script>
+<script>/*loc: every tab and comp has its own address (David, 25 Dec 2026): /patch/ is the view "#patch", /loot/?t=x is "#loot?t=x", /comps/<slug>/ is an open comp.
+The rest of the page keeps thinking in # views: read LOC.hash, set LOC.hash='patch' or LOC.rep('#loot?t=x'), never location.hash. Old # links turn into the new address.
+A file has to exist behind each address: comps/tools_seo/addresses.py holds the same list. Off inside the claude.ai copy (it has no folders): there the # addresses stay.*/
+(()=>{const T={patch:'patch',loot:'loot',artifacts:'artifacts',collab:'collab',tips:'tech-vault',esports:'esports',ladder:'ladder','comp-items':'items'},N={patch:'Patch Changes',loot:'Loot Tables',artifacts:'Artifacts',collab:'Collab',tips:'Tech Vault',esports:'Esports',ladder:'Ladder Stats','comp-items':'Itemization',units:'Unit Dex'},P=Object.fromEntries(Object.entries(T).map(([k,v])=>[v,k]));
+const S={artifacts:['v',{comp:'by-comp',map:'value-map'}],esports:['c',{cal:'calendar',how:'how-to-compete',sheets:'scoresheets',points:'pro-points',ladder:'tpc-ladder',comps:'cup-comps',standings:'cup-standings',graphs:'cup-graphs'}]};   // tabs inside a tab: /artifacts/by-comp/ is "#artifacts?v=comp"
+let on=false;try{on=window.top===window&&/(^|\.)bambootft\.com$|^localhost$|^127\.0\.0\.1$|\.workers\.dev$/.test(location.hostname)}catch(e){}
+const seg=()=>{const m=location.pathname.match(/^\/([^/]+)\/(?:([^/]+)\/)?$/);return m&&m[1]!=='comps'?m.slice(1):[]},H=History.prototype;   // the prototype's own functions: the visitor counter hooks history.*, so a tab or comp click isn't counted as a visit (same as before)
+const keep=q=>{const p=new URLSearchParams(q);[...p.keys()].forEach(k=>{if(/^(lang|utm_\w+|ref|fbclid|gclid)$/.test(k))p.delete(k)});return p};
+const str=p=>{const x=p.toString().replace(/\+/g,'%20');return x?'?'+x:''};
+const hash=()=>{if(!on||location.hash)return location.hash;const[g,sub]=seg();if(!g){const q=location.pathname==='/'?str(keep(location.search)):'';return q?'#comps'+q:''}
+  if(g==='units'){const p=keep(location.search),c=p.get('cost')||'four';p.delete('cost');return '#'+c+'-cost'+str(p)}
+  const v=P[g];if(!v)return '';const p=keep(location.search),d=sub&&S[v],k=d&&Object.keys(d[1]).find(k=>d[1][k]===sub);if(k)p.set(d[0],k);return '#'+v+str(p)};
+const path=h=>{const[v,q]=h.replace(/^#/,'').split(/\?(.*)/s),p=keep(q||'');if(!v||v==='comps')return '/'+str(p);if(T[v]){let u='/'+T[v]+'/';const d=S[v],k=d&&d[1][p.get(d[0])];if(k){p.delete(d[0]);u+=k+'/'}return u+str(p)}
+  const c=/^((one|two|three|four|five)(-(?!cost)|(?=-cost)))+-cost$/.test(v)&&v.slice(0,-5);if(c){const n=new URLSearchParams();if(c!=='four')n.set('cost',c);p.forEach((x,k)=>n.append(k,x));return '/units/'+str(n)}return null};
+const full=()=>location.pathname+location.search+location.hash;let last;
+const title=n=>{if(on){const v=hash().slice(1).split('?')[0],u=seg()[1],x=n||(u?u.split('-').map(w=>w==='tpc'?'TPC':w==='by'||w==='to'?w:w[0].toUpperCase()+w.slice(1)).join(' ').replace(/^(by Comp|Value Map)$/,'Artifacts $1').replace(/^Cup/,'K/DA Cup'):N[/-cost$/.test(v)?'units':v]);document.title=x?x+' · Bamboo · TFT Set 19':'Bamboo · bambootft · TFT Set 19 Comp Tier List & Toolbox'}};
+const fire=()=>{last=hash();title();dispatchEvent(new Event('hashchange'))};
+const LOC=window.LOC={on,path,title,
+  get hash(){return hash()},
+  set hash(h){h='#'+String(h).replace(/^#/,'');const p=on&&path(h);if(!p){location.hash=h;return}if(full()===p)return;if(LOC.leave)LOC.leave(h);H.pushState.call(history,null,'',p);last=hash();title();setTimeout(fire,0)},
+  rep(h,st=null){const p=on&&path(h);H.replaceState.call(history,st,'',p||h);last=hash();title()},
+  go(p,push,st=null){H[push?'pushState':'replaceState'].call(history,st,'',p);last=hash()}};
+if(!on)return;
+if(!document.querySelector('base')){const b=document.createElement('base');b.href='/';document.head.prepend(b)}
+if(location.hash&&path(location.hash))LOC.rep(location.hash);last=hash();
+addEventListener('hashchange',()=>{if(location.hash&&path(location.hash)){LOC.rep(location.hash)}last=hash()});   // someone typed an old # address
+addEventListener('popstate',()=>{if(!location.hash&&hash()!==last)setTimeout(fire,0);});   // Back / Forward
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a||e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||a.target==='_blank')return;
+  const h=a.getAttribute('href');e.preventDefault();if(path(h)){LOC.hash=h;return}const t=h.length>1&&document.getElementById(h.slice(1));if(t)t.scrollIntoView();});})();</script>
 <script>/* language: ?lang= in the address (this visit), else the visitor's pick; the packs are in i18n/, English loads none */(()=>{const A=['ja','ko','vi','es','fr','pt','de','tr'],G=(s,k)=>{try{return s().getItem(k)}catch(e){}},S=()=>sessionStorage;let l=new URLSearchParams(location.search).get('lang');if(l)try{S().setItem('bamboo.lang',l)}catch(e){}l=l||G(S,'bamboo.lang')||G(()=>localStorage,'bamboo.lang');window.BLANG=A.includes(l)?l:'en';window.I18N={lang:'en',data:D=>D,t:s=>s,alias:s=>s,wd:()=>[...'MTWTFSS'],raw:e=>e?e.textContent.trim():undefined,q:'',eo:'',miss:new Set()};/* English fallback if the files below don't load */document.write('<link rel="stylesheet" href="i18n/i18n.css">'+(BLANG==='en'?'':'<script src="i18n/'+BLANG+'.js"><\/script>')+'<script src="i18n/i18n.js"><\/script>')})()</script>
 <meta name="description" content="Bamboo (bambootft) is a free TFT toolbox: Set 19 meta tier list and comp Dex, Master+ ladder stats, unit itemization, patch changes, artifacts and loot tables, collab comps, and an esports calendar with live TPC Cup recaps. Curated by ImpetuousPanda.">
 <link rel="canonical" href="https://bambootft.com/">
@@ -3480,7 +3509,7 @@ const buildGp=()=>{gpBuilt=true;const G=D.gameplans||[],box=document.getElementB
   box.addEventListener('pointerover',e=>{if(e.pointerType==='touch')return;const n=e.target.closest('.nm');if(n){/*nohv*/return;}const el=e.target.closest('[data-tip]');if(el)show(el);});
   box.addEventListener('pointerout',e=>{const el=e.target.closest('.nm,[data-tip]');if(el&&!el.contains(e.relatedTarget))hide();});
   box.addEventListener('click',e=>{if(!matchMedia('(hover:none)').matches)return;const n=e.target.closest('.nm');if(n)showUnits(n,true);else{const el=e.target.closest('[data-tip]');if(el)show(el);}});
-  box.addEventListener('dblclick',e=>{const n=e.target.closest('.nm');if(n)location.hash='comp-items?c='+encodeURIComponent(D.comps[+n.dataset.u].n);});};
+  box.addEventListener('dblclick',e=>{const n=e.target.closest('.nm');if(n)LOC.hash='comp-items?c='+encodeURIComponent(D.comps[+n.dataset.u].n);});};
 if((D.gameplans||[]).length){document.getElementById('gpb').hidden=false;document.body.classList.add('hasgp');}
 // ---- Patch views: Ledger + Tier map (pnviews) ----
 let pnTab0='changes',pnSide='up';   // pnSide: one column at a time where two don't fit
@@ -3496,7 +3525,7 @@ const pnSt=n=>{const v=LWS&&LWS.c[n];return v?{g:v[2],a:v[4],t4:v[5]}:null;};
 const pnNew=t=>{const m=t.match(/^(.*?)( \(.*\))$/);return m?`<b>${esc(m[1])}</b><span class="o">${esc(m[2])}</span>`:`<b>${esc(t)}</b>`;};   // a remark in brackets is not part of the new value
 const PNG={augment:'<path d="M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9z"/>',x:'<path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="17" r="2"/>'};
 const pnIc=(e,x='')=>e.p!=null?`<span class="ic" style="${pos(e.p)};--r:${pnRing(e)}" ${x}></span>`:`<span class="ic pn-gi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${PNG[e.k]||PNG.x}</svg></span>`;   // no icon file: a neutral mark, never the first picture of the sprite
-const pnGo=n=>{const i=D.comps.findIndex(c=>c.n===n);if(i<0)return;hide();location.hash='comps';setTimeout(()=>(cptOn?vbOpen:vbList)(i),60);};   // opens the comp itself, variations too
+const pnGo=n=>{const i=D.comps.findIndex(c=>c.n===n);if(i<0)return;hide();LOC.hash='comps';setTimeout(()=>(cptOn?vbOpen:vbList)(i),60);};   // opens the comp itself, variations too
 const pnLine=t=>{const m=String(t).match(/^(.*?):\s*(.*?) → (.*)$/),m2=String(t).match(/^(.*?) → (.*)$/);
   return m?`<span class="o">${esc(m[1])}:</span> <span class="v">${esc(m[2])}</span> <span class="a">→</span> ${pnNew(m[3])}`:m2?`<span class="v">${esc(m2[1])}</span> <span class="a">→</span> ${pnNew(m2[2])}`:esc(t);};
 const pnTri=d=>d==='buff'?'▲':d==='nerf'?'▼':d==='adjust'?'◆':'';
@@ -3630,7 +3659,7 @@ const buildCollab=()=>{cvBuilt=true;const T=document.getElementById('cvt');
     const t=e.target.closest('[data-cvt]');if(t){cvTier=t.dataset.cvt;applyCollab();return;}
     const n=e.target.closest('[data-cvk]:not(a)');if(n){if(cur===n&&Date.now()-tipT>450)hide();else showCvT(n);return;}
     const a=e.target.closest('.cb-c');if(!a)return;e.preventDefault();hide();
-    location.hash='comps';setTimeout(()=>{const q=document.getElementById('q');q.value=a.dataset.cn;q.dispatchEvent(new Event('input'));},0);});
+    LOC.hash='comps';setTimeout(()=>{const q=document.getElementById('q');q.value=a.dataset.cn;q.dispatchEvent(new Event('input'));},0);});
   document.getElementById('cvsw').addEventListener('click',e=>{const b=e.target.closest('[data-cvw]');if(!b||b.dataset.cvw===cvView)return;cvView=b.dataset.cvw;try{localStorage.setItem('bamboo.collabview',cvView);}catch(x){}applyCollab();});
   cvPH.addEventListener('change',applyCollab);applyCollab();};
 q3.addEventListener('input',applyCollab);
@@ -3649,14 +3678,14 @@ if(D.cl&&D.cl.length){const b=document.getElementById('clb'),m=document.getEleme
   m.addEventListener('keydown',e=>{if(e.key!=='Tab')return;const F=[...m.querySelectorAll('button,a[href]')],l=F[F.length-1],a=document.activeElement;if(e.shiftKey?a===F[0]:a===l){e.preventDefault();(e.shiftKey?l:F[0]).focus();}});   // Tab stays inside the window
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden)close();});}
 // ---- "NEW" badges on nav tabs (ImpetuousPanda 18 Dec): newest changelog entry with a "tab" field (last 3 days, like the What's new list); gone once this browser opens that tab
-/* old #calendar links -> #esports */function escRedir(){const h=location.hash;if(h==='#calendar'||h.startsWith('#calendar?'))history.replaceState(null,'','#esports'+h.slice(9));}escRedir();addEventListener('hashchange',escRedir);
+/* old #calendar links -> #esports */function escRedir(){const h=LOC.hash;if(h==='#calendar'||h.startsWith('#calendar?'))LOC.rep('#esports'+h.slice(9));}escRedir();addEventListener('hashchange',escRedir);
 const NB=D.nb||{},NBT={ladder:['ladb','ladm'],tips:['tipsb','tipsm'],collab:['colb','colm'],patch:['patb','patm'],loot:['lootb','lootm'],artifacts:['artb','artm'],unitdex:['uib'],calendar:['calb','calm']};
 let nbSeenM={};try{nbSeenM=JSON.parse(localStorage.getItem('bamboo.seen')||'{}')||{};}catch(e){}
 function nbDraw(){Object.entries(NBT).forEach(([k,ids])=>{const on=!!NB[k]&&nbSeenM[k]!==NB[k][0]&&Date.now()-Date.parse(NB[k][0].slice(0,10)+'T00:00:00')<3*864e5;ids.forEach(id=>{const el=document.getElementById(id);if(!el)return;let b=el.querySelector('.nbg');
   if(on&&!b){b=document.createElement('span');b.className='nbg';b.textContent='NEW';b.setAttribute('aria-hidden','true');el.appendChild(b);el.classList.add('hasnb');}
   if(b){b.hidden=!on;el.classList.toggle('hasnb',on);if(on)el.title=(el.getAttribute('aria-label')||I18N.raw(el).replace('NEW','').trim())+' · New: '+NB[k][1];}});});}
 function nbSeen(k){if(!NB[k]||nbSeenM[k]===NB[k][0])return;nbSeenM[k]=NB[k][0];try{localStorage.setItem('bamboo.seen',JSON.stringify(nbSeenM));}catch(e){}nbDraw();}
-function nbRoute(){const h=location.hash.slice(1).split('?')[0];if(['tips','collab','patch','loot','artifacts','esports'].includes(h))nbSeen(h==='esports'?'calendar':h);else if(h==='ladder')nbSeen('ladder');else if(/cost/.test(h))nbSeen('unitdex');}
+function nbRoute(){const h=LOC.hash.slice(1).split('?')[0];if(['tips','collab','patch','loot','artifacts','esports'].includes(h))nbSeen(h==='esports'?'calendar':h);else if(h==='ladder')nbSeen('ladder');else if(/cost/.test(h))nbSeen('unitdex');}
 ['ladb','ladm'].forEach(id=>{const el=document.getElementById(id);if(el)el.addEventListener('click',()=>nbSeen('ladder'));});
 nbDraw();nbRoute();addEventListener('hashchange',nbRoute);
 // ---- artifact page (#artifacts) ----
@@ -3669,8 +3698,8 @@ const AP_GROUPS=()=>{const A=D.artp.a;if(D.artp.tiered)return [['S','S tier',A.f
 const AP_TC={S:'#e57373','A+':'#ec8a5e',A:'#f0a95e',B:'#f2cd5c','–':'#777','9+':'#8fd14f','4–8':'#6fa8dc','1–3':'#888'};
 let apSub='tier';
 const AP_URL={tier:'',comp:'?v=comp',holders:'?v=map'};   // each view has its own address
-const apFromURL=()=>{const h='?'+(location.hash.split('?')[1]||''),k=Object.keys(AP_URL).find(k=>AP_URL[k]&&AP_URL[k]===h);apSub=k||'tier';};
-const apToURL=()=>{const h='#artifacts'+AP_URL[apSub];if(HB()==='artifacts'&&location.hash!==h)history.replaceState(null,'',h);};
+const apFromURL=()=>{const h='?'+(LOC.hash.split('?')[1]||''),k=Object.keys(AP_URL).find(k=>AP_URL[k]&&AP_URL[k]===h);apSub=k||'tier';};
+const apToURL=()=>{const h='#artifacts'+AP_URL[apSub];if(HB()==='artifacts'&&LOC.hash!==h)LOC.rep(h);};
 const AP_SUBS=[['tier','Tier list'],['comp','Artifacts by comp'],['holders','Value Map']];
 const apSubBar=()=>`<nav class="ap-subs">${AP_SUBS.map(([k,l])=>`<button type="button" data-aps="${k}" class="${apSub===k?'on':''}">${l}</button>`).join('')}</nav>`;
 const apTI=t=>['S','A+','A','B'].indexOf(t);
@@ -3749,7 +3778,7 @@ function adxMain(detail,hr){const a=D.artp.a.find(x=>x.n===apSel)||D.artp.a[0];
 function adxWire(v){if(v.dataset.adxon)return;v.dataset.adxon=1;
   v.addEventListener('click',e=>{const r=e.target.closest('[data-adx]');if(r&&!e.target.closest('[data-apu]')){apSel=r.dataset.adx;hide();buildArtp();return;}
     const so=e.target.closest('[data-adxsort]');if(so){adxSort=so.dataset.adxsort;adxList();return;}
-    const gc=e.target.closest('[data-dxcomp]');if(gc){const cn=gc.dataset.dxcomp;hide();location.hash='comps';setTimeout(()=>{const q=document.getElementById('q');q.value=cn;q.dispatchEvent(new Event('input'));scrollTo(0,0);},0);}});
+    const gc=e.target.closest('[data-dxcomp]');if(gc){const cn=gc.dataset.dxcomp;hide();LOC.hash='comps';setTimeout(()=>{const q=document.getElementById('q');q.value=cn;q.dispatchEvent(new Event('input'));scrollTo(0,0);},0);}});
   v.addEventListener('input',e=>{if(e.target.id==='adxq'){adxQ=e.target.value;adxList();}});}
 ADX_PH.addEventListener('change',()=>{if(HB()==='artifacts'&&D.artp){document.getElementById('apv').innerHTML='';buildArtp();}});
 // icons on the Value Map that would cover each other are pushed apart, left/right first
@@ -3812,7 +3841,7 @@ function apWire(v){
   if(!v.dataset.on){v.dataset.on=1;
     v.addEventListener('input',e=>{if(e.target.id==='apbq'){apbQ=e.target.value;document.getElementById('apbl').innerHTML=apbList();}});
     v.addEventListener('click',e=>{const t=e.target.closest('[data-apbt]');if(t){apbT=t.dataset.apbt;document.getElementById('apbl').innerHTML=apbList();return;}
-      const n=e.target.closest('[data-apcn]');if(n){hide();location.hash='comps';setTimeout(()=>{const q=document.getElementById('q');q.value=n.dataset.apcn;q.dispatchEvent(new Event('input'));scrollTo(0,0);},0);}});
+      const n=e.target.closest('[data-apcn]');if(n){hide();LOC.hash='comps';setTimeout(()=>{const q=document.getElementById('q');q.value=n.dataset.apcn;q.dispatchEvent(new Event('input'));scrollTo(0,0);},0);}});
     v.addEventListener('click',e=>{const lt=e.target.closest('[data-aplt]');if(lt){const bx=v.querySelector('.ap-lbox');if(bx){bx.hidden=!bx.hidden;lt.setAttribute('aria-expanded',String(!bx.hidden));lt.textContent=bx.hidden?'Ladder stats ▾':'Ladder stats ▴';}return;}
       const vp=e.target.closest('.vm-p');if(vp&&matchMedia('(hover:none)').matches&&!(vp.dataset.armed==='1'&&tip.classList.contains('on'))){v.querySelectorAll('.vm-p[data-armed]').forEach(x=>delete x.dataset.armed);vp.dataset.armed='1';apShowA(vp,true);return;}
       const dt=e.target.closest('.mx-dot[data-apd]');if(dt){cur===dt&&Date.now()-tipT>450?hide():apShowD(dt);return;}const sb=e.target.closest('[data-aps]');if(sb){apSub=sb.dataset.aps;hide();buildArtp();return;}if(e.target.closest('[data-apx]')){apSheetX();return;}const b=e.target.closest('[data-apa]');if(b&&ADX_PH.matches){apSheet(b.dataset.apa);return;}if(b){apSel=b.dataset.apa;apSub='tier';hide();buildArtp();if(innerWidth<900)document.querySelector('.ap-det')?.scrollIntoView({behavior:'smooth',block:'start'});return;}
@@ -4348,7 +4377,7 @@ const ltIcon=(t,s)=>t.tic!=null?`<span class="li ic" style="width:${s}px;height:
     const hands=t.sections.filter(s=>s.odds==='Hand'),rest=t.sections.filter(s=>s.odds!=='Hand');
     return `<section class="lt-p" id="lt-${t.id}" style="flex-grow:0;max-width:980px">${head(t)}<div class="lt-cols"><div class="lt-col">${rest.map(sec).join('')}</div>${hands.length?`<div class="lt-col">${hands.map(sec).join('')}</div>`:''}</div></section>`;};
   const order=['true-damage','hyperpop','8-bit','twisted-fate','seraphine','unearthed-treasure','cheat-code','prismatic-tours','we-stick-together','high-rolling','encounters','beat-drop','scuttle-party','gold-subscription','trait-ladder'],ts=[...LT.t].sort((a,b)=>((order.indexOf(a.id)+1||99)-(order.indexOf(b.id)+1||99)));
-  const id=new URLSearchParams(location.hash.split('?')[1]||'').get('t')||ts[0].id,cur_=ts.find(x=>x.id===id)||ts[0];
+  const id=new URLSearchParams(LOC.hash.split('?')[1]||'').get('t')||ts[0].id,cur_=ts.find(x=>x.id===id)||ts[0];
   const tb=x=>`<button type="button" class="lt-tab" data-id="${x.id}" aria-pressed="${x===cur_}">${ltIcon(x,34)}<span><small>${esc(x.kind)}</small>${esc(x.name)}</span></button>`;
   const TR={Silver:0,Gold:1,Prismatic:2},CATS=[['Augment','Augments'],['Trait','Traits'],['Unit','Champions'],['Encounter','Encounters'],['System','Odds']],kd=x=>x.id==='encounters'?'System':x.kind;
   const srt=xs=>xs.sort((a,b)=>a.kind==='Augment'&&b.kind==='Augment'?((TR[a.tier]??9)-(TR[b.tier]??9)||a.name.localeCompare(b.name)):a.name.localeCompare(b.name));
@@ -4359,7 +4388,7 @@ const ltIcon=(t,s)=>t.tic!=null?`<span class="li ic" style="width:${s}px;height:
   if(!v.dataset.on){v.dataset.on=1;v.addEventListener('pointerover',e=>{const el=e.target.closest('[data-tip]');if(el&&e.pointerType!=='touch')show(el);});
     v.addEventListener('pointerout',e=>{const el=e.target.closest('[data-tip]');if(el&&!el.contains(e.relatedTarget)&&e.pointerType!=='touch')hide();});
     v.addEventListener('click',e=>{const el=e.target.closest('[data-tip]');if(!el)return;cur===el&&Date.now()-tipT>450?hide():show(el);});}
-  v.querySelectorAll('.lt-tab').forEach(b=>b.onclick=()=>{hide();history.replaceState(null,'','#loot?t='+b.dataset.id);buildLoot();});
+  v.querySelectorAll('.lt-tab').forEach(b=>b.onclick=()=>{hide();LOC.rep('#loot?t='+b.dataset.id);buildLoot();});
   v.querySelectorAll('.lt-dd').forEach(d=>d.addEventListener('toggle',()=>{if(d.open){v.querySelectorAll('.lt-dd').forEach(o=>{if(o!==d)o.open=false;});ltFit(d);}}));
   if(!document.body.dataset.ltdd){document.body.dataset.ltdd=1;document.addEventListener('click',e=>{if(!e.target.closest('.lt-dd'))document.querySelectorAll('.lt-dd[open]').forEach(d=>d.open=false);});}};
 // ---- Set 19 calendar (#calendar) ----
@@ -4525,7 +4554,7 @@ if(V==='c'){addEventListener('resize',()=>{if(box.offsetParent)render();});new R
 // #three-cost, #four-five-cost, #three-four-five-cost, ...
 const CW={'1':'one','2':'two','3':'three','4':'four','5':'five'};
 const VH=k=>k.split('').map(c=>CW[c]).join('-')+'-cost';
-const HB=()=>location.hash.slice(1).split('?')[0];   // view part of the address, e.g. 'comps', 'four-cost'
+const HB=()=>LOC.hash.slice(1).split('?')[0];   // view part of the address, e.g. 'comps', 'four-cost'
 const costsFromHash=()=>{const h=HB();if(!/-cost$/.test(h))return [];
   const cs=Object.keys(CW).filter(c=>h.slice(0,-5).split('-').includes(CW[c]));return cs;};
 let shownKey=null;
@@ -4621,15 +4650,15 @@ let tpBuilt=false;
 const tpIco=t=>{const i=tipIcon(t,'tpu'),c=t[7]&&D.comps.find(x=>x.n===t[7]);if(!i||!c)return i;return`<span class="tpuw" tabindex="0" title="">${i}<a class="tpcc" href="#comps" data-cn="${esc(c.n)}" style="--tb:${TB[c.t]||'#999'}"><span class="ic" style="${pos(c.c[1])};border-color:${CC[c.c[2]]||'#555'}"></span><span class="tpcn"><b>${esc(c.n)}</b><em><s>${esc(c.t)}</s>${esc(c.l||'')}</em></span><span class="tpgo">Open &rarr;</span></a></span>`;};
 const tInC=(t,c)=>!c||t[0]===c||(c==='Comps'&&!!t[7]);   // Comps chip: category Comps + every tip tied to a comp
 const tpComp=t=>{const c=t[7]&&D.comps.find(x=>x.n===t[7]);return c?`<a class="tpcp" href="#comps" data-cn="${esc(c.n)}" title="Open ${esc(c.n)}"><span class="ic" style="${pos(c.c[1])};border-color:${CC[c.c[2]]||'#555'}"></span>${esc(c.n)}</a>`:'';};
-const tipCat=()=>{const c=decodeURIComponent((location.hash.split('?c=')[1]||'').split('&')[0]).toLowerCase();return [...document.querySelectorAll('#tpv .tpf button')].map(b=>b.dataset.c).find(x=>x.toLowerCase()===c)||'';};   // #tips?c=augments
+const tipCat=()=>{const c=decodeURIComponent((LOC.hash.split('?c=')[1]||'').split('&')[0]).toLowerCase();return [...document.querySelectorAll('#tpv .tpf button')].map(b=>b.dataset.c).find(x=>x.toLowerCase()===c)||'';};   // #tips?c=augments
 const tipFilter=()=>{const c=tipCat();document.querySelectorAll('#tpv .tpf button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.c===c)));document.querySelectorAll('#tpv .tpc').forEach(x=>x.hidden=!tInC(TIPS[+x.dataset.i],c));};
 addEventListener('hashchange',()=>{if(HB()==='tips'&&tpBuilt)tipFilter();});
 const buildTips=()=>{tpBuilt=true;const cats=Object.keys(TCAT).filter(c=>TIPS.some(t=>tInC(t,c))).concat([...new Set(TIPS.map(t=>t[0]))].filter(c=>!TCAT[c]));
   document.getElementById('tpv').innerHTML=`<div class="tph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3.5" width="18" height="16" rx="2"/><circle cx="12" cy="11.5" r="4"/><path d="M12 7.5v1.6M12 13.9v1.6M8 11.5h1.6M14.4 11.5H16M6 19.5v1.5M18 19.5v1.5"/></svg><div><h2>The Tech Vault${I18N.eo}</h2><p>Learn new tech: short, practical tips to gain an edge</p></div><div class="tpf" role="group" aria-label="Filter tech"><button type="button" data-c="">All</button>${cats.map(c=>`<button type="button" data-c="${esc(c)}">${esc(c)}</button>`).join('')}</div></div>
   <div class="tpg">${TIPS.map((t,i)=>[t,i]).sort((a,b)=>(b[0][5]||'').localeCompare(a[0][5]||'')||a[1]-b[1]).map(([t,i])=>`<div class="tpc" data-i="${i}" style="--c:${TCAT[t[0]]||'#a9b59c'}">${tpIco(t)}<div class="tpb"><div class="tpt"${t[5]?` title="Added ${esc(new Date(t[5]).toLocaleDateString())}"`:''}><span>${esc(t[0])}</span>${tipNew(t[5])?'<b>New</b>':''}</div><div class="tpx">${tmd(t[1])}</div>${t[2]==null?tpComp(t):''}</div></div>`).join('')}</div>`;
   tipFilter();
-  document.querySelectorAll('#tpv .tpf button').forEach(b=>b.addEventListener('click',()=>{history.replaceState(null,'','#tips'+(b.dataset.c?'?c='+encodeURIComponent(b.dataset.c.toLowerCase()):''));tipFilter();}));
-  document.getElementById('tpv').addEventListener('click',e=>{const w=e.target.closest('.tpuw');if(w&&!e.target.closest('.tpcc')){document.querySelectorAll('#tpv .tpuw.on').forEach(x=>x!==w&&x.classList.remove('on'));w.classList.toggle('on');return;}const a=e.target.closest('.tpcp,.tpcc');if(!a)return;e.preventDefault();location.hash='comps';setTimeout(()=>{const q=document.getElementById('q');q.value=a.dataset.cn;q.dispatchEvent(new Event('input'));},0);});};
+  document.querySelectorAll('#tpv .tpf button').forEach(b=>b.addEventListener('click',()=>{LOC.rep('#tips'+(b.dataset.c?'?c='+encodeURIComponent(b.dataset.c.toLowerCase()):''));tipFilter();}));
+  document.getElementById('tpv').addEventListener('click',e=>{const w=e.target.closest('.tpuw');if(w&&!e.target.closest('.tpcc')){document.querySelectorAll('#tpv .tpuw.on').forEach(x=>x!==w&&x.classList.remove('on'));w.classList.toggle('on');return;}const a=e.target.closest('.tpcp,.tpcc');if(!a)return;e.preventDefault();LOC.hash='comps';setTimeout(()=>{const q=document.getElementById('q');q.value=a.dataset.cn;q.dispatchEvent(new Event('input'));},0);});};
 // "Did you know?" under an opened comp: a random tip (not tied to the comp)
 const pickTip=(rel,not)=>{if(!TIPS.length)return -1;const pool=(rel.length&&Math.random()<.7?rel:TIPS.map((_,i)=>i)).filter(i=>i!==not);const p=pool.length?pool:TIPS.map((_,i)=>i);return p[Math.floor(Math.random()*p.length)];};
 const relTips=X=>{const j=JSON.stringify(X);return TIPS.map((t,i)=>t[3]&&j.includes('"'+t[3]+'"')?i:-1).filter(i=>i>=0);};
@@ -4727,24 +4756,24 @@ function dxMode(on,save){dxOn=on;on=on&&!DXPH.matches;document.documentElement.c
   if(on)dxRender();}
 function dexRoute(cs){if(!cs){document.documentElement.classList.remove('dexm');return;}
   const k=cs.includes('4')?4:+cs[0];if(k!==dxCost){dxCost=k;if(!dxQ)dxSel=null;}dxMode(dxOn,false);}
-document.querySelectorAll('.uvm button').forEach(b=>b.addEventListener('click',()=>{if(HB()==='comp-items')return;dxMode(b.dataset.uv==='dex',true);if(dxOn&&costsFromHash().length>1)location.hash=VH(String(dxCost));}));
+document.querySelectorAll('.uvm button').forEach(b=>b.addEventListener('click',()=>{if(HB()==='comp-items')return;dxMode(b.dataset.uv==='dex',true);if(dxOn&&costsFromHash().length>1)LOC.hash=VH(String(dxCost));}));
 document.getElementById('dexv').addEventListener('click',e=>{
-  const t=e.target.closest('[data-dxc]');if(t){dxQ='';const q=document.getElementById('dxq');if(q)q.value='';const k=+t.dataset.dxc;if(k===dxCost&&costsFromHash().length===1){dxSel=null;dxRender();}else location.hash=VH(String(k));return;}
+  const t=e.target.closest('[data-dxc]');if(t){dxQ='';const q=document.getElementById('dxq');if(q)q.value='';const k=+t.dataset.dxc;if(k===dxCost&&costsFromHash().length===1){dxSel=null;dxRender();}else LOC.hash=VH(String(k));return;}
   const r=e.target.closest('[data-dxu]');if(r){const same=r.dataset.dxu===dxSel;dxSel=r.dataset.dxu;document.querySelectorAll('#dxlist .dx-row').forEach(x=>x.setAttribute('aria-pressed',String(x===r)));if(!same)dxDetail();if(innerWidth<900)document.getElementById('dxmain').scrollIntoView({behavior:'smooth',block:'start'});return;}
-  const gc=e.target.closest('[data-dxcomp]');if(gc){const cn=gc.dataset.dxcomp;location.hash='comps';setTimeout(()=>{const q=document.getElementById('q');q.value=cn;q.dispatchEvent(new Event('input'));scrollTo(0,0);},0);return;}
+  const gc=e.target.closest('[data-dxcomp]');if(gc){const cn=gc.dataset.dxcomp;LOC.hash='comps';setTimeout(()=>{const q=document.getElementById('q');q.value=cn;q.dispatchEvent(new Event('input'));scrollTo(0,0);},0);return;}
   const fm=e.target.closest('[data-dxf]');if(fm&&dxSel){fm.dataset.dxf==='norm'?dxNorm.add(dxSel):dxNorm.delete(dxSel);dxList();dxDetail();return;}
   if(e.target.closest('[data-dxclear]')){dxQ='';document.getElementById('dxq').value='';dxList();return;}
   if(e.target.closest('.dx-fh')){dxShut=!dxShut;try{localStorage.setItem('bamboo.dexstats',dxShut?'0':'1');}catch(x){}const f=document.getElementById('dxfifa');f.classList.toggle('shut',dxShut);f.querySelector('.dx-fh').setAttribute('aria-expanded',String(!dxShut));}});
 document.getElementById('dexv').addEventListener('pointerover',e=>{const r=e.target.closest('[data-dxu]');if(r)dxPre(r.dataset.dxu);});
 {const dv=document.getElementById('dexv'),ae=e=>e.target.closest&&e.target.closest('[data-au] [data-tip],.dx-trc[data-tip]');/*abx-dex*//*dxtrt*/dv.addEventListener('pointerover',e=>{const el=ae(e);if(el&&e.pointerType!=='touch')show(el);});dv.addEventListener('pointerout',e=>{const el=ae(e);if(el&&!el.contains(e.relatedTarget)&&e.pointerType!=='touch')hide();});dv.addEventListener('click',e=>{const el=ae(e);if(!el)return;cur===el&&Date.now()-tipT>450?hide():show(el);});}
 document.getElementById('dexv').addEventListener('focusin',e=>{const r=e.target.closest('[data-dxu]');if(r)dxPre(r.dataset.dxu);});
-DXPH.addEventListener('change',()=>{if(costsFromHash().length){dxMode(dxOn,false);if(!DXPH.matches&&dxOn&&costsFromHash().length>1)location.hash=VH(String(dxCost));requestAnimationFrame(refit2);}});
+DXPH.addEventListener('change',()=>{if(costsFromHash().length){dxMode(dxOn,false);if(!DXPH.matches&&dxOn&&costsFromHash().length>1)LOC.hash=VH(String(dxCost));requestAnimationFrame(refit2);}});
 document.getElementById('dexv').addEventListener('input',e=>{if(e.target.id==='dxq'){dxQ=e.target.value;dxList();}});
 // ---- Tier list Dex (PROTOTYPE, preview build only): comps listed on the left by tier tab (S+A, B, C, H, X), sortable by
 // ladder average placement; the selected comp fills the right side with everything the expanded comp view shows today.
 // filters: All (default), S+A, B, C, X (X opens the Hero comps too) and ★ favourites (same favourites as the tier list table)
 const CXT=[['DEF','Default',['S','A','B'],'#8fd14f'],['ALL','All',['S','A','B','C','X'],'#8fd14f'],['C','C',['C'],TB.C],['X','X',['X'],TB.X]];   // Default = S + A + B tiers
-let cxAuto=false;   // Dex opened by clicking a comp (not by the Dex button): not saved, and leaving the tier list goes back to the saved view (ImpetuousPanda 18 Dec)
+let cxAuto=false,cxPick=false;   // Dex opened by clicking a comp (not by the Dex button): not saved, and leaving the tier list goes back to the saved view (ImpetuousPanda 18 Dec)
 let cxOn=false,cxTab='DEF',cxSel=null,cxQ='',cxSort='tier',cxFav=false;
 try{cxOn=localStorage.getItem('bamboo.cview3')==='on';}catch(e){cxOn=false;}   // compact is the default view (ImpetuousPanda 18 Dec); Dex only once picked   // sort always starts on tier order
 /*cxvar*/let cxVar=null,cxVG=null;
@@ -4834,7 +4863,7 @@ function cxRender(){const v=document.getElementById('cdx');if(!v.dataset.b){v.da
     <label for="cxq" style="position:absolute;left:-9999px">Search all comps</label><input id="cxq" class="dx-q" type="search" placeholder="Search a comp or carry" autocomplete="off"><div class="dx-qn" id="cxqn" hidden></div></div><div class="cx-lh"><span id="cxcount"></span><span class="cx-sorts" role="group" aria-label="Sort comps"><button type="button" data-cxsort="tier" aria-pressed="true" title="Tier list order"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M9 16l3-8 3 8M10.2 13h3.6" stroke-linecap="round"/></svg>Tier order</button><button type="button" data-cxsort="avg" aria-pressed="false" title="Sort by ladder average placement"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4v16M8 20l-4-4M8 20l4-4M16 20V4M16 4l-4 4M16 4l4 4"/></svg>Sort by avg</button></span></div><div class="dx-list" id="cxlist"></div></aside><div class="cx-main" id="cxmain"></div>`;}
   cxList();if(cxSel==null){const r=document.querySelector('#cxlist .cx-row');if(r){cxSel=+r.dataset.cxi;if(r.dataset.cxsv!=null)cxVar=+r.dataset.cxsv;cxPress();}}
   cxDetail();}
-function cxMode(on,save){cxOn=on;cxAuto=false;on=on&&!DXPH.matches;document.documentElement.classList.toggle('cdx',on);
+function cxMode(on,save){cxOn=on;cxAuto=cxPick=false;adr();on=on&&!DXPH.matches;document.documentElement.classList.toggle('cdx',on);
   document.querySelectorAll('.vmode button[data-cv]').forEach(b=>b.setAttribute('aria-pressed',String(on)));
   if(on)document.querySelectorAll('.vmode button[data-vm]').forEach(b=>b.setAttribute('aria-pressed','false'));
   if(save){try{localStorage.setItem('bamboo.cview3',on?'on':'off');}catch(e){}}
@@ -4848,8 +4877,8 @@ document.querySelectorAll('.vmode button[data-vm]').forEach(b=>b.addEventListene
     if(e.target.closest('[data-cxfav]')){cxFav=!cxFav;cxList();return;}
     const t=e.target.closest('[data-cxt]');if(t){cxFav=false;cxQ='';document.getElementById('cxq').value='';cxTab=t.dataset.cxt;cxList();document.getElementById('cxlist').scrollTop=0;return;}
     {const sb=e.target.closest('[data-cxsort]');if(sb){if(sb.dataset.cxsort===cxSort)return;cxSort=sb.dataset.cxsort;cxList();document.getElementById('cxlist').scrollTop=0;return;}}
-    const vb=e.target.closest('[data-cxv]');if(vb){const k=+vb.dataset.cxv;if(k!==cxCur()){cxVar=k;hide();cxDetail();cxPress();}return;}   // variation tab: swap the comp view in place
-    const r=e.target.closest('[data-cxi]');if(r){const pc=cxCur(),sv=r.dataset.cxsv;cxSel=+r.dataset.cxi;cxVar=sv!=null?+sv:(pc!=null&&cxPar(pc)===cxSel&&!document.querySelector(`#cxlist [data-cxsv="${pc}"]`)?pc:null);cxPress();if(cxCur()!==pc){hide();cxDetail();}if(innerWidth<900)document.getElementById('cxmain').scrollIntoView({behavior:'smooth',block:'start'});return;}
+    const vb=e.target.closest('[data-cxv]');if(vb){const k=+vb.dataset.cxv;if(k!==cxCur()){cxVar=k;cxPick=true;adr();hide();cxDetail();cxPress();}return;}   // variation tab: swap the comp view in place
+    const r=e.target.closest('[data-cxi]');if(r){cxPick=true;adr();const pc=cxCur(),sv=r.dataset.cxsv;cxSel=+r.dataset.cxi;cxVar=sv!=null?+sv:(pc!=null&&cxPar(pc)===cxSel&&!document.querySelector(`#cxlist [data-cxsv="${pc}"]`)?pc:null);cxPress();if(cxCur()!==pc){hide();cxDetail();}if(innerWidth<900)document.getElementById('cxmain').scrollIntoView({behavior:'smooth',block:'start'});return;}
     if(e.target.closest('[data-cxclear]')){cxQ='';document.getElementById('cxq').value='';cxList();return;}
     const x=e.target.closest('[data-xb]');if(x){cur===x&&Date.now()-tipT>450?hide():showXB(x);return;}
     const k=e.target.closest('.carry,.key[data-it]');if(k){cur===k&&Date.now()-tipT>450?hide():showItems(k);return;}
@@ -4875,7 +4904,7 @@ setTimeout(()=>cxMode(cxOn,false),0);
 const cibar=document.getElementById('cibar');
 const LDV=['v-comps','v-items','v-cal','v-collab','v-patch','v-gp','v-loot','v-artp','v-tips'];
 let ldSrcSet=false;
-function ldOpen(){const f=document.getElementById('ldf'),n=cxRen(decodeURIComponent((location.hash.split('?c=')[1]||'').split('&')[0]));
+function ldOpen(){const f=document.getElementById('ldf'),n=cxRen(decodeURIComponent((LOC.hash.split('?c=')[1]||'').split('&')[0]));
   if(!ldSrcSet){ldSrcSet=true;f.src='ladder.html?embed=1'+I18N.q+(n?'#c='+encodeURIComponent(n):'');}
   else if(n&&f.contentWindow)f.contentWindow.postMessage({bamboo:'ldopen',n},'*');
   ldView();}
@@ -4886,9 +4915,9 @@ addEventListener('message',e=>{const d=e.data||{},f=document.getElementById('ldf
   else if(d.bamboo==='ldscroll'){scrollTo({top:f.getBoundingClientRect().top+scrollY+d.y-12,behavior:d.smooth?'smooth':'auto'});}});
 const route=()=>{if(HB()==='ladder'){hide();cibar.hidden=true;LDV.forEach(id=>{const v=document.getElementById(id);if(v)v.hidden=true;});document.getElementById('v-lad').hidden=false;
     ['ban','uib','colb','colm','calb','calm','patb','patm','gpb','lootb','lootm','artb','artm','tipsb','tipsm'].forEach(id=>{const b=document.getElementById(id);if(b)b.removeAttribute('aria-current');});
-    ['ladb','ladm'].forEach(id=>{const b=document.getElementById(id);if(b)b.setAttribute('aria-current','page');});document.documentElement.classList.remove('uiv');ldOpen();if(!/\?c=/.test(location.hash))scrollTo(0,0);return;}
+    ['ladb','ladm'].forEach(id=>{const b=document.getElementById(id);if(b)b.setAttribute('aria-current','page');});document.documentElement.classList.remove('uiv');ldOpen();if(!/\?c=/.test(LOC.hash))scrollTo(0,0);return;}
   document.getElementById('v-lad').hidden=true;['ladb','ladm'].forEach(id=>{const b=document.getElementById(id);if(b)b.removeAttribute('aria-current');});
-const ci=HB()==='comp-items'?compItems(decodeURIComponent((location.hash.split('?c=')[1]||'').split('&')[0])):null;
+const ci=HB()==='comp-items'?compItems(decodeURIComponent((LOC.hash.split('?c=')[1]||'').split('&')[0])):null;
   document.documentElement.classList.toggle('uiv',costsFromHash().length>0);
   const cs=ci?['c']:costsFromHash(),cal=HB()==='esports',loot=HB()==='loot',tips=HB()==='tips',artp=HB()==='artifacts'&&!!D.artp,col=HB()==='collab',pat=HB()==='patch',gp=HB()==='gameplan';hide();
   cibar.hidden=!ci;sfv.hidden=!(ci&&(sfOn||plOn()));if(sfv.hidden||plOn())sfbar.hidden=true;document.getElementById('v-items').classList.toggle('sfon',!sfv.hidden);document.querySelector('#v-items .bar').classList.toggle('cimode',!!ci);
@@ -4925,7 +4954,7 @@ const ci=HB()==='comp-items'?compItems(decodeURIComponent((location.hash.split('
 {const cb=document.querySelector('nav .costs')||document.querySelector('.costs'),ib=document.querySelector('#v-items .bar');if(cb&&ib){cb.classList.add('tcosts');cb.querySelectorAll('.vbtn').forEach(b=>{b.style.setProperty('--c',CC[+b.dataset.c]||'#888');b.setAttribute('aria-label',b.dataset.c+' cost');});cb.setAttribute('aria-label','Unit costs shown in the table');ib.insertBefore(cb,ib.firstChild);}}
 document.querySelectorAll('.vbtn').forEach(b=>b.addEventListener('click',()=>{const cs=new Set(costsFromHash());
   cs.has(b.dataset.c)?cs.delete(b.dataset.c):cs.add(b.dataset.c);
-  const key=['1','2','3','4','5'].filter(c=>cs.has(c)).join('');if(key)location.hash=VH(key);}));   // the last cost stays on
+  const key=['1','2','3','4','5'].filter(c=>cs.has(c)).join('');if(key)LOC.hash=VH(key);}));   // the last cost stays on
 addEventListener('hashchange',route);
 // very wide screens, comps view: move Unit Itemization into the empty space above the table,
 // between the end of the search / 2-1 strip and the zoom buttons
@@ -4993,20 +5022,21 @@ const SHARE_BASE=(()=>{try{if(window.top!==window)return 'https://claude.ai/arti
 const shareURL=()=>{const v=HB()||'comps',p=new URLSearchParams();
   if(costsFromHash().length){if(q2.value.trim())p.set('q',q2.value.trim());if(rf.size)p.set('r',[...rf].join(','));}
   else if(v==='comps'){if(qi.value.trim())p.set('q',qi.value.trim());if(tf.size)p.set('t',[...tf].join(','));if(favOnly&&favs.size)p.set('fav',[...favs].join('|'));}
-  if(v==='comp-items'){const n=(location.hash.split('?c=')[1]||'').split('&')[0];if(n)p.set('c',decodeURIComponent(n));}
-  const ps=p.toString().replace(/\+/g,'%20');return SHARE_BASE+'#'+v+(ps?'?'+ps:'');};
+  if(v==='comp-items'){const n=(LOC.hash.split('?c=')[1]||'').split('&')[0];if(n)p.set('c',decodeURIComponent(n));}
+  const ps=p.toString().replace(/\+/g,'%20'),h='#'+v+(ps?'?'+ps:'');
+  if(LOC.on)return location.origin+(cAt()>=0?location.pathname:LOC.path(h)||'/'+h);return SHARE_BASE+h;};
 document.querySelectorAll('.share').forEach(b=>b.addEventListener('click',async()=>{const u=shareURL();let ok=false;
   try{await navigator.clipboard.writeText(u);ok=true;}catch(e){try{const t=document.createElement('textarea');t.value=u;document.body.appendChild(t);t.select();ok=document.execCommand('copy');t.remove();}catch(e2){}}
   const sp=b.querySelector('span');sp.textContent=ok?'Link copied':'Copy failed';b.classList.add('ok');if(!ok)prompt('Copy this link:',u);
   setTimeout(()=>{sp.textContent='Share';b.classList.remove('ok');},1800);}));
 // opening a shared link: apply its search / filters once
-const applyParams=()=>{if(['comp-items','esports','tips'].includes(HB()))return;   // ?c= is the comp (or the Tech Vault filter): it stays in the address, so a reload keeps it
-  const ps=new URLSearchParams(location.hash.split('?')[1]||'');if(![...ps.keys()].length)return;
+const applyParams=()=>{if(!costsFromHash().length&&!['','comps'].includes(HB()))return;   // the other tabs read their own part of the address (comp, table, view, filter): it stays there, so a reload keeps it
+  const ps=new URLSearchParams(LOC.hash.split('?')[1]||'');if(![...ps.keys()].length)return;
   if(costsFromHash().length){q2.value=ps.get('q')||'';rf.clear();(ps.get('r')||'').split(',').filter(Boolean).forEach(r=>rf.add(r));syncRoles();applyItems();}
   else{qi.value=ps.get('q')||'';q=qi.value.trim().toLowerCase();tf.clear();(ps.get('t')||'').split(',').map(t=>t==='H'?'X':t).filter(t=>tiers.includes(t)).forEach(t=>tf.add(t));
     document.querySelectorAll('.chip[data-t]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.t?tf.has(x.dataset.t):!tf.size));
     const fv=ps.get('fav');if(fv){fv.split('|').forEach(n=>favs.add(cxRen(n)));saveFavs();favOnly=true;}syncFavs();apply();syncA21();}
-  history.replaceState(null,'',location.href.split('?')[0].split('#')[0]+'#'+HB());};
+  LOC.rep('#'+HB());};
 // last updated stamp
 {const d=new Date(D.built),fmt=d.toLocaleString(undefined,{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
  const ago=()=>{const m=Math.round((Date.now()-d)/6e4);return m<1?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+'h ago':Math.round(m/1440)+' day'+(m<2880?'':'s')+' ago';};
@@ -5045,7 +5075,7 @@ const iconName=el=>{
   const t=el.dataset.tip;if(!t)return null;const a=t.split('|')[0];return a==='Collab'?null:a;};
 tbl.addEventListener('dblclick',e=>{const nm=e.target.closest('.name');if(nm&&!e.target.closest('.key,.fav,.tcb,.lvb')){const r=nm.closest('.row');
   if((D.xv&&D.xv[r.dataset.i])||!XM()){window.getSelection&&window.getSelection().removeAllRanges();return;}
-  location.hash='comp-items?c='+encodeURIComponent(D.comps[+r.dataset.i].n);return;}});
+  LOC.hash='comp-items?c='+encodeURIComponent(D.comps[+r.dataset.i].n);return;}});
 // ---- expanded comp view: double-click a comp name -> the table opens a space under that row
 function xvExtra(gi){if(xvOpen==null||!vis[xvOpen])return 0;const g=groups[gi];return g&&g[1].some(([c,i])=>String(i)===String(xvOpen))?xvH+2:0;}
 function posXV(){const el=document.getElementById('xv');if(!el||xvOpen==null)return;const sp=[...tbl.querySelectorAll('.xsp')].filter(s=>s.offsetParent);
@@ -5139,7 +5169,7 @@ const xvHTML=(i,alt)=>{const c=D.comps[i],X=alt?{...D.xv[i],b:alt.b,tr:alt.tr,l9
    ${(r=>dykHTML(pickTip(r,-1),r))(TIPS.map((t,k)=>t[7]===c.n?k:-1).filter(k=>k>=0))}
    <button class="xclose" type="button" aria-label="Close" title="Close (or double-click the comp name again)">✕</button></div>`;};
 var xvOpen=null,xvH=0;
-const closeXV=()=>{tbl.querySelectorAll('.row.xopen').forEach(r=>r.classList.remove('xopen'));tbl.querySelectorAll('.xsp').forEach(s=>s.remove());const el=document.getElementById('xv');if(el)el.remove();xvOpen=null;xvH=0;tbl.style.marginLeft=tbl.style.marginRight='';if(cptBackY!=null&&!cptHold)cptBack();};
+const closeXV=()=>{tbl.querySelectorAll('.row.xopen').forEach(r=>r.classList.remove('xopen'));tbl.querySelectorAll('.xsp').forEach(s=>s.remove());const el=document.getElementById('xv');if(el)el.remove();xvOpen=null;xvH=0;adr();tbl.style.marginLeft=tbl.style.marginRight='';if(cptBackY!=null&&!cptHold)cptBack();};
 const XM=()=>innerWidth<760;
 /*phvar*/function xvmVT(m,i){const g=cxGroups()[i],at=m.querySelector('.xmboard')||m.querySelector('.xms');if(!g||!at)return;
   const t=document.createElement('div');t.className='xvt';t.setAttribute('role','tablist');t.setAttribute('aria-label','Comp variations');
@@ -5164,10 +5194,10 @@ const XM=()=>innerWidth<760;
     +dykHTML(pickTip(tps,-1),tps);
   m=document.createElement('div');m.id='xvm';m.className='xmcx';m.style.setProperty('--lv',LV[c.l]||'#555');
   m.innerHTML=`<div class="xmh"><span class="xmt" style="background:${TB[c.t]||'#777'}">${esc(c.t)}</span><div><b>${esc(c.n)}</b><small>${esc(c.l)}</small></div><button type="button" class="fav xmfav" data-f="${i}" aria-pressed="${favs.has(c.n)}" aria-label="Favourite ${esc(c.n)}">${favs.has(c.n)?'★':'☆'}</button>${tcBtn(c,'xmtc')}<button type="button" class="xmx" aria-label="Close">✕</button></div><div class="xmb">${html}</div>`;xvmVT(m,i);
-  document.body.appendChild(m);document.documentElement.classList.add('xmopen');
+  document.body.appendChild(m);document.documentElement.classList.add('xmopen');adr();
   const VV=window.visualViewport,fitVV=()=>{if(!VV||!m.isConnected)return;m.style.top=VV.offsetTop+'px';m.style.height=VV.height+'px';};
   if(VV){fitVV();VV.addEventListener('resize',fitVV);VV.addEventListener('scroll',fitVV);setTimeout(fitVV,350);}
-  m.querySelector('.xmx').addEventListener('click',()=>{hide();if(VV){VV.removeEventListener('resize',fitVV);VV.removeEventListener('scroll',fitVV);}m.remove();document.documentElement.classList.remove('xmopen');});
+  m.querySelector('.xmx').addEventListener('click',()=>{hide();if(VV){VV.removeEventListener('resize',fitVV);VV.removeEventListener('scroll',fitVV);}m.remove();document.documentElement.classList.remove('xmopen');adr();});
   m.addEventListener('scroll',hide,{passive:true});
   m.querySelector('.xmfav').addEventListener('click',e=>{e.stopPropagation();const n=c.n;favs.has(n)?favs.delete(n):favs.add(n);saveFavs();syncFavs();if(typeof cptOn!=='undefined'&&cptOn)cptDraw();});
   m.addEventListener('click',e=>{let el;
@@ -5195,11 +5225,11 @@ const openXVM=i=>{if(!(D.xv&&D.xv[i]))return openCXM(i);hide();let m=document.ge
   {const dk=g('.dyk');if(dk)wrap.appendChild(dk);}
   m=document.createElement('div');m.id='xvm';m.style.setProperty('--lv',LV[c.l]||'#555');
   m.innerHTML=`<div class="xmh"><span class="xmt" style="background:${TB[c.t]||'#777'}">${esc(c.t)}</span><div><b>${esc(c.n)}</b><small>${esc(c.l)}</small></div><button type="button" class="fav xmfav" data-f="${i}" aria-pressed="${favs.has(c.n)}" aria-label="Favourite ${esc(c.n)}">${favs.has(c.n)?'★':'☆'}</button>${tcBtn(c,'xmtc')}<button type="button" class="xmx" aria-label="Close">✕</button></div>`;
-  m.appendChild(wrap);xvmVT(m,i);document.body.appendChild(m);document.documentElement.classList.add('xmopen');
+  m.appendChild(wrap);xvmVT(m,i);document.body.appendChild(m);document.documentElement.classList.add('xmopen');adr();
   const VV=window.visualViewport,fitVV=()=>{if(!VV||!m.isConnected)return;m.style.top=VV.offsetTop+'px';m.style.height=VV.height+'px';};   // keep the sheet inside the visible area (mobile address bars)
   if(VV){fitVV();VV.addEventListener('resize',fitVV);VV.addEventListener('scroll',fitVV);setTimeout(fitVV,350);}
   const fitB=()=>{const w=bw.clientWidth,nat=board.offsetWidth;board.style.zoom=Math.min(1.15,(w-2)/nat);};fitB();
-  m.querySelector('.xmx').addEventListener('click',()=>{hide();if(VV){VV.removeEventListener('resize',fitVV);VV.removeEventListener('scroll',fitVV);}m.remove();document.documentElement.classList.remove('xmopen');});
+  m.querySelector('.xmx').addEventListener('click',()=>{hide();if(VV){VV.removeEventListener('resize',fitVV);VV.removeEventListener('scroll',fitVV);}m.remove();document.documentElement.classList.remove('xmopen');adr();});
   m.addEventListener('scroll',hide,{passive:true});
   m.querySelector('.xmfav').addEventListener('click',e=>{e.stopPropagation();const n=c.n;favs.has(n)?favs.delete(n):favs.add(n);saveFavs();syncFavs();if(typeof cptOn!=='undefined'&&cptOn)cptDraw();});
   m.addEventListener('click',e=>{let el;
@@ -5215,13 +5245,13 @@ const toggleXV=i=>{if(XM()){openXVM(+i);return;}const was=xvOpen;cptHold=String(
   const el=document.createElement('div');el.id='xv';
   el.className='xv xv-cx';el.innerHTML='<button class="xclose" type="button" aria-label="Close" title="Close">✕</button>'+cxParts(+i).join('');cxFill(el,+i);   // carbon copy of the Dex view, for every comp (ImpetuousPanda 18 Dec)
   tbl.appendChild(el);cxOpenSync();
-  xvOpen=String(i);tbl.querySelectorAll(`.row[data-i="${i}"]`).forEach(r=>{r.classList.add('xopen');r.insertAdjacentHTML('afterend','<div class="xsp" style="height:0"></div>');});
+  xvOpen=String(i);adr();tbl.querySelectorAll(`.row[data-i="${i}"]`).forEach(r=>{r.classList.add('xopen');r.insertAdjacentHTML('afterend','<div class="xsp" style="height:0"></div>');});
   posXV();syncXVH();pinI=String(i);apply();requestAnimationFrame(posXV);
   new ResizeObserver(()=>{if(document.getElementById('xv')===el&&Math.ceil(el.offsetHeight*XTZ())!==xvH){syncXVH();apply();}}).observe(el);};
 const syncXVH=()=>{const el=document.getElementById('xv');if(!el)return;xvH=Math.ceil(el.offsetHeight*XTZ());tbl.querySelectorAll('.xsp').forEach(s=>s.style.height=xvH+'px');};
 tbl.addEventListener('click',e=>{if(e.target.closest('.xclose')){pinI=null;closeXV();apply();}});
 tbl.addEventListener('click',e=>{const vb=e.target.closest('#xv [data-cxv]');if(!vb||vb.getAttribute('aria-selected')==='true')return;const el=document.getElementById('xv'),k=+vb.dataset.cxv;hide();   // variation tab in the tier list comp sheet (next frame: outside-click handlers must still see the tab inside #xv)
-  requestAnimationFrame(()=>{if(document.getElementById('xv')!==el)return;el.innerHTML='<button class="xclose" type="button" aria-label="Close" title="Close">✕</button>'+cxParts(k).join('');cxFill(el,k);cxOpenSync();});});
+  requestAnimationFrame(()=>{if(document.getElementById('xv')!==el)return;el.innerHTML='<button class="xclose" type="button" aria-label="Close" title="Close">✕</button>'+cxParts(k).join('');cxFill(el,k);cxOpenSync();adr();});});
 tbl.addEventListener('click',e=>{const tg=e.target.closest('#xv [data-cxtog]');if(!tg)return;const k=tg.dataset.cxtog;cxOpen[k]=!cxOpen[k];try{localStorage.setItem('bamboo.cxopen',JSON.stringify(cxOpen));}catch(x){}cxOpenSync();});
 // desktop: a click anywhere outside the open comp view (and outside that comp's own row) closes it; Escape too
 document.addEventListener('click',e=>{if(xvOpen==null||XM()||e.pointerType==='touch'||HB()==='comp-items')return;
@@ -5253,7 +5283,31 @@ document.getElementById('cpt').addEventListener('click',e=>{const fb=e.target.cl
   qi.value=qi.value.trim().toLowerCase()===n.toLowerCase()?'':n;q=qi.value.trim().toLowerCase();hide();apply();syncA21();
   qi.scrollIntoView({block:'nearest'});},true);
 route();syncFavs();applyParams();placeSoon();
-addEventListener('hashchange',()=>{if(location.hash.includes('?'))applyParams();});
+/*adr*/   // the open comp has its own address, /comps/<slug>/ (see LOC in the head). From the tier list a comp adds a step for Back, comp to comp doesn't, closing goes back to "/"
+const SLG=n=>n.toLowerCase().replace(/'/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');   // same as slug() in build_comp_pages.py
+function cAt(){const m=LOC.on&&location.pathname.match(/^\/comps\/([^/]+)\/$/);return m?D.comps.findIndex(c=>SLG(c.n)===m[1]):-1;}
+var adrT,adrOn=false,adrList=false,adrPop=false,adrY=0;   // adrPop: Back or Forward was pressed and its comp isn't open yet
+function adr(){clearTimeout(adrT);adrT=setTimeout(adrGo,0);}
+const inComps=()=>['','comps'].includes(HB());
+function compOpen(){const m=document.getElementById('xvm');if(m){const f=m.querySelector('.xmfav');return f?+f.dataset.f:null;}
+  if(document.documentElement.classList.contains('cdx'))return cxAuto||cxPick?cxCur():null;   // Dex as the saved view: only once a comp is picked
+  if(xvOpen==null)return null;const t=document.querySelector('#xv [data-cxv][aria-selected="true"]');return t?+t.dataset.cxv:+xvOpen;}
+function compClose(){const m=document.getElementById('xvm');if(m){m.querySelector('.xmx').click();return;}
+  if(document.documentElement.classList.contains('cdx')){cxPick=false;cxSaved();return;}if(xvOpen!=null){pinI=null;closeXV();apply();}}
+function compShow(i){if(XM())openXVM(i);else if(!DXPH.matches||(D.xv&&D.xv[i]))vbOpen(i);else{cptSet(false,false);vbList(i);}}
+function adrGo(){if(!LOC.on||!adrOn||adrPop)return;if(!inComps()){adrList=false;return;}
+  const i=compOpen(),at=cAt();if(i==null){if(location.pathname.startsWith('/comps/'))LOC.go('/',false,{bmx:1});LOC.title();adrList=true;return;}
+  if(at!==i){const p='/comps/'+SLG(D.comps[i].n)+'/',push=at<0&&adrList&&!(history.state&&history.state.bmx);
+    if(push)LOC.go(location.pathname+location.search+location.hash,false,{...history.state,bml:1});LOC.go(p,push);}
+  adrList=false;LOC.title(D.comps[i].n);}
+if(LOC.on){['click','keydown'].forEach(t=>document.addEventListener(t,()=>{if(inComps()&&compOpen()==null)adrY=scrollY;},true));   // where the tier list was before a comp opened
+  LOC.leave=h=>{if(cAt()>=0&&/^#(comps)?(\?|$)/.test(h))compClose();};   // Tierlist tab or logo while a comp is open
+  addEventListener('popstate',()=>{adrPop=true;setTimeout(()=>{adrPop=false;if(!inComps()){adr();return;}const w=cAt(),i=compOpen();
+    if(w>=0){if(i!==w)compShow(w);}else if(i!=null&&history.state&&history.state.bml){const y=adrY;compClose();requestAnimationFrame(()=>requestAnimationFrame(()=>scrollTo({top:y,behavior:'instant'})));}adr();},1);});
+  addEventListener('hashchange',adr);
+  const w=cAt();if(w>=0)requestAnimationFrame(()=>requestAnimationFrame(()=>{compShow(w);adrOn=true;adr();}));else{adrOn=true;adr();}}
+/*adr-end*/
+addEventListener('hashchange',()=>{if(LOC.hash.includes('?'))applyParams();});
 }
 const fitHeads=()=>document.querySelectorAll('.pan>h2').forEach(h=>{if(!h.offsetParent)return;h.classList.remove('tight');const t=[...h.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join('').trim();if(!t)return;const r=document.createRange();r.selectNodeContents(h);const w=r.getBoundingClientRect().width;if(w+40>h.clientWidth)h.classList.add('tight');});
 addEventListener('load',()=>setTimeout(fitHeads,50));addEventListener('hashchange',()=>setTimeout(fitHeads,80));addEventListener('resize',()=>setTimeout(fitHeads,80));
@@ -5275,7 +5329,7 @@ document.documentElement.classList.add('tl0');
 const $=i=>document.getElementById(i),vc=$('v-cal'),sw=$('kxsw'),rc=$('kxrec'),cal=$('kxcal'),f=$('kxf'),tp=$('kxtpc'),ts=$('tpsw'),F={std:$('tpf1'),lad:$('tpf2')},W={std:$('tpw1'),lad:$('tpw2')},LD={std:$('tpl1'),lad:$('tpl2')};
 if(!vc||!sw||!f||!tp)return;const live=Date.now()>=KX.s&&Date.now()<KX.e;$('kxdot').hidden=true;/*nolive: Cup over, hub stays default until KX.e*/
 const gs=k=>{try{return sessionStorage.getItem(k)}catch(e){}},ss=(k,v)=>{try{sessionStorage.setItem(k,v)}catch(e){}};
-/*evl1*/window.EVL={cal:['cal','cal'],how:['cal','how'],sheets:['cal','sht'],sht:['cal','sht'],points:['tpc','std'],ladder:['tpc','lad'],comps:['rec','1'],standings:['rec','0'],graphs:['rec','3']};const c0=EVL[(location.hash.match(/^#esports\?c=(\w+)/)||[])[1]];if(c0){ss('kxMode',c0[0]);ss({cal:'evTab',tpc:'tpMode',rec:'kdTab'}[c0[0]],c0[1]);}
+/*evl1*/window.EVL={cal:['cal','cal'],how:['cal','how'],sheets:['cal','sht'],sht:['cal','sht'],points:['tpc','std'],ladder:['tpc','lad'],comps:['rec','1'],standings:['rec','0'],graphs:['rec','3']};const c0=EVL[(LOC.hash.match(/^#esports\?c=(\w+)/)||[])[1]];if(c0){ss('kxMode',c0[0]);ss({cal:'evTab',tpc:'tpMode',rec:'kdTab'}[c0[0]],c0[1]);}
 let mode=gs('kxMode');if(!['cal','rec','tpc'].includes(mode))mode=live?'rec':'cal';let tm=gs('tpMode');if(!F[tm])tm='std';
 const V=Math.floor(Date.now()/6e5),URL={std:'recap.html?embed=1&only=season'+I18N.q+'&v=',lad:'tpcladder.html?embed=1'+I18N.q+'&v='};
 const load=()=>{if(vc.hidden)return;if(mode==='rec'&&!f.getAttribute('src'))f.src='recap.html?embed=1'+I18N.q+'&v='+V;if(mode==='tpc'&&!F[tm].getAttribute('src'))F[tm].src=URL[tm]+V;};
@@ -5357,13 +5411,13 @@ window.evTab=set;sw.addEventListener('click',e=>{const b=e.target.closest('[data
 let c0;try{c0=sessionStorage.getItem('evTab')}catch(e){}set(c0||'cal');})();
 </script>
 <script>/* Esports: each of the eight views has its own address (#esports?c=how ...), written when the view changes, opened from a link */ /*evl1*/
-(()=>{const es=document.getElementById('esw'),f=document.getElementById('kxf');if(!es||!window.EVL)return;const on=()=>/^#esports(\?|$)/.test(location.hash);
+(()=>{const es=document.getElementById('esw'),f=document.getElementById('kxf');if(!es||!window.EVL)return;const on=()=>/^#esports(\?|$)/.test(LOC.hash);
 const K={cal:'cal',how:'how',sht:'sheets',std:'points',lad:'ladder',1:'comps',0:'standings',3:'graphs'};
 const cur=()=>{const m=(document.querySelector('#kxsw [aria-selected=true]')||{dataset:{}}).dataset.m;let t='1';if(m==='cal')t=window.evTabCur||'cal';else if(m==='tpc')t=document.querySelector('#tpsw [aria-selected=true]').dataset.t;else try{t=sessionStorage.getItem('kdTab')||'1'}catch(e){}return K[t]||'comps';};
-const put=()=>{if(on())history.replaceState(null,'','#esports?c='+cur());};
+const put=()=>{if(on())LOC.rep('#esports?c='+cur());};
 ['esw','kxsw','tpsw','evsw'].forEach(i=>{const x=document.getElementById(i);if(x)x.addEventListener('click',()=>setTimeout(put));});
 addEventListener('message',e=>{if(e.source===f.contentWindow&&(e.data||{}).bamboo==='kdtab'){put();es.dispatchEvent(new Event('evsync'));}});
-addEventListener('hashchange',()=>{const v=EVL[(location.hash.match(/^#esports\?c=(\w+)/)||[])[1]];if(!v)return;const b=es.querySelector(v[0]==='cal'?'[data-c="'+v[1]+'"]':v[0]==='tpc'?'[data-t="'+v[1]+'"]':'[data-k="'+{1:'comps',0:'std',3:'gr'}[v[1]]+'"]');if(b)b.click();});})();
+addEventListener('hashchange',()=>{const v=EVL[(LOC.hash.match(/^#esports\?c=(\w+)/)||[])[1]];if(!v)return;const b=es.querySelector(v[0]==='cal'?'[data-c="'+v[1]+'"]':v[0]==='tpc'?'[data-t="'+v[1]+'"]':'[data-k="'+{1:'comps',0:'std',3:'gr'}[v[1]]+'"]');if(b)b.click();});})();
 </script>
 <script>/*ltx1*/(()=>{const S={"Gold Subscription": "Gold Sub", "Twisted Fate": "TF", "Scuttle Party": "Scuttle", "Augment Odds": "Augments", "True Damage": "True Dmg", "Encounter Odds": "Encounters"},COL={Traits:'#8fd14f',Champions:'#6fb7ff',Encounters:'#c792ff',Odds:'#4fd1c5'},TC={Silver:'#b8c4cc',Gold:'#e3b94b',Prismatic:'#d79cff'};
 const sec=document.getElementById('v-loot'),v=document.getElementById('ltv');if(!sec||!v)return;
@@ -5381,7 +5435,7 @@ const go=e=>{const b=e.target.closest('button[data-id]');if(!b)return;const t=v.
 side.addEventListener('click',go);bar.addEventListener('click',go);
 new MutationObserver(render).observe(v,{childList:true});render();})();</script><script>/*ltx2*/(()=>{const AL={"cheat-code": [["Cheat Code II", "Gold"], ["Cheat Code III", "Prismatic"]], "booster-pack": [["Booster Pack+", "Gold"], ["Booster Pack++", "Gold"]], "reunion-show": [["Reunion Show II", "Gold"]], "stats-on-stats": [["Stats On Stats II", "Gold"]]},TC={Silver:'#b8c4cc',Gold:'#e3b94b',Prismatic:'#d79cff'},TO={Silver:0,Gold:1,Prismatic:2};
 const v=document.getElementById('ltv'),sec=document.getElementById('v-loot');if(!v||!sec)return;
-const cur=()=>{const b=v.querySelector('.lt-tab[aria-pressed="true"]');return b?b.dataset.id:new URLSearchParams(location.hash.split('?')[1]||'').get('t')};
+const cur=()=>{const b=v.querySelector('.lt-tab[aria-pressed="true"]');return b?b.dataset.id:new URLSearchParams(LOC.hash.split('?')[1]||'').get('t')};
 const getA=()=>{try{return sessionStorage.getItem('ltxA')||''}catch(e){return''}},setA=x=>{try{sessionStorage.setItem('ltxA',x)}catch(e){}};
 const aIcon=(id,name,s)=>{const c=(window.LTX_C||{})[id]||[],L=window.LTX_L,m=c.find(x=>x[1]===name);return m&&m[0]!=null&&L?`<span class="li" style="${L(m[0],s)};width:${s}px;height:${s}px;display:block"></span>`:null};
 // the title follows the tier picked in the list (Cheat Code II, not Cheat Code)
@@ -5553,7 +5607,7 @@ w.addEventListener('keydown',x=>{if(x.key==='Escape'&&!p.hidden){x.stopPropagati
 f.addEventListener('change',()=>{m.placeholder=PH[f.elements['fdbk-k'].value]});
 m.addEventListener('input',()=>{e.hidden=true});
 const S=$('.fdbk-s'),say=(t,x)=>{e.innerHTML=t;e.hidden=false;if(x)m.focus()};
-const pg=()=>(location.pathname.split('/').pop()||'').replace(/\.html$|^index/g,'')+(location.hash||'#comps');
+const pg=()=>LOC.on?location.pathname+location.search:(LOC.hash||'#comps');
 let busy=false;
 f.addEventListener('submit',async x=>{x.preventDefault();if(busy)return;const msg=m.value.trim();if(!msg)return say('Write a message first.',1);
 busy=true;S.disabled=true;S.textContent='Sending…';e.hidden=true;let ok=false;const c=new AbortController(),t=setTimeout(()=>c.abort(),20000);

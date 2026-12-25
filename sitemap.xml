@@ -4,6 +4,17 @@
   <url><loc>https://bambootft.com/ladder.html</loc><changefreq>daily</changefreq></url>
   <url><loc>https://bambootft.com/recap.html</loc><changefreq>weekly</changefreq></url>
   <url><loc>https://bambootft.com/compete.html</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://bambootft.com/patch/</loc><changefreq>daily</changefreq></url>
+  <url><loc>https://bambootft.com/loot/</loc><changefreq>daily</changefreq></url>
+  <url><loc>https://bambootft.com/artifacts/</loc><changefreq>daily</changefreq></url>
+  <url><loc>https://bambootft.com/artifacts/by-comp/</loc><changefreq>daily</changefreq></url>
+  <url><loc>https://bambootft.com/artifacts/value-map/</loc><changefreq>daily</changefreq></url>
+  <url><loc>https://bambootft.com/collab/</loc><changefreq>daily</changefreq></url>
+  <url><loc>https://bambootft.com/tech-vault/</loc><changefreq>daily</changefreq></url>
+  <url><loc>https://bambootft.com/units/</loc><changefreq>daily</changefreq></url>
+  <url><loc>https://bambootft.com/esports/</loc><changefreq>daily</changefreq></url>
+  <url><loc>https://bambootft.com/esports/calendar/</loc><changefreq>daily</changefreq></url>
+  <url><loc>https://bambootft.com/esports/scoresheets/</loc><changefreq>daily</changefreq></url>
   <url><loc>https://bambootft.com/comps/qiyana-renegades/</loc><changefreq>daily</changefreq></url>
   <url><loc>https://bambootft.com/comps/kayle-jazz/</loc><changefreq>daily</changefreq></url>
   <url><loc>https://bambootft.com/comps/draven-kaisa/</loc><changefreq>daily</changefreq></url>
