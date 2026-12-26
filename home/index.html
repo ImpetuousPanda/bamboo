@@ -2,7 +2,7 @@
 <html lang="en"><head><base href="/"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bamboo · bambootft · The TFT Toolbox</title>
 <script>/* HOME.on: on the site itself, where addresses start at "/" (a copy elsewhere links to bambootft.com). Whoever has seen this page goes straight to the tier list from then on: tpl.html, "first visit" */
-window.HOME={on:false,kda:'home/kda.js?v=157d07f5',find:'home/search.js?v=235c3a11'};try{HOME.on=window.top===window&&/(^|\.)bambootft\.com$|^localhost$|^127\.0\.0\.1$|\.workers\.dev$/.test(location.hostname)}catch(e){}
+window.HOME={on:false,kda:'home/kda.js?v=157d07f5',find:'home/search.js?v=38851e6e'};try{HOME.on=window.top===window&&/(^|\.)bambootft\.com$|^localhost$|^127\.0\.0\.1$|\.workers\.dev$/.test(location.hostname)}catch(e){}
 if(!HOME.on)document.querySelector('base').remove();else try{localStorage.setItem('bamboo.home','1')}catch(e){}</script>
 <script>/* language: ?lang= in the address (this visit), else the visitor's pick; the packs are in i18n/, English loads none */(()=>{const A=['ja','ko','vi','es','fr','pt','de','tr'],G=(s,k)=>{try{return s().getItem(k)}catch(e){}},S=()=>sessionStorage;let l=new URLSearchParams(location.search).get('lang');if(l)try{S().setItem('bamboo.lang',l)}catch(e){}l=l||G(S,'bamboo.lang')||G(()=>localStorage,'bamboo.lang');window.BLANG=A.includes(l)?l:'en';window.I18N={lang:'en',data:D=>D,t:s=>s,alias:s=>s,wd:()=>[...'MTWTFSS'],raw:e=>e?e.textContent.trim():undefined,q:'',eo:'',miss:new Set()};/* English fallback if the files below don't load */document.write('<link rel="stylesheet" href="i18n/i18n.css">'+(BLANG==='en'?'':'<script src="i18n/'+BLANG+'.js"><\/script>')+'<script src="i18n/i18n.js"><\/script>')})()</script>
 <meta name="description" content="Comps, ladder stats, items, loot tables and esports coverage for TFT Set 19: a working piece of every Bamboo tool on one page, and a search for everything on the site.">
@@ -14,5 +14,5 @@ if(!HOME.on)document.querySelector('base').remove();else try{localStorage.setIte
 <link rel="stylesheet" href="home/home.css?v=1a0fe001">
 </head><body>
 <noscript><p style="padding:24px"><a href="/#comps">Open the TFT tier list</a></p></noscript>
-<script src="home/data.js?v=9929078c"></script><script src="home/home.js?v=d6fa2f78"></script>
+<script src="home/data.js?v=fecd484b"></script><script src="home/home.js?v=d6fa2f78"></script>
 </body></html>
